@@ -6,7 +6,7 @@ Nombre técnico provisional. Workspace independiente de STREEKO y Madrid 1180. E
 
 El repositorio incluye la Plaza de los Oficios, las escenas editables de Blender, los originales CC0 y las evidencias del hito. La revisión artística está pendiente.
 
-- [Descargar el prototipo portátil y las evidencias](https://github.com/jsaugart-hash/proyecto-tactico-historico/releases/tag/e01a.5)
+- [Descargar el prototipo portátil y las evidencias](entregas/E01A.5/)
 - [Consultar el informe de integración](docs/E01A.5-informe-integracion-profesional.md)
 - [Ver las comparativas y capturas](docs/evidence/E01A.5/)
 
