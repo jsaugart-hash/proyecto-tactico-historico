@@ -1,0 +1,14 @@
+{
+  "name": "@pth/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.30",
+    "@colyseus/ws-transport": "0.18.5",
+    "@dimforge/rapier3d-compat": "0.19.2",
+    "@pth/config": "0.0.0"
+  }
+}

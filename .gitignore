@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cloud/
+playwright-report/
+test-results/
+apps/client/android/
+apps/client/ios/
