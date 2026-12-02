@@ -20,9 +20,9 @@ Si el entorno ya proporciona Chromium, ejecuta `export PLAYWRIGHT_CHROMIUM_EXECU
 
 ## Abrir el prototipo en un móvil
 
-1. Compila con `npm run build` y deja `npm run preview` activo en Codex Cloud. Vite escucha en `0.0.0.0:3000`.
-2. En la configuración del entorno, comprueba que **HTTP Previews** incluya el puerto **3000**. Si lo añades, aplica la modificación al chat.
-3. Abre en el navegador del móvil la URL HTTPS asociada al puerto 3000 desde Codex y autentícate con la cuenta propietaria del entorno. El enlace depende de que el entorno y Vite estén activos.
+1. En la configuración del entorno, comprueba que **HTTP Previews** incluya el puerto **3000**. Si lo añades, aplica la modificación al chat.
+2. Compila con `npm run build` y ejecuta `PTH_PREVIEW_HOST=DOMINIO npm run preview`. Sustituye `DOMINIO` por el nombre de host exacto de la URL HTTPS del puerto 3000, sin protocolo ni barra final. Vite escucha en `0.0.0.0:3000`.
+3. Abre esa URL HTTPS en el navegador del móvil y autentícate con la cuenta propietaria del entorno. El enlace depende de que el entorno y Vite estén activos.
 4. Pulsa **Girar vista** y verifica el diorama con el dispositivo en vertical y horizontal.
 
 ## Generar los proyectos de Capacitor
