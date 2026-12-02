@@ -6,7 +6,16 @@ test('carga el GLB comprimido, renderiza el diorama y permite girar', async ({ p
   page.on('pageerror', (error) => failures.push(error.message));
   const asset = page.waitForResponse((response) => response.url().endsWith('/assets/diorama.glb'));
   await page.goto('/');
-  expect((await asset).ok()).toBe(true);
+  const response = await asset;
+  expect(response.ok()).toBe(true);
+  const glb = await response.body();
+  expect(glb.toString('ascii', 0, 4)).toBe('glTF');
+  const jsonEnd = 20 + glb.readUInt32LE(12);
+  const manifest = JSON.parse(glb.toString('utf8', 20, jsonEnd));
+  expect(manifest.extensionsRequired).toEqual(expect.arrayContaining([
+    'EXT_meshopt_compression', 'KHR_texture_basisu',
+  ]));
+  expect(manifest.images).toEqual([expect.objectContaining({ mimeType: 'image/ktx2' })]);
   await expect(page.locator('#stage')).toHaveAttribute('data-state', 'ready');
   const canvas = page.locator('canvas');
   await expect(canvas).toBeVisible();

@@ -21,9 +21,9 @@ La configuración de época definirá mapas, activos, reglas y parámetros. E00 
 ## Arte y compatibilidad
 
 - Usar unidades métricas y exportación glTF 2.0 con eje vertical Y. Mantener pivotes, UV y materiales PBR coherentes.
-- Blender genera un GLB maestro. glTF Transform comprime la textura como WebP y la geometría con Meshopt. Three.js carga el derivado con GLTFLoader y MeshoptDecoder. Conservar el maestro con PNG para evaluar importadores de Unity y usar las fuentes de Blender para regenerarlo.
+- Blender genera un GLB maestro. glTF Transform comprime la textura como KTX2 (Basis Universal ETC1S) y la geometría con Meshopt. Three.js carga el derivado con GLTFLoader, MeshoptDecoder y KTX2Loader. Vite empaqueta el transcodificador de la misma versión de Three.js y el visor elige el formato según las capacidades detectadas. Conservar el maestro con PNG para evaluar importadores de Unity y usar las fuentes de Blender para regenerarlo.
 - El futuro esqueleto universal tendrá una jerarquía versionada, pose de referencia estable y nombres consistentes. Verificar retargeting y escalas entre Blender, glTF y el importador elegido de Unity cuando haya un personaje animado.
-- Medir tamaño descargado, draw calls, memoria, sombreado y estabilidad térmica en dispositivos reales antes de fijar presupuestos de producción. Evaluar KTX2 cuando el perfil de memoria lo justifique. El WebP de E00 reduce transferencia y se descomprime para su uso en GPU.
+- Medir tamaño descargado, draw calls, memoria, sombreado y estabilidad térmica en dispositivos reales antes de fijar presupuestos de producción. El formato GPU que usa el visor depende del dispositivo. La malla de colisión independiente corresponde al mapa jugable. La sala de prueba de E00 usa un collider simple.
 
 ## Empaquetado móvil
 

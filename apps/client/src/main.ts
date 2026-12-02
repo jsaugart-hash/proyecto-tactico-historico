@@ -1,7 +1,10 @@
 import {
-  Color, DirectionalLight, HemisphereLight, OrthographicCamera, Scene, Vector3, WebGLRenderer,
+  Color, DirectionalLight, HemisphereLight, LoadingManager, OrthographicCamera, Scene, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import basisScript from 'three/addons/libs/basis/basis_transcoder.js?url';
+import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import './style.css';
 
@@ -23,9 +26,19 @@ async function showDiorama() {
   sunlight.position.set(-5, 10, 4);
   scene.add(sunlight, new HemisphereLight('#d4edee', '#79634e', 1.65));
 
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const { scene: diorama } = await loader.loadAsync(import.meta.env.BASE_URL + 'assets/diorama.glb');
-  scene.add(diorama);
+  const transcoderFiles: Record<string, string> = {
+    'basis_transcoder.js': basisScript,
+    'basis_transcoder.wasm': basisWasm,
+  };
+  const manager = new LoadingManager().setURLModifier((url) => transcoderFiles[url] ?? url);
+  const textures = new KTX2Loader(manager).detectSupport(renderer).setWorkerLimit(1);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(textures);
+  try {
+    const { scene: diorama } = await loader.loadAsync(import.meta.env.BASE_URL + 'assets/diorama.glb');
+    scene.add(diorama);
+  } finally {
+    textures.dispose();
+  }
 
   function render() {
     const { clientWidth: width, clientHeight: height } = stage;

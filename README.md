@@ -12,11 +12,13 @@ npm run build
 npm test
 ```
 
+El pipeline instala KTX-Software 4.4.2 para Linux x86-64 o arm64 en `.cloud/tools` y verifica el SHA-256 del archivo oficial. La primera ejecución requiere acceso a GitHub Releases.
+
 Si el entorno ya proporciona Chromium, ejecuta `export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v chromium)"` antes de los comandos. Sin esa variable, la preparación instala el Chromium de Playwright en `.cloud/ms-playwright`. Se puede seleccionar otro ejecutable de Blender con `BLENDER_BIN`.
 
-- `npm run assets` regenera el GLB desde Blender y comprime la malla y la textura.
+- `npm run assets` regenera el GLB desde Blender y comprime la malla con Meshopt y la textura con KTX2 (Basis Universal ETC1S).
 - `npm run server` inicia la sala técnica en el puerto local 2567. El visor se sirve de forma independiente.
-- `E00_CAPTURES=1 npm test` escribe las capturas en `docs/capturas/`. Detén la vista previa si ocupa el puerto 3000 antes de ejecutar Playwright.
+- `E00_CAPTURES=1 npm test` escribe las capturas en `docs/capturas/`. Playwright utiliza el puerto local 3100 y puede ejecutarse con la vista previa del puerto 3000 activa.
 
 ## Abrir el prototipo en un móvil
 
