@@ -5,3 +5,5 @@ playwright-report/
 test-results/
 apps/client/android/
 apps/client/ios/
+
+__pycache__/

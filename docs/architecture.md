@@ -28,3 +28,9 @@ La configuración de época definirá mapas, activos, reglas y parámetros. E00 
 ## Empaquetado móvil
 
 Capacitor usa el directorio `apps/client/dist`. Los proyectos nativos, sus SDK y la firma se validarán en ejecutores cloud adecuados. El navegador móvil permite verificar el visor antes de generar binarios nativos.
+
+## Exploración local de E01A
+
+`/e01a.html` usa un controlador cinemático Rapier con paso fijo a 60 Hz para el recorrido individual. La simulación se crea y se ejecuta en el navegador en `apps/client/src/e01a/local-movement.ts`. Lee un GLB de colisión separado. El cliente gráfico usa la posición, la postura y la intención de movimiento para actualizar las animaciones y la cámara. `apps/server` sigue ejecutando la sala técnica Colyseus de E00 de forma independiente.
+
+El mapa visual se divide por edificios, elementos y sectores de terreno para el culling por frustum. La vegetación usa lotes espaciales con InstancedMesh y dos variantes de geometría. El atlas PBR reúne los materiales de utilería y el terreno usa su propio mapa continuo con sombras de contacto precalculadas. Media y Alta calculan el mapa de sombras estáticas al configurar el perfil y Baja usa el sombreado precalculado y la sombra de contacto del personaje. Las sombras del personaje se resuelven sin renderizarlo en otro pase.

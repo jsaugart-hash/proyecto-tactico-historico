@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#262b25">
+    <link rel="icon" href="data:,">
+    <title>Barranco de la Encina · Proyecto Táctico Histórico</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Aldea jugable en 3D">
+      <div id="view"></div>
+      <header class="location">
+        <p>Península ibérica · Siglo XII</p>
+        <h1>Barranco de la Encina</h1>
+      </header>
+      <nav class="toolbar" aria-label="Ajustes de cámara">
+        <label>
+          <span>Calidad</span>
+          <select id="quality" aria-label="Calidad gráfica">
+            <option value="low">Baja</option>
+            <option value="medium" selected>Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </label>
+        <button type="button" id="orbit-left" aria-label="Girar cámara a la izquierda">↶</button>
+        <button type="button" id="orbit-right" aria-label="Girar cámara a la derecha">↷</button>
+        <button type="button" id="follow" aria-pressed="true" aria-label="Seguir personaje">◎</button>
+      </nav>
+      <div id="status" role="status">Cargando la aldea…</div>
+      <div class="game-controls">
+        <div>
+          <div id="joystick" aria-label="Joystick de movimiento"><span></span></div>
+          <p class="keyboard">WASD · Mayús correr · C postura</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="stance" aria-label="Cambiar postura">De pie</button>
+          <button type="button" id="run" aria-pressed="false">Correr</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/e01a/main.ts"></script>
+  </body>
+</html>

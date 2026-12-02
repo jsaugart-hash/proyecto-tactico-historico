@@ -18,7 +18,8 @@
     "server": "npm run start -w @pth/server",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && npm run build -w @pth/client",
-    "test": "playwright test"
+    "test": "playwright test",
+    "assets:e01a": "bash scripts/build-e01a.sh"
   },
   "devDependencies": {
     "@colyseus/sdk": "0.18.10",
@@ -27,5 +28,10 @@
     "@types/node": "24.9.1",
     "tsx": "4.20.6",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "8.0.5"
+    }
   }
 }
