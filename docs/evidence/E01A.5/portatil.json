@@ -1,0 +1,82 @@
+{
+  "offline": true,
+  "document": "local bytes in about:blank",
+  "fallbackWithoutWebGl2": true,
+  "requests": [],
+  "keyboardMoved": true,
+  "spans": [
+    12,
+    16,
+    20,
+    24
+  ],
+  "profiles": [
+    "morning",
+    "soft",
+    "evening"
+  ],
+  "collision": [
+    -5.7,
+    0,
+    -1.2666666666666668
+  ],
+  "info": {
+    "colliders": 78,
+    "professionalReplacements": 8,
+    "hdrProfiles": 3,
+    "groundBasisMipLevels": 11,
+    "floor": [
+      60,
+      0.5,
+      60
+    ],
+    "visualBounds": [
+      60,
+      10.847564843160473,
+      60
+    ],
+    "clips": [
+      {
+        "name": "Idle_Stand",
+        "duration": 2.0333333015441895,
+        "tracks": 60
+      },
+      {
+        "name": "Walk",
+        "duration": 1.1333333253860474,
+        "tracks": 60
+      },
+      {
+        "name": "Run",
+        "duration": 0.800000011920929,
+        "tracks": 60
+      }
+    ],
+    "sockets": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "state": {
+    "view": "tactical",
+    "quality": "low",
+    "cutaway": false,
+    "position": [
+      -9.4,
+      0,
+      -3.4
+    ],
+    "clip": "Idle_Stand",
+    "yaw": 0.42,
+    "span": 24,
+    "focus": [
+      -9.4,
+      0.4,
+      -3.4
+    ],
+    "follows": true
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

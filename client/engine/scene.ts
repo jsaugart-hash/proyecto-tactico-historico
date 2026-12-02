@@ -1,15 +1,20 @@
 import {
-  AgXToneMapping, Box3, Color, DirectionalLight, Frustum, HemisphereLight,
+  AgXToneMapping, Box3, Color, DataTexture, DirectionalLight, Frustum, HemisphereLight, LoadingManager,
+  EquirectangularReflectionMapping, LinearFilter, LinearSRGBColorSpace, PMREMGenerator,
   InstancedMesh, Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import basisJs from 'three/addons/libs/basis/basis_transcoder.js?raw';
+import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url&inline';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { createCharacterFactory } from './characters.ts';
 import { readColliders, SampleCollision } from './collision.ts';
 import { DEFAULT_YAW, TacticalCamera } from './camera.ts';
 import type { MotionInput } from '../ui/controls.ts';
 
-import { plazaCamera, plazaSpawn as SPAWN, plazaFormation as crowdFormation, skyProbe, lightPresets, type LightPreset } from './premium.ts';
+import { plazaCamera, plazaSpawn as SPAWN, plazaFormation as crowdFormation, lightPresets, type LightPreset } from './premium.ts';
 
 const MARKET: [number, number, number] = [0, .8, 6];
 export const tacticalDistances = {
@@ -62,7 +67,7 @@ export async function makeScene(parent: HTMLElement) {
   const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
   renderer.setClearColor(0, 0);
   renderer.toneMapping = AgXToneMapping;
-  renderer.toneMappingExposure = 1.19;
+  renderer.toneMappingExposure = 1.07;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   parent.appendChild(canvas);
@@ -80,20 +85,59 @@ export async function makeScene(parent: HTMLElement) {
   sun.shadow.radius = 2;
   scene.add(sun, sun.target);
 
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const manager = new LoadingManager().setURLModifier((url) => {
+    if (url.endsWith('basis_transcoder.js')) return `data:text/javascript,${encodeURIComponent(basisJs)}`;
+    if (url.endsWith('basis_transcoder.wasm')) return basisWasm;
+    return url;
+  });
+  const ktx = new KTX2Loader(manager).setTranscoderPath('/pth-basis/').detectSupport(renderer);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx);
   const assetUrl = `${import.meta.env.BASE_URL}assets/e01a/`;
   const assetScope = window as Window & { pthEmbeddedAssets?: Record<string, string> };
   const embedded = assetScope.pthEmbeddedAssets;
   delete assetScope.pthEmbeddedAssets;
-  const [visual, collision, actor, premium, premiumCollision, actorLod] = await Promise.all([
-    'recinto-visual.glb','recinto-colision.glb','viajero.glb','oficios-visual.glb','oficios-colision.glb','viajero-lod.glb',
-  ].map((name) => {
-    if (!embedded) return loader.loadAsync(assetUrl + name);
-    const binary = atob(embedded[name]);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
-    return loader.parseAsync(bytes.buffer, '');
-  }));
+  async function bytes(name: string) {
+    if (embedded) {
+      const binary = atob(embedded[name]);
+      const data = new Uint8Array(binary.length);
+      for (let i = 0; i < data.length; i++) data[i] = binary.charCodeAt(i);
+      return data.buffer;
+    }
+    const response = await fetch(assetUrl + name);
+    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+    return response.arrayBuffer();
+  }
+  const hdrLoader = new HDRLoader();
+  const profiles = Object.keys(lightPresets) as LightPreset[];
+  const [gltfs, skies] = await Promise.all([
+    Promise.all([
+      'recinto-visual.glb','recinto-colision.glb','viajero.glb','oficios-e01a5.glb','oficios-colision.glb','viajero-lod-e01a5.glb',
+    ].map(async (name) => loader.parseAsync(await bytes(name), assetUrl))),
+    Promise.all(profiles.map(async (profile) => {
+      const hdr = hdrLoader.parse(await bytes(`oficios-${profile}.hdr`));
+      const texture = new DataTexture(hdr.data, hdr.width, hdr.height, undefined, hdr.type);
+      texture.mapping = EquirectangularReflectionMapping;
+      texture.colorSpace = LinearSRGBColorSpace;
+      texture.minFilter = texture.magFilter = LinearFilter;
+      texture.flipY = true;
+      texture.needsUpdate = true;
+      return [profile, texture] as const;
+    })),
+  ]);
+  const [visual, collision, actor, premium, premiumCollision, actorLod] = gltfs;
+  ktx.dispose();
+  const sourceEnvironments = new Map(skies);
+  const environments = new Map<LightPreset, ReturnType<PMREMGenerator['fromEquirectangular']>>();
+  const pmrem = new PMREMGenerator(renderer);
+  const matchingNames = /^(Edificio_0[234]_|Cubierta_0[234]$|Porche_0[24]$)/;
+  const replaced: Object3D[] = [];
+  visual.scene.traverse((object) => {
+    if (matchingNames.test(object.name) && !matchingNames.test(object.parent?.name ?? '')) {
+      replaced.push(object);
+    }
+  });
+  if (replaced.length !== 8) throw new Error(`Se esperaban ocho mallas de fachada o cubierta: ${replaced.length}`);
+  for (const object of replaced) object.removeFromParent();
 
   const world = new SampleCollision([...readColliders(collision.scene), ...readColliders(premiumCollision.scene)]);
   visual.scene.add(premium.scene);
@@ -138,9 +182,13 @@ export async function makeScene(parent: HTMLElement) {
 
   const lowMaterials = new Map<Material, Material>();
   const standardMeshes = new Map<Mesh, MeshStandardMaterial>();
+  let groundBasisMipLevels = 0;
   scene.traverse((object) => {
     if (!isMesh(object) || !(object.material instanceof MeshStandardMaterial)) return;
     const source = object.material;
+    if (source.name === 'Oficios suelo' && source.map && 'isCompressedTexture' in source.map) {
+      groundBasisMipLevels = source.map.mipmaps.length;
+    }
     standardMeshes.set(object, source);
     if (!lowMaterials.has(source)) {
       lowMaterials.set(source, new MeshLambertMaterial({
@@ -156,7 +204,20 @@ export async function makeScene(parent: HTMLElement) {
   let capturedFrame = false;
   let quality: Quality = 'medium';
   let lighting: LightPreset = 'evening';
-  const sky = skyProbe();
+  function updateEnvironment() {
+    if (quality === 'low') {
+      scene.environment = null;
+      return;
+    }
+    let map = environments.get(lighting);
+    if (!map) {
+      const source = sourceEnvironments.get(lighting)!;
+      map = pmrem.fromEquirectangular(source);
+      environments.set(lighting,map);
+      source.dispose();
+    }
+    scene.environment = map.texture;
+  }
   let cutaway = false;
   let roofOverride: boolean | null = null;
   let detailView = false;
@@ -188,7 +249,7 @@ export async function makeScene(parent: HTMLElement) {
     const detailed = (tree: Object3D) => mode === 'high' || (mode === 'medium' && tree.name.includes('Premium'));
     for (const tree of highFoliage) tree.visible = detailed(tree);
     for (const tree of lowFoliage) tree.visible = !detailed(tree);
-    scene.environment = mode === 'low' ? null : sky;
+    updateEnvironment();
     const preset = settings[mode];
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dpr));
     renderer.shadowMap.enabled = preset.shadow > 0 && view !== 'character';
@@ -213,6 +274,7 @@ export async function makeScene(parent: HTMLElement) {
     skyLight.groundColor.setHex(light.ground);
     skyLight.intensity = light.fill;
     scene.environmentIntensity = light.ibl;
+    updateEnvironment();
     renderer.shadowMap.needsUpdate = true;
   }
   function toggleRoof(value: boolean) {
@@ -383,6 +445,9 @@ export async function makeScene(parent: HTMLElement) {
   }
   const information = {
     colliders: world.colliders.length,
+    professionalReplacements: replaced.length,
+    hdrProfiles: profiles.length,
+    groundBasisMipLevels,
     floor: world.floor.getSize(new Vector3()).toArray(),
     visualBounds: new Box3().setFromObject(visual.scene).getSize(new Vector3()).toArray(),
     clips: actor.animations.map((clip) => ({ name: clip.name, duration: clip.duration, tracks: clip.tracks.length })),

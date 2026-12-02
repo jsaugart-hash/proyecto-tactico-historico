@@ -23,7 +23,9 @@
     "portable:e01a3": "node tools/e01a3-portable.mjs",
     "capture:e01a3": "node tools/e01a3-browser.mjs capture",
     "bench:e01a3": "node tools/e01a3-browser.mjs bench",
-    "verify:portable:e01a3": "node tools/e01a3-browser.mjs portable"
+    "verify:portable:e01a3": "node tools/e01a3-browser.mjs portable",
+    "assets:e01a5": "node tools/e01a5-assets.mjs",
+    "portable:e01a5": "node tools/e01a5-portable.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

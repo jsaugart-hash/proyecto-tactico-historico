@@ -165,7 +165,7 @@ def basket(batch, x, y, z=0, produce=False, scale=1):
                           (.086*scale,.086*scale,.078*scale),"Fruta",RNG.uniform(.53,.97),7,4)
 
 
-def market_stall(batch, x, y, color, wide=3.0):
+def market_stall(batch, x, y, color, wide=3.0, contents=True):
     depth=1.86
     for dx in (-wide/2,wide/2):
         for dy in (-depth/2,depth/2):
@@ -192,9 +192,10 @@ def market_stall(batch, x, y, color, wide=3.0):
                     [(0,1,2,3,4)],color if i%5 != 0 else CLOTH,.86)
     for i in range(6):
         batch.box((x,y-.35+i*.13,.91),(wide*.88,.123,.11),WOOD,.017,tint=RNG.uniform(.61,.97))
-    for dx in (-.95,0,.91):
-        basket(batch,x+dx,y,1,True,.90)
-    crate(batch,x+wide*.21,y+depth*.7,size=.67)
+    if contents:
+        for dx in (-.95,0,.91):
+            basket(batch,x+dx,y,1,True,.90)
+        crate(batch,x+wide*.21,y+depth*.7,size=.67)
 
 
 def tree(batch, x, y, size=1, color=OLIVE):

@@ -2,13 +2,15 @@
 
 Nombre técnico provisional. Workspace independiente de STREEKO y Madrid 1180. El PDF `docs/Documento_Maestro_Proyecto_Tactico_Historico.pdf` es la especificación de referencia.
 
-## Inicio
-1. Descomprimir en una carpeta nueva, fuera de los repositorios existentes.
-2. Abrir `proyecto-tactico-historico.code-workspace` con VS Code.
-3. Abrir Codex en ese workspace y enviar `docs/E00-prompt-codex.md`.
-4. Revisar el informe E00 y aprobar el siguiente hito antes de instalar dependencias o realizar cambios ajenos al workspace.
+## Prototipo E01A.5
 
-Este paquete es una estructura de arranque documental, no un videojuego ejecutable. No contiene node_modules, versiones fijadas ni binarios de Blender. La infraestructura instalada debe verificarse localmente.
+El repositorio incluye la Plaza de los Oficios, las escenas editables de Blender, los originales CC0 y las evidencias del hito. La revisión artística está pendiente.
+
+- [Descargar el prototipo portátil y las evidencias](https://github.com/jsaugart-hash/proyecto-tactico-historico/releases/tag/e01a.5)
+- [Consultar el informe de integración](docs/E01A.5-informe-integracion-profesional.md)
+- [Ver las comparativas y capturas](docs/evidence/E01A.5/)
+
+Para trabajar con el código, abre `proyecto-tactico-historico.code-workspace` en Visual Studio Code. Con Node.js 24, ejecuta `npm ci` y luego `npm run dev`. Vite muestra la dirección local en la terminal.
 
 ## Referencias
 - `AGENTS.md`: reglas persistentes de desarrollo.
