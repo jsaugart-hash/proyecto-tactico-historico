@@ -79,8 +79,9 @@ def build_character():
             ring=[]
             for j in range(segments):
                 theta=math.tau*j/segments
-                fold=1+.031*math.cos(5*theta+.27*i)+.013*math.sin(9*theta)
-                ring.append((x+rx*math.cos(theta)*fold,y+ry*math.sin(theta)*fold,z+.009*math.cos(3*theta)))
+                drape=.032 if key in ("Paño índigo","Lana granate","Lino sin teñir") else .008
+                fold=1+drape*math.cos(6*theta+.25*i)+drape*.51*math.sin(11*theta+.43*i)
+                ring.append((x+rx*math.cos(theta)*fold,y+ry*math.sin(theta)*fold,z+drape*.25*math.cos(3*theta+.15*i)))
             rings.append(ring)
         start=len(batch.vertices)
         batch.loft(rings,key,tint)
@@ -116,8 +117,8 @@ def build_character():
     def along(a,b,t):
         return tuple(Vector(a).lerp(Vector(b),t))
 
-    garment([(.852,0,.014,.201,.137),(.886,0,.015,.195,.134),(.988,0,.009,.155,.106),
-             (1.078,0,.006,.136,.096),(1.173,0,.012,.150,.109),(1.329,0,.009,.183,.118),
+    garment([(.852,0,.014,.201,.137),(.886,0,.015,.195,.134),(.937,0,.008,.176,.118),(.988,0,.009,.155,.106),
+             (1.023,0,.007,.157,.109),(1.078,0,.006,.136,.096),(1.173,0,.012,.150,.109),(1.25,0,.011,.172,.119),(1.329,0,.009,.183,.118),
              (1.407,0,.012,.199,.110),(1.455,0,.008,.123,.082),(1.466,0,.005,.083,.061)],
             "Paño índigo",("Hips","Spine"))
     garment([(.847,0,.015,.203,.141),(.872,0,.015,.202,.140)],"Lino sin teñir","Hips",24,.79)
@@ -131,6 +132,14 @@ def build_character():
     form((.181,.044,1.016),(.088,.064,.110),"Cuero","Hips",17,8,.95)
     patch((.159,-.008,1.035),(.068,.022,.053),"Latón","Hips",.22,.84)
     patch((.003,-.090,1.410),(.051,.024,.052),"Latón","Spine",.1,.84)
+    for i in range(5):
+        xp=.15-i*.064
+        line((xp,-.137,1.312-i*.037),(xp-.03,-.141,1.292-i*.037),.005,"Cuero","Spine",.86)
+    for i in range(8):
+        theta=math.tau*i/8
+        xp=.149*math.cos(theta)
+        yp=.113*math.sin(theta)+.005
+        form((xp,yp,1.067),(.012,.009,.011),"Latón","Hips",7,5,.76)
     garment([(1.408,0,.003,.068,.063),(1.515,0,.007,.063,.056)],"Piel","Head",18)
     # Head loft follows chin, cheek, temples, forehead and crown.
     garment([(1.485,0,-.013,.041,.046),(1.515,0,-.017,.069,.061),
@@ -142,11 +151,14 @@ def build_character():
             "Lana granate","Head",30,.82)
     garment([(1.680,0,.002,.096,.096),(1.700,0,.002,.099,.097)],
             "Lino sin teñir","Head",30,.84)
-    form((0,-.091,1.609),(.023,.026,.041),"Piel","Head",14,7,.93)
+    form((0,-.091,1.614),(.017,.029,.045),"Piel","Head",19,11,.93)
+    form((0,-.113,1.590),(.023,.016,.018),"Piel","Head",17,9,.92)
     form((0,-.071,1.534),(.057,.025,.040),"Pelo","Head",19,8,.78)
     form((0,-.092,1.565),(.041,.011,.009),"Pelo","Head",14,5,.65)
     for s in (-1,1):
-        form((s*.083,.003,1.601),(.018,.026,.029),"Piel","Head",12,7,.91)
+        form((s*.083,.003,1.601),(.018,.026,.029),"Piel","Head",15,9,.91)
+        form((s*.041,-.077,1.601),(.039,.015,.021),"Piel","Head",15,8,.95)
+        form((s*.015,-.115,1.585),(.006,.004,.004),"Pelo","Head",8,5,.58)
         form((s*.038,-.086,1.637),(.016,.006,.005),"Marfil","Head",13,5,.72)
         form((s*.038,-.091,1.637),(.006,.003,.005),"Pupila","Head",10,5,.72)
         line((s*.018,-.089,1.653),(s*.058,-.079,1.648),.010,"Pelo","Head")
@@ -172,7 +184,9 @@ def build_character():
               (along(knee,ankle,.81),.052,.057,.16),(ankle,.054,.058,.64)],"Cuero",sh,fo)
         form((s*.110,-.054,.078),(.062,.113,.057),"Cuero",fo,17,9,.94)
         form((s*.110,-.071,.029),(.066,.118,.023),"Cuero",fo,17,6,.47)
-        for offset in range(3):
+        patch((s*.110,-.049,.135),(.101,.055,.041),"Cuero",fo,tint=.72)
+        form((s*.110,-.080,.144),(.022,.012,.018),"Latón",fo,9,6,.83)
+        for offset in range(4):
             y=-.074-offset*.018
             line((s*.110-.028,y,.126),(s*.110+.028,y-.012,.126),.008,"Lino sin teñir",fo)
 
@@ -200,8 +214,8 @@ def animate(rig):
     actions=[]
     for name,length,leg,arm,bounce in [
         ("Idle_Stand",60, .017,.026,.013),
-        ("Walk",30,.39,.27,.030),
-        ("Run",22,.83,.66,.079),
+        ("Walk",33,.35,.245,.031),
+        ("Run",23,.73,.60,.067),
     ]:
         action=bpy.data.actions.new(name)
         rig.animation_data.action=action
@@ -219,11 +233,12 @@ def animate(rig):
             hips=rig.pose.bones["Hips"]
             hips.location=(0,(abs(pose) if moving else .5+.5*pose)*bounce,0)
             hips.keyframe_insert(data_path="location",frame=frame,group="Hips")
-            turn("Spine",(0,0,1),pose*(.10 if moving else .028))
+            turn("Hips",(0,0,1),-.053*pose if moving else -.013*pose)
+            turn("Spine",(0,0,1),pose*(.103 if moving else .028))
             turn("Head",(0,0,1),-.052*pose)
             for tag,sign in [("Left",-1),("Right",1)]:
                 swing=pose*sign
-                bend=max(0,-swing)
+                bend=max(0,-math.sin(theta+.26)*sign) if moving else 0
                 turn(f"Thigh_{tag}",(1,0,0),leg*swing)
                 turn(f"Shin_{tag}",(1,0,0),-.035-(.84 if name=="Run" else .48)*bend if moving else -.018)
                 turn(f"Foot_{tag}",(1,0,0),.09*swing if moving else 0)

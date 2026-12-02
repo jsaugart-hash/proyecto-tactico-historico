@@ -6,6 +6,8 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+from surfaces import material_relief
+
 RNG = random.Random(1180)
 MATERIALS = {}
 
@@ -15,7 +17,7 @@ def material(name, colors, scale=1, roughness=.85, metal=0, grain=1):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*colors, 1)
     mat.use_nodes = True
-    mat.use_backface_culling = not (name.startswith("Lino") or name == "Hierba seca")
+    mat.use_backface_culling = not (name.startswith("Lino") or name in {"Hierba seca","Olivo","Encina"})
     nodes = mat.node_tree.nodes
     surface = nodes.get("Principled BSDF")
     surface.inputs["Roughness"].default_value = roughness
@@ -34,10 +36,10 @@ def material(name, colors, scale=1, roughness=.85, metal=0, grain=1):
         b = grid[(iy+1)%height, ix]*(1-fx) + grid[(iy+1)%height, (ix+1)%width]*fx
         return a*(1-fy) + b*fy
 
-    noise = (.15*tile_noise(5, 5) + .105*tile_noise(14, 14)
-             + .07*tile_noise(43, 43) + .037*rng.normal(size=(256,256)))
+    noise = (.076*tile_noise(5, 5) + .074*tile_noise(14, 14)
+             + .07*tile_noise(43, 43) + .025*rng.normal(size=(256,256)))
     if "Roble" in name:
-        noise += .24*tile_noise(34, 3) + .10*tile_noise(72, 9)
+        noise += .13*tile_noise(8, 39) + .105*tile_noise(18, 83)
     if "Lino" in name or "Paño" in name or "Lana" in name:
         weave = np.cos(np.pi*x/2)*np.cos(np.pi*y/2)
         noise = noise*.65 + weave*.049
@@ -46,10 +48,12 @@ def material(name, colors, scale=1, roughness=.85, metal=0, grain=1):
         noise -= .11 * (pores < .08) + .08 * (pores < .025)
     pixels = np.ones((256, 256, 4), dtype=np.float32)
     pixels[:, :, :3] = np.clip(np.array(colors) * (1 + noise[:, :, None] * grain), 0, 1)
+    material_relief(mat,name,pixels[:,:,:3],roughness,len(MATERIALS)+1612)
     image.colorspace_settings.name = 'sRGB'
     image.pixels.foreach_set(pixels.ravel())
     image.pack()
     tex = nodes.new("ShaderNodeTexImage")
+    tex.name = "Base Color Texture"
     tex.image = image
     color = nodes.new("ShaderNodeVertexColor")
     color.layer_name = "Tint"
@@ -109,7 +113,7 @@ class MeshBatch:
                     coords = (p[1], p[2])
                 else:
                     coords = (p[0], p[2])
-                uv_values[li] = (coords[0] * scale, coords[1] * scale)
+                uv_values[li] = ((p[0]+30)/60,(p[1]+30)/60) if scale == 0 else (coords[0]*scale,coords[1]*scale)
                 tint_values[li] = color
         mesh.uv_layers["UVMap"].uv.foreach_set("vector", uv_values.ravel())
         mesh.color_attributes["Tint"].data.foreach_set("color", np.clip(tint_values,0,1).ravel())

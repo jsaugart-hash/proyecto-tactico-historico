@@ -126,3 +126,9 @@ kbd { border: 1px solid var(--line); padding: 2px 4px; border-radius: 2px; margi
 }
 
 .capture .masthead, .capture .view-panel, .capture .map-panel, .capture .toolbar, .capture .touch-pad { display: none; }
+
+@media (max-width: 470px) {
+  .view-panel { flex-wrap: wrap; max-width: calc(100vw - 106px); justify-content: flex-end; }
+  .distance-label { border-left: 0; padding-left: 3px; }
+  .map-panel { bottom: 139px; }
+}

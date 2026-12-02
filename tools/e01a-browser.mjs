@@ -131,6 +131,7 @@ async function verify() {
   });
   await page.waitForFunction(() => window.e01a.state().cutaway);
   await click('#metrics-toggle');
+  await page.waitForFunction(() => document.getElementById('metrics')?.textContent?.includes('FPS'));
   assert.match(await page.locator('#metrics').textContent(), /FPS/);
   const desktop = await page.evaluate(() => window.e01a.stats());
   console.log("Colisiones, cubierta automática y métricas verificadas");

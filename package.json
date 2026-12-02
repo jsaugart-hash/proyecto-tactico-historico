@@ -14,7 +14,11 @@
     "assets:compress": "node tools/compress-assets.mjs",
     "verify:e01a": "node tools/e01a-browser.mjs verify",
     "capture:e01a": "node tools/e01a-browser.mjs capture",
-    "bench:e01a": "node tools/e01a-browser.mjs bench"
+    "bench:e01a": "node tools/e01a-browser.mjs bench",
+    "capture:e01a2": "node tools/e01a2-browser.mjs capture",
+    "bench:e01a2": "node tools/e01a2-browser.mjs bench",
+    "portable:e01a2": "node tools/e01a2-portable.mjs",
+    "verify:portable:e01a2": "node tools/e01a2-browser.mjs portable"
   },
   "dependencies": {
     "three": "0.187.0"

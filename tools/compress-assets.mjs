@@ -14,6 +14,12 @@ for (const name of ['recinto-visual', 'viajero']) {
   const file = fileURLToPath(new URL(`../client/public/assets/e01a/${name}.glb`, import.meta.url));
   const before = (await stat(file)).size;
   const document = await io.read(file);
+  for (const material of document.getRoot().listMaterials()) {
+    const normal = material.getNormalTexture();
+    if (normal && normal === material.getBaseColorTexture()) {
+      throw new Error(`${name}/${material.getName()}: color y normales comparten la misma textura`);
+    }
+  }
   if (document.getRoot().listExtensionsUsed().some((extension) => extension.extensionName.includes('meshopt_compression'))) {
     console.log(`${name}: ya comprimido`);
     continue;

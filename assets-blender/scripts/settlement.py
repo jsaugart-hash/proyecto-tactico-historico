@@ -4,8 +4,11 @@ import math
 import bpy
 
 from architecture import (ADOBE, EARTH, IRON, MORTAR, STONE, TILE, WOOD, barrel,
-                          basket, crate, facade, market_stall, roof, tree, walls)
-from geometry import MeshBatch, RNG, collection, material
+                          basket, crate, facade, market_stall, roof, walls)
+from geometry import MATERIALS, MeshBatch, RNG, collection, material
+from surfaces import terrain_atlas, terrain_height
+from vegetation import tree as branched_tree, scrub
+from workshops import detail_facade, workshop_props
 
 
 BUILDINGS = [
@@ -35,7 +38,10 @@ def init_materials():
         "Mimbre": ((.45,.31,.16),2,.91,0,1.5),
         "Fruta": ((.64,.40,.124),2,.77,0,.9),
         "Tierra": ((.47,.38,.275),.29,.99,0,1.85),
-        "Talud": ((.31,.25,.181),.4,.99,0,1.8),
+        "Talud": ((.298,.251,.170),.38,.99,0,1.15),
+        "Mapa del terreno": ((.48,.41,.30),0,.92,0,1),
+        "Revoco": ((.67,.579,.442),1.2,.89,0,1.05),
+        "Basamento": ((.46,.458,.391),.91,.92,0,1),
         "Polvo": ((.56,.459,.339),.52,.98,0,1.4),
         "Olivo": ((.32,.37,.229),.9,.94,0,1),
         "Encina": ((.242,.32,.201),.85,.94,0,1.2),
@@ -43,6 +49,7 @@ def init_materials():
         "Cerámica": ((.59,.316,.194),1.4,.79,0,1.2),
     }.items():
         material(name,*args)
+    terrain_atlas(MATERIALS["Mapa del terreno"][0],BUILDINGS)
 
 
 class Stage:
@@ -63,47 +70,57 @@ class Stage:
 
 def terrain(stage):
     batch = MeshBatch("Terreno_de_60_m")
-    levels = [(-3.2,29.4),(-2.8,30),(-1.9,30),(-.58,30),(0,30)]
-    outline = [(-1,-1),(1,-1),(1,1),(-1,1)]
-    batch.loft([[(x*r,y*r,z) for x,y in outline] for z,r in levels],"Talud",.87,False)
-    def terrain_tint(x,y):
-        path = min(abs(x-1)*.86,abs(y+6)*1.12,abs(y-6)*1.32)
-        t = max(0,min(1,(6-path)/6))
-        f = .82 + .106*t + .035*math.cos(.36*x+.25*y) + .027*math.sin(.55*y-.11*x)
-        return (f, f*.98, f*.95)
-    for index in range(25):
-        x0=-30+index*2.4
-        for j in range(25):
-            y0=-30+j*2.4
-            points=[(x0,y0,.003),(x0+2.4,y0,.003),(x0+2.4,y0+2.4,.003),(x0,y0+2.4,.003)]
-            batch.shape(points,[(0,1,2,3)],EARTH,corner_tints=[terrain_tint(x,y) for x,y,_ in points])
-    for i in range(115):
-        side=i%4
-        w=RNG.uniform(.5,2.1)
-        p=RNG.uniform(-29.6,29.6)
-        z=RNG.uniform(-2.72,-.38)
-        x,y=((p,29.77),(-29.77,p),(p,-29.77),(29.77,p))[side]
-        batch.box((x,y,z),(min(w, 2*(30-abs(x))),min(w,2*(30-abs(y))),RNG.uniform(.15,.43)),
-                  "Talud",.068,0,RNG.uniform(.65,1.15))
+    # The diorama retains its datum and metric boundary. Its substrate is shallow
+    # and broken up at the edges, with relief restricted to peripheral decoration.
+    n=50
+    support = MeshBatch("TerrainSurface_001")
+    for i in range(n):
+        x0=-30+i*60/n
+        ifinal=x0+60/n
+        for j in range(n):
+            y0=-30+j*60/n
+            yh=y0+60/n
+            corners=[(x0,y0),(ifinal,y0),(ifinal,yh),(x0,yh)]
+            points=[(x,y,.003+terrain_height(x,y)) for x,y in corners]
+            batch.shape(points,[(0,1,2,3)],"Mapa del terreno",.98,True)
+            if max(abs(x0),abs(ifinal),abs(y0),abs(yh))>25:
+                support.shape(points,[(0,1,2,3)],MORTAR)
+    perimeter=[(-30+i*60/n,-30) for i in range(n)]
+    perimeter.extend((30,-30+i*60/n) for i in range(n))
+    perimeter.extend((30-i*60/n,30) for i in range(n))
+    perimeter.extend((-30,30-i*60/n) for i in range(n))
+    rim=[[(x*(1 if layer else .997),y*(1 if layer else .997),
+           (-.82+.07*math.sin(i*1.47)) if layer==0 else terrain_height(x,y))
+          for i,(x,y) in enumerate(perimeter)] for layer in (0,1)]
+    count=len(perimeter)
+    batch.shape(rim[0]+rim[1],[(i,(i+1)%count,(i+1)%count+count,i+count) for i in range(count)],"Talud",.87)
     batch.build(stage.visual)
     stage.collider("Floor",(0,0,-.25),(60,60,.5))
-    trim = MeshBatch("Pavimento_y_caminos")
-    for j in range(410):
-        if j<270:
-            x,y=RNG.uniform(-9.1,10.5),RNG.uniform(-13.6,5.3)
-        else:
-            x=RNG.uniform(-3.3,4.2)
-            y=RNG.uniform(-21.7,16.3)
-        # Sparse worn stone clusters keep long runs of dirt readable from above.
-        if math.sin(x*.73+y*.44)+math.sin(y*.59) < -.72:
+    support.build(stage.collision)
+    # Laid stone courses survive as patches along the main road, with quiet
+    # negative space between them and isolated debris along the walls.
+    regions={}
+    for j in range(475):
+        y=RNG.uniform(-19.1,14.8)
+        x=RNG.uniform(-8.9,8.5) if j<196 else RNG.uniform(-3.3,4.2)
+        cluster=math.sin(x*.71+y*.38)+.84*math.sin(y*.62)+.45*math.cos(x*1.36-y*.19)
+        if cluster < .11:
             continue
-        trim.box((x,y,.036),(RNG.uniform(.24,.79),RNG.uniform(.22,.62),RNG.uniform(.08,.14)),
-                 STONE,.046,RNG.uniform(-.45,.45),RNG.uniform(.64,1.0))
-    for j in range(180):
-        x,y=RNG.uniform(-28.5,28.5),RNG.uniform(-27.9,28.6)
-        trim.box((x,y,.027),(RNG.uniform(.09,.43),RNG.uniform(.11,.29),RNG.uniform(.08,.19)),
-                 STONE,.035,RNG.random()*math.tau,RNG.uniform(.51,.89))
-    trim.build(stage.visual)
+        key=(int(x>0),int(y>0))
+        batch=regions.setdefault(key,MeshBatch(f"Pavimento_{key[0]}_{key[1]}"))
+        sx,sy=RNG.uniform(.21,.57),RNG.uniform(.19,.42)
+        batch.box((x,y,.025),(sx,sy,RNG.uniform(.05,.074)),
+                  STONE if j%5 else "Basamento",.039,RNG.uniform(-.39,.39),RNG.uniform(.66,.94))
+    for j in range(245):
+        x,y=RNG.uniform(-29.1,29.1),RNG.uniform(-28.9,28.9)
+        key=(int(x>0),int(y>0))
+        batch=regions.setdefault(key,MeshBatch(f"Pavimento_{key[0]}_{key[1]}"))
+        z=terrain_height(x,y)+.015
+        size=RNG.uniform(.10,.30)*(2.18 if (abs(x)>23 or abs(y)>24) and j%5==0 else 1)
+        batch.box((x,y,z),(size,size*RNG.uniform(.58,1.21),size*.37),
+                  "Basamento",size*.16,RNG.random()*math.tau,RNG.uniform(.53,.87))
+    for section in regions.values():
+        section.build(stage.visual)
 
 
 def building(stage, data, index):
@@ -192,6 +209,7 @@ def building(stage, data, index):
             awning.shape(vs,[(0,4,5,3),(4,1,2,5)],TILE,tone*RNG.uniform(.55,.99))
             body.beam((xp,ay-1.12,2.64),(xp,ay+1.12,3.29),.105,WOOD,.67,4)
         awning.build(module)
+    detail_facade(body,index,x,y,w,d,h)
     body.build(module)
     roof(roofer,(x,y),w+.85,d+.87,h,r,form,tone)
     roofer.build(module)
@@ -205,6 +223,9 @@ def building(stage, data, index):
         interior(stage,x,y,w,d,module)
     else:
         stage.wall_collider(x,y,w+.58,d+.58,0,h)
+        if index == 3:
+            for xp in (x-4.1,x-1.42,x+1.32,x+4.0):
+                stage.wall_collider(xp,front-1.264,.52,.56,0,2.55)
 
 
 def interior(stage,x,y,w,d,module):
@@ -238,9 +259,9 @@ def interior(stage,x,y,w,d,module):
 
 
 def fortifications(stage):
-    batch=MeshBatch("Muralla_y_puerta")
-    for a,b in [((-23.5,19),(23.5,19)),((-23.5,-18),(-23.5,19)),
-                ((23.5,5),(23.5,19)),((-22,-22),(-4,-22)),((2,-22),(10,-22))]:
+    for segment,(a,b) in enumerate([((-23.5,19),(23.5,19)),((-23.5,-18),(-23.5,19)),
+                ((23.5,5),(23.5,19)),((-22,-22),(-4,-22)),((2,-22),(10,-22))]):
+        batch=MeshBatch(f"Cortina_{segment:02}")
         length=math.dist(a,b)
         horizontal=abs(a[1]-b[1])<.001
         h=4.2 if a[1]<-20 else 5.25
@@ -257,6 +278,20 @@ def fortifications(stage):
                       STONE,.065,tint=RNG.uniform(.67,.99))
             batch.box((*p,h+.951),(1.01,.90,.15) if horizontal else (.90,1.01,.15),
                       STONE,.032,tint=.84)
+        for i in range(1,max(2,round(length/6.7))):
+            t=i/max(2,round(length/6.7))
+            px,py=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t
+            sign=1 if segment in (0,2) else -1
+            if horizontal:
+                px,py=px,py+.82*sign
+            else:
+                px,py=px+.82*sign,py
+            for row in range(4):
+                foot=1.13-row*.17
+                batch.box((px,py,.25+row*.48),(foot,.84,.49) if horizontal else (.84,foot,.49),
+                          "Basamento",.075,tint=.82+row*.036)
+        batch.build(stage.visual)
+    batch=MeshBatch("Puerta_del_recinto")
     # A true walk-through opening with a voussoir arch and a sunken portcullis.
     cx,cy=-1,-22
     span=3.0
@@ -276,10 +311,12 @@ def fortifications(stage):
     for j in range(7):
         x=cx+(j-3)*.51
         batch.beam((x,cy-.46,3.15),(x,cy-.46,4.45-abs(j)*.19),.115,IRON,.70,4)
-    for x,y,r,h in [(-23.5,19,3.17,8.65),(23.5,19,2.72,7.88),(-23.5,-17.5,2.34,6.65)]:
-        tower(batch,x,y,r,h,10)
-        stage.wall_collider(x,y,r*1.68,r*1.68,0,h)
     batch.build(stage.visual)
+    for i,(x,y,r,h) in enumerate([(-23.5,19,3.17,8.65),(23.5,19,2.72,7.88),(-23.5,-17.5,2.34,6.65)]):
+        batch=MeshBatch(f"Torre_{i}")
+        tower(batch,x,y,r,h,10 if i!=1 else 8)
+        stage.wall_collider(x,y,r*1.68,r*1.68,0,h)
+        batch.build(stage.visual)
 
 
 def tower(batch,x,y,radius,h,sides):
@@ -361,16 +398,25 @@ def gardens(stage):
     sections={}
     for x,y,size,color in [(-25.8,8,1.15,"Encina"),(-26.5,-5.7,.98,"Olivo"),(-15.8,-21.7,1.11,"Olivo"),
                            (25.7,-13.6,1.33,"Encina"),(25.1,-17.9,.88,"Olivo"),(24.1,-5.0,1.04,"Olivo"),
-                           (27.0,9.3,1.12,"Encina"),(11.9,23.1,1.28,"Encina"),(5.2,23.3,.96,"Olivo"),
+                           (26.0,9.3,1.12,"Encina"),(11.9,23.1,1.28,"Encina"),(5.2,23.3,.96,"Olivo"),
                            (-11.6,22.3,1.13,"Olivo"),(-13.0,-2.8,.82,"Olivo"),(11.8,-18.3,.94,"Olivo")]:
         i=(int(x>0),int(y>0))
         batch=sections.setdefault(i,MeshBatch(f"Vegetación_{i[0]}_{i[1]}"))
-        tree(batch,x,y,size,color)
+        hero_tree = MeshBatch(f"Follaje_{x}_{y}")
+        state = rng.getstate()
+        branched_tree(hero_tree,x,y,size,color)
+        hero_tree.build(stage.visual)
+        end_state = rng.getstate()
+        rng.setstate(state)
+        lod = MeshBatch(f"FollajeLOD_{x}_{y}")
+        branched_tree(lod,x,y,size,color,coarse=True)
+        lod.build(stage.visual)
+        rng.setstate(end_state)
         stage.wall_collider(x,y,.41*size,.41*size,0,2.45*size)
         for j in range(12):
             xx, yy=x+rng.uniform(-2.6,2.6), y+rng.uniform(-2.6,2.6)
             rr=rng.uniform(.14,.61)
-            batch.organic((xx,yy,.22),(rr,rr*.83,rr*.55),"Olivo",rng.uniform(.52,.96),8,5)
+            scrub(batch,xx,yy,rr,"Olivo")
     for k in range(440):
         x,y=rng.uniform(-28.8,28.8),rng.uniform(-28.8,28.8)
         if abs(x)<20 and abs(y)<16 and rng.random()<.77:
@@ -415,6 +461,7 @@ def create_settlement():
         building(stage,data,index)
     fortifications(stage)
     market(stage)
+    workshop_props(stage,BUILDINGS)
     gardens(stage)
     terrace(stage)
     return stage

@@ -33,7 +33,7 @@ def export_pbr(path, objects, animated=False):
     # The Blender reference shader does the equivalent with an explicit multiply node.
     for mat, _ in MATERIALS.values():
         nodes=mat.node_tree.nodes
-        mat.node_tree.links.new(nodes.get("Image Texture").outputs["Color"],
+        mat.node_tree.links.new(nodes.get("Base Color Texture").outputs["Color"],
                                 nodes.get("Principled BSDF").inputs["Base Color"])
     try:
         export(path,objects,animated)
@@ -53,7 +53,7 @@ def presentation(scene):
     scene.world.use_nodes=True
     background=scene.world.node_tree.nodes.get("Background")
     background.inputs["Color"].default_value=(.24,.35,.47,1)
-    background.inputs["Strength"].default_value=.42
+    background.inputs["Strength"].default_value=.51
 
     camera=bpy.data.objects.new("Referencia general",bpy.data.cameras.new("Ortográfica"))
     scene.collection.objects.link(camera)
@@ -65,10 +65,10 @@ def presentation(scene):
 
     sun=bpy.data.objects.new("Sol de tarde",bpy.data.lights.new("Sol de tarde","SUN"))
     scene.collection.objects.link(sun)
-    sun.location=(-28,-18,39)
+    sun.location=(-36,-20,31)
     point(sun,(0,0,0))
-    sun.data.energy=2.1
-    sun.data.color=(1,.87,.70)
+    sun.data.energy=2.43
+    sun.data.color=(1,.91,.77)
     sun.data.angle=.11
 
     fill=bpy.data.objects.new("Rebote del cielo",bpy.data.lights.new("Rebote del cielo","AREA"))
@@ -81,6 +81,7 @@ def presentation(scene):
     fill.data.color=(.72,.84,1)
 
     scene.view_settings.view_transform="AgX"
+    scene.view_settings.exposure=.29
     scene.render.engine="CYCLES"
     scene.cycles.device="CPU"
     scene.cycles.samples=48
@@ -115,6 +116,10 @@ def main(args):
         obj.hide_render=True
     export(ASSETS/"recinto-colision.glb",list(stage.collision.objects))
     stage.collision.hide_viewport=True
+    for obj in stage.visual.all_objects:
+        if obj.name.startswith("FollajeLOD_"):
+            obj.hide_render=True
+            obj.hide_viewport=True
     presentation(scene)
     bpy.ops.wm.save_as_mainfile(compress=True,filepath=str(SOURCES/"environments/recinto-1180.blend"))
     reset()
@@ -123,7 +128,9 @@ def main(args):
     bpy.ops.wm.save_as_mainfile(compress=True,filepath=str(SOURCES/"characters/viajero.blend"))
     if args.render_reference:
         bpy.ops.wm.open_mainfile(filepath=str(SOURCES/"environments/recinto-1180.blend"))
-        bpy.context.scene.render.filepath=str(ROOT/"docs/evidence/E01A/09-blender-referencia.png")
+        reference=ROOT/"docs/evidence/E01A.2/referencia-blender.png"
+        reference.parent.mkdir(parents=True,exist_ok=True)
+        bpy.context.scene.render.filepath=str(reference)
         bpy.ops.render.render(write_still=True)
 
 

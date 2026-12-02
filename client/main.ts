@@ -1,5 +1,5 @@
 import './style.css';
-import { makeScene, validView, type Quality, type View } from './engine/scene.ts';
+import { makeScene, tacticalDistances, validView, type Quality, type View } from './engine/scene.ts';
 import { bindControls } from './ui/controls.ts';
 import { makeMinimap } from './ui/minimap.ts';
 
@@ -18,6 +18,7 @@ async function start() {
     const roof = byId<HTMLButtonElement>('cutaway');
     const quality = byId<HTMLSelectElement>('quality');
     const tactical = byId<HTMLButtonElement>('tactical');
+    const distance = byId<HTMLSelectElement>('distance');
     const overview = byId<HTMLButtonElement>('overview');
     const metrics = byId<HTMLOutputElement>('metrics');
     const toggleMetrics = byId<HTMLButtonElement>('metrics-toggle');
@@ -41,6 +42,12 @@ async function start() {
     }));
     tactical.addEventListener('click', () => select('tactical'));
     overview.addEventListener('click', () => select('overview'));
+    distance.addEventListener('change', () => {
+      app.setTacticalDistance(distance.value as keyof typeof tacticalDistances);
+      pressed(tactical, true);
+      pressed(overview, false);
+      pressed(roof, app.roofHidden);
+    });
     roof.addEventListener('click', cutaway);
     quality.addEventListener('change', () => app.applyQuality(quality.value as Quality));
     byId('rotate-left').addEventListener('click', () => app.rig.yaw -= Math.PI / 8);

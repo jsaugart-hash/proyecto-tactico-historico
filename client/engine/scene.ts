@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, Box3, Color, DirectionalLight, Frustum, HemisphereLight,
+  AgXToneMapping, Box3, Color, DirectionalLight, Frustum, HemisphereLight,
   Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -11,10 +11,16 @@ import type { MotionInput } from '../ui/controls.ts';
 
 const SPAWN: [number, number, number] = [1.5, 0, 7.6];
 const MARKET: [number, number, number] = [0, .8, 6];
+export const tacticalDistances = {
+  near: { span: 14, pitch: .69 },
+  standard: { span: 24, pitch: .69 },
+  wide: { span: 34, pitch: .69 },
+};
+
 const PITCH = Math.atan2(63.8, Math.hypot(51, 72));
 const views = {
   overview: { target: [0, 1.2, 0], span: 57.375, yaw: DEFAULT_YAW, pitch: PITCH },
-  tactical: { target: [1.5, .4, 7.6], span: 34, yaw: DEFAULT_YAW, pitch: .69 },
+  tactical: { target: [1.5, .4, 7.6], yaw: DEFAULT_YAW, ...tacticalDistances.standard },
   market: { target: MARKET, span: 17.8, yaw: .45, pitch: .70 },
   alley: { target: [-10.3, .92, -6.3], span: 11.6, yaw: .95, pitch: .68 },
   wall: { target: [-20.5, 2.45, -16.9], span: 16, yaw: -.38, pitch: .52 },
@@ -61,18 +67,18 @@ export async function makeScene(parent: HTMLElement) {
   if (!gl) throw new Error('Esta muestra requiere un navegador con WebGL 2.');
   const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
   renderer.setClearColor(0, 0);
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMapping = AgXToneMapping;
+  renderer.toneMappingExposure = 1.19;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   parent.appendChild(canvas);
 
   const scene = new Scene();
   const rig = new TacticalCamera();
-  const skyLight = new HemisphereLight(0xffeed9, 0x7d6852, 1.85);
+  const skyLight = new HemisphereLight(0xe4eeff, 0x96846e, 1.43);
   scene.add(skyLight);
-  const sun = new DirectionalLight(0xffe6c6, 2.25);
-  sun.position.set(-29, 42, 28);
+  const sun = new DirectionalLight(0xffecd4, 2.57);
+  sun.position.set(-36, 31, 20);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 2, far: 140 });
   sun.shadow.bias = -.00048;
@@ -82,16 +88,25 @@ export async function makeScene(parent: HTMLElement) {
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const assetUrl = `${import.meta.env.BASE_URL}assets/e01a/`;
-  const [visual, collision, actor] = await Promise.all([
-    loader.loadAsync(`${assetUrl}recinto-visual.glb`),
-    loader.loadAsync(`${assetUrl}recinto-colision.glb`),
-    loader.loadAsync(`${assetUrl}viajero.glb`),
-  ]);
+  const assetScope = window as Window & { pthEmbeddedAssets?: Record<string, string> };
+  const embedded = assetScope.pthEmbeddedAssets;
+  delete assetScope.pthEmbeddedAssets;
+  const [visual, collision, actor] = await Promise.all(['recinto-visual.glb','recinto-colision.glb','viajero.glb'].map((name) => {
+    if (!embedded) return loader.loadAsync(assetUrl + name);
+    const binary = atob(embedded[name]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
+    return loader.parseAsync(bytes.buffer, '');
+  }));
 
   const world = new SampleCollision(readColliders(collision.scene));
   const roof = visual.scene.getObjectByName('Roof_Interior_Posada');
   if (!roof) throw new Error('El escenario no incluye la cubierta de la posada');
+  const highFoliage: Object3D[] = [];
+  const lowFoliage: Object3D[] = [];
   visual.scene.traverse((object) => {
+    if (object.name.startsWith('Follaje_')) highFoliage.push(object);
+    if (object.name.startsWith('FollajeLOD_')) lowFoliage.push(object);
     if (isMesh(object)) {
       object.castShadow = true;
       object.receiveShadow = true;
@@ -145,6 +160,9 @@ export async function makeScene(parent: HTMLElement) {
   });
 
   let view: View = 'tactical';
+  let tacticalDistance: keyof typeof tacticalDistances = 'standard';
+  let crowdCount = 15;
+  let freezeActors = false;
   let quality: Quality = 'medium';
   let cutaway = false;
   let roofOverride: boolean | null = null;
@@ -174,6 +192,8 @@ export async function makeScene(parent: HTMLElement) {
   }
   function applyQuality(mode: Quality) {
     quality = mode;
+    for (const tree of highFoliage) tree.visible = mode !== 'low';
+    for (const tree of lowFoliage) tree.visible = mode === 'low';
     const preset = settings[mode];
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dpr));
     renderer.shadowMap.enabled = preset.shadow > 0 && view !== 'character';
@@ -197,9 +217,9 @@ export async function makeScene(parent: HTMLElement) {
   function selectView(newView: View) {
     view = newView;
     roofOverride = null;
-    const data = views[newView];
+    const data = newView === 'tactical' ? { ...views.tactical, ...tacticalDistances[tacticalDistance] } : views[newView];
     rig.setView(data.target, data.span, data.yaw, data.pitch, newView === 'tactical');
-    for (const character of extras.values()) character.root.visible = newView === 'crowd';
+    updateCrowd();
     const portrait = newView === 'character';
     visual.scene.visible = !portrait;
     scene.background = portrait ? lightStage : null;
@@ -233,10 +253,14 @@ export async function makeScene(parent: HTMLElement) {
     } else {
       renderer.shadowMap.enabled = settings[quality].shadow > 0;
       renderer.shadowMap.needsUpdate = true;
-      skyLight.intensity = 1.85;
+      skyLight.intensity = 1.43;
     }
     player.setClip('Idle_Stand');
     rig.update(player.root.position, 0);
+  }
+  function updateCrowd() {
+    let visible = 1;
+    for (const character of extras.values()) character.root.visible = view === 'crowd' && visible++ < crowdCount;
   }
   function charactersInFrustum() {
     project.multiplyMatrices(rig.camera.projectionMatrix, rig.camera.matrixWorldInverse);
@@ -310,10 +334,11 @@ export async function makeScene(parent: HTMLElement) {
       if (measuring) elapsed += delta;
       else if (frameSamples.length > 180) frameSamples.shift();
     }
-    updatePlayer(dt);
-    if (view === 'crowd') {
+    if (!freezeActors) updatePlayer(dt);
+    if (view === 'crowd' && !freezeActors) {
       const time = now * .001;
       for (const [index, character] of extras) {
+        if (!character.root.visible) continue;
         const [x,z] = crowdFormation[index];
         const moving = index % 4 !== 0;
         const phase = time * .52 + index * 1.99;
@@ -349,6 +374,24 @@ export async function makeScene(parent: HTMLElement) {
 
   return {
     rig, world, player, information, stats, selectView, applyQuality,
+    setTacticalDistance(distance: keyof typeof tacticalDistances) {
+      tacticalDistance = distance;
+      selectView('tactical');
+    },
+    setCrowdCount(count: number) {
+      crowdCount = Math.max(1, Math.min(15, count));
+      updateCrowd();
+    },
+    freezeActors() {
+      freezeActors = true;
+      player.mixer.setTime(.34);
+      for (const [index, character] of extras) {
+        const [x,z] = crowdFormation[index];
+        character.root.position.set(x,0,z);
+        character.root.rotation.y = Math.PI * (index * .39 - .5);
+        character.mixer.setTime(index * .137);
+      }
+    },
     get view() { return view; },
     get quality() { return quality; },
     get roofHidden() { return cutaway; },

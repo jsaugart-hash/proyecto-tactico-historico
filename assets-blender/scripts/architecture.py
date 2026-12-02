@@ -30,8 +30,10 @@ def walls(batch, start, end, lower, height, thickness=.55, finish=STONE):
                 side_thickness = thickness + RNG.uniform(.015, .07)
                 batch.box(pos(t+span/2, 0, lower+(row+.5)*row_height),
                           (span-.026, side_thickness, row_height-.028),
-                          finish, .017 if finish == STONE and RNG.random() < .18 else 0,
-                          angle + RNG.uniform(-.019,.019), RNG.uniform(.55,.98),bevel_z=False)
+                          "Basamento" if finish == STONE and (lower+row*row_height < .68 or RNG.random() < .065) else finish,
+                          .027 if finish == STONE and RNG.random() < .29 else 0,
+                          angle + RNG.uniform(-.019,.019), min(1,RNG.uniform(.64,.99)-.09*math.exp(-(lower+row*row_height)/.53)+.07*math.sin((t+lower)*.75)),
+                          bevel_z=False)
             t += span
 
 
@@ -116,7 +118,7 @@ def roof(batch, center, width, depth, eave, rise, form="gable", tone=1):
                 faces = [(q,q+5,q+6,q+1) for q in range(4)]
                 if side > 0:
                     faces = [tuple(reversed(f)) for f in faces]
-                batch.shape(tile,faces,TILE,tone*RNG.uniform(.52,1),True)
+                batch.shape(tile,faces,TILE,tone*RNG.uniform(.66,1)*(1-.13*math.exp(-i*.29)),True)
     if form != "lean":
         for j in range(max(3,round(depth/.40))):
             n = max(3,round(depth/.40))
