@@ -1,0 +1,26 @@
+{
+  "general": {
+    "calls": 210,
+    "triangles": 280888,
+    "textures": 5,
+    "gpuTextures": 6,
+    "compressedFormats": [
+      36492,
+      36492,
+      36492,
+      36492
+    ],
+    "loadMs": 583,
+    "fps": 3.2,
+    "quality": "low",
+    "position": [
+      1.499966025352478,
+      -0.8136631041765213,
+      12.00002384185791
+    ],
+    "clip": "Idle_Stand",
+    "azimuth": 0.63,
+    "span": 66,
+    "following": false
+  }
+}

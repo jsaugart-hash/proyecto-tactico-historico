@@ -1,0 +1,74 @@
+{
+  "low": {
+    "calls": 61,
+    "triangles": 92928,
+    "textures": 5,
+    "gpuTextures": 6,
+    "compressedFormats": [
+      36492,
+      36492,
+      36492,
+      36492
+    ],
+    "loadMs": 530,
+    "fps": 6,
+    "quality": "low",
+    "position": [
+      1.4999624490737915,
+      -0.8134631752967835,
+      12.000027656555176
+    ],
+    "clip": "Idle_Stand",
+    "azimuth": 0.53,
+    "span": 25,
+    "following": true
+  },
+  "medium": {
+    "calls": 61,
+    "triangles": 92928,
+    "textures": 5,
+    "gpuTextures": 7,
+    "compressedFormats": [
+      36492,
+      36492,
+      36492,
+      36492
+    ],
+    "loadMs": 590,
+    "fps": 4.2,
+    "quality": "medium",
+    "position": [
+      1.4999481439590454,
+      -0.812663459777832,
+      12.000042915344238
+    ],
+    "clip": "Idle_Stand",
+    "azimuth": 0.53,
+    "span": 25,
+    "following": true
+  },
+  "high": {
+    "calls": 61,
+    "triangles": 92928,
+    "textures": 5,
+    "gpuTextures": 7,
+    "compressedFormats": [
+      36492,
+      36492,
+      36492,
+      36492
+    ],
+    "loadMs": 490,
+    "fps": 3.8,
+    "quality": "high",
+    "position": [
+      1.499966025352478,
+      -0.8136631041765213,
+      12.00002384185791
+    ],
+    "clip": "Idle_Stand",
+    "azimuth": 0.53,
+    "span": 25,
+    "following": true
+  }
+}
