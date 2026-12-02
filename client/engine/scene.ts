@@ -1,6 +1,6 @@
 import {
   AgXToneMapping, Box3, Color, DirectionalLight, Frustum, HemisphereLight,
-  Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D,
+  InstancedMesh, Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -9,24 +9,26 @@ import { readColliders, SampleCollision } from './collision.ts';
 import { DEFAULT_YAW, TacticalCamera } from './camera.ts';
 import type { MotionInput } from '../ui/controls.ts';
 
-const SPAWN: [number, number, number] = [1.5, 0, 7.6];
+import { plazaCamera, plazaSpawn as SPAWN, plazaFormation as crowdFormation, skyProbe, lightPresets, type LightPreset } from './premium.ts';
+
 const MARKET: [number, number, number] = [0, .8, 6];
 export const tacticalDistances = {
-  near: { span: 14, pitch: .69 },
-  standard: { span: 24, pitch: .69 },
-  wide: { span: 34, pitch: .69 },
+  near: { span: 12, pitch: plazaCamera.pitch },
+  standard: { span: 16, pitch: plazaCamera.pitch },
+  street: { span: 20, pitch: plazaCamera.pitch },
+  wide: { span: 24, pitch: plazaCamera.pitch },
 };
 
 const PITCH = Math.atan2(63.8, Math.hypot(51, 72));
 const views = {
   overview: { target: [0, 1.2, 0], span: 57.375, yaw: DEFAULT_YAW, pitch: PITCH },
-  tactical: { target: [1.5, .4, 7.6], yaw: DEFAULT_YAW, ...tacticalDistances.standard },
+  tactical: { ...plazaCamera, ...tacticalDistances.standard },
   market: { target: MARKET, span: 17.8, yaw: .45, pitch: .70 },
   alley: { target: [-10.3, .92, -6.3], span: 11.6, yaw: .95, pitch: .68 },
   wall: { target: [-20.5, 2.45, -16.9], span: 16, yaw: -.38, pitch: .52 },
   character: { target: [0, .96, 0], span: 2.22, yaw: .48, pitch: .12 },
   interior: { target: [16.3, .35, 0], span: 9.5, yaw: .53, pitch: 1.18 },
-  crowd: { target: [0, .65, 8.5], span: 18.5, yaw: .34, pitch: .93 },
+  crowd: plazaCamera,
 } satisfies Record<string, { target: [number, number, number]; span: number; yaw: number; pitch: number }>;
 
 export type View = keyof typeof views;
@@ -39,14 +41,6 @@ const settings = {
 
 const noInput: MotionInput = { horizontal: 0, vertical: 0, running: false };
 const isMesh = (object: Object3D): object is Mesh => 'isMesh' in object;
-const crowdFormation: Array<[number, number]> = [
-  [-3.8, .4], [-.65, .25], [2.4, .75],
-  [-3.85, 3.28], [1.32, 3.09], [3.58, 3.65],
-  [-3.25, 6.50], [1.5, 7.6], [-.95, 6.45],
-  [-3.90, 9.56], [-1.05, 9.97], [2.60, 9.72],
-  [-3.8, 13.04], [-1.22, 12.9], [2.34, 13.6],
-];
-
 export function validView(value: string | null): value is View {
   return value !== null && Object.hasOwn(views, value);
 }
@@ -91,7 +85,9 @@ export async function makeScene(parent: HTMLElement) {
   const assetScope = window as Window & { pthEmbeddedAssets?: Record<string, string> };
   const embedded = assetScope.pthEmbeddedAssets;
   delete assetScope.pthEmbeddedAssets;
-  const [visual, collision, actor] = await Promise.all(['recinto-visual.glb','recinto-colision.glb','viajero.glb'].map((name) => {
+  const [visual, collision, actor, premium, premiumCollision, actorLod] = await Promise.all([
+    'recinto-visual.glb','recinto-colision.glb','viajero.glb','oficios-visual.glb','oficios-colision.glb','viajero-lod.glb',
+  ].map((name) => {
     if (!embedded) return loader.loadAsync(assetUrl + name);
     const binary = atob(embedded[name]);
     const bytes = new Uint8Array(binary.length);
@@ -99,7 +95,8 @@ export async function makeScene(parent: HTMLElement) {
     return loader.parseAsync(bytes.buffer, '');
   }));
 
-  const world = new SampleCollision(readColliders(collision.scene));
+  const world = new SampleCollision([...readColliders(collision.scene), ...readColliders(premiumCollision.scene)]);
+  visual.scene.add(premium.scene);
   const roof = visual.scene.getObjectByName('Roof_Interior_Posada');
   if (!roof) throw new Error('El escenario no incluye la cubierta de la posada');
   const highFoliage: Object3D[] = [];
@@ -115,32 +112,25 @@ export async function makeScene(parent: HTMLElement) {
   scene.add(visual.scene);
 
   const initCharacter = createCharacterFactory(actor.scene, actor.animations);
+  const initCrowdActor = createCharacterFactory(actorLod.scene, actorLod.animations);
   const player = initCharacter(true);
   scene.add(player.root);
   player.root.position.set(...SPAWN);
   const extras = new Map<number, ReturnType<typeof initCharacter>>();
-  const dyedMaterials = new Map<string, MeshStandardMaterial>();
+  let crowdShadows: InstancedMesh | undefined;
   for (const [index, [x, z]] of crowdFormation.entries()) {
     if (index === 7) continue;
-    const character = initCharacter();
+    const character = initCrowdActor();
     character.root.position.set(x, 0, z);
     character.root.rotation.y = Math.PI * (index * .39 - .5);
     character.mixer.update(index * .137);
-    const palette = [0xd8af84, 0xb9c7aa, 0xe7d2ac, 0xabafc9];
-    const dye = palette[index % palette.length];
-    character.body.traverse((object) => {
-      if (!isMesh(object) || !(object.material instanceof MeshStandardMaterial)) return;
-      const source = object.material;
-      if (source.name !== 'Paño índigo' && source.name !== 'Lana granate') return;
-      const key = `${source.uuid}:${dye}`;
-      let material = dyedMaterials.get(key);
-      if (!material) {
-        material = source.clone();
-        material.color.setHex(dye);
-        dyedMaterials.set(key, material);
-      }
-      object.material = material;
-    });
+    if (!crowdShadows) {
+      crowdShadows = new InstancedMesh(character.shadow.geometry,character.shadow.material,14);
+      crowdShadows.frustumCulled = false;
+      crowdShadows.count = 0;
+      scene.add(crowdShadows);
+    }
+    character.root.remove(character.shadow);
     character.root.visible = false;
     scene.add(character.root);
     extras.set(index, character);
@@ -163,7 +153,10 @@ export async function makeScene(parent: HTMLElement) {
   let tacticalDistance: keyof typeof tacticalDistances = 'standard';
   let crowdCount = 15;
   let freezeActors = false;
+  let capturedFrame = false;
   let quality: Quality = 'medium';
+  let lighting: LightPreset = 'evening';
+  const sky = skyProbe();
   let cutaway = false;
   let roofOverride: boolean | null = null;
   let detailView = false;
@@ -192,8 +185,10 @@ export async function makeScene(parent: HTMLElement) {
   }
   function applyQuality(mode: Quality) {
     quality = mode;
-    for (const tree of highFoliage) tree.visible = mode !== 'low';
-    for (const tree of lowFoliage) tree.visible = mode === 'low';
+    const detailed = (tree: Object3D) => mode === 'high' || (mode === 'medium' && tree.name.includes('Premium'));
+    for (const tree of highFoliage) tree.visible = detailed(tree);
+    for (const tree of lowFoliage) tree.visible = !detailed(tree);
+    scene.environment = mode === 'low' ? null : sky;
     const preset = settings[mode];
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dpr));
     renderer.shadowMap.enabled = preset.shadow > 0 && view !== 'character';
@@ -207,6 +202,18 @@ export async function makeScene(parent: HTMLElement) {
       renderer.shadowMap.needsUpdate = true;
     }
     resize();
+  }
+  function setLighting(preset: LightPreset) {
+    lighting = preset;
+    const light = lightPresets[preset];
+    sun.color.setHex(light.sun);
+    sun.intensity = light.strength;
+    sun.position.set(light.angle[0],light.angle[1],light.angle[2]);
+    skyLight.color.setHex(light.sky);
+    skyLight.groundColor.setHex(light.ground);
+    skyLight.intensity = light.fill;
+    scene.environmentIntensity = light.ibl;
+    renderer.shadowMap.needsUpdate = true;
   }
   function toggleRoof(value: boolean) {
     if (!roof || cutaway === value) return;
@@ -253,7 +260,7 @@ export async function makeScene(parent: HTMLElement) {
     } else {
       renderer.shadowMap.enabled = settings[quality].shadow > 0;
       renderer.shadowMap.needsUpdate = true;
-      skyLight.intensity = 1.43;
+      skyLight.intensity = lightPresets[lighting].fill;
     }
     player.setClip('Idle_Stand');
     rig.update(player.root.position, 0);
@@ -325,6 +332,8 @@ export async function makeScene(parent: HTMLElement) {
     }
   }
   function animate(now: number) {
+    requestAnimationFrame(animate);
+    if (freezeActors && capturedFrame) return;
     const delta = now - previousFrame;
     previousFrame = now;
     if (!mountTime) mountTime = now;
@@ -350,15 +359,27 @@ export async function makeScene(parent: HTMLElement) {
         character.mixer.update(dt);
       }
     }
+    if (crowdShadows) {
+      let i = 0;
+      for (const character of extras.values()) {
+        if (!character.root.visible) continue;
+        character.root.updateMatrix();
+        character.shadow.updateMatrix();
+        project.multiplyMatrices(character.root.matrix,character.shadow.matrix);
+        crowdShadows.setMatrixAt(i++,project);
+      }
+      crowdShadows.count = i;
+      crowdShadows.instanceMatrix.needsUpdate = i > 0;
+    }
     rig.update(player.root.position, dt);
     renderer.render(scene, rig.camera);
+    capturedFrame = freezeActors;
     ({ calls: drawCalls, triangles } = renderer.info.render);
     textures = renderer.info.memory.textures;
     if (now - lastFrameTime >= 250) {
       onFrame?.();
       lastFrameTime = now;
     }
-    requestAnimationFrame(animate);
   }
   const information = {
     colliders: world.colliders.length,
@@ -368,12 +389,13 @@ export async function makeScene(parent: HTMLElement) {
     sockets: ['RightHand','LeftHand','Back','Head'].map((socket) => Boolean(actor.scene.getObjectByName(`Socket_${socket}`))),
   };
   window.addEventListener('resize', resize);
+  setLighting(lighting);
   applyQuality('medium');
   selectView('tactical');
   requestAnimationFrame(animate);
 
   return {
-    rig, world, player, information, stats, selectView, applyQuality,
+    rig, world, player, information, stats, selectView, applyQuality, setLighting,
     setTacticalDistance(distance: keyof typeof tacticalDistances) {
       tacticalDistance = distance;
       selectView('tactical');
@@ -384,6 +406,7 @@ export async function makeScene(parent: HTMLElement) {
     },
     freezeActors() {
       freezeActors = true;
+      capturedFrame = false;
       player.mixer.setTime(.34);
       for (const [index, character] of extras) {
         const [x,z] = crowdFormation[index];

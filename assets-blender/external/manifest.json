@@ -1,0 +1,475 @@
+{
+  "assets": [
+    {
+      "id": "rock_wall_04",
+      "name": "Rock Wall 04",
+      "source": "https://polyhaven.com/a/rock_wall_04",
+      "catalogUrl": "https://api.polyhaven.com/files/rock_wall_04",
+      "author": "Dario Barresi, Charlotte Baglioni",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "Photography"
+      },
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "resolution": "1K",
+      "changes": [],
+      "files": [
+        {
+          "file": "rock_wall_04/rock_wall_04_diff_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_wall_04/rock_wall_04_diff_1k.png",
+          "bytes": 5633449,
+          "format": "PNG",
+          "role": "Base Color",
+          "sha256": "970382dcf12cc0b56fdf2139be8e292b369e26187b162af31e705228b51635fe",
+          "providerMd5": "cdb8aecaada0d98be1aef59f5a5375e4",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "rock_wall_04/rock_wall_04_nor_gl_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_wall_04/rock_wall_04_nor_gl_1k.png",
+          "bytes": 5805033,
+          "format": "PNG",
+          "role": "Normal OpenGL",
+          "sha256": "9a656996e43eca6a9a4e61b48dc98aca3a3dfba75f465f1b44332d43939d2fb4",
+          "providerMd5": "fef1b7b902af962e4b9c86fd9f6f6dd9",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "rock_wall_04/rock_wall_04_rough_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_wall_04/rock_wall_04_rough_1k.png",
+          "bytes": 2262847,
+          "format": "PNG",
+          "role": "Roughness",
+          "sha256": "c866eaaea53da86c2544dd8a275422f1e348925ef3e3bf6b7bedd0fc6f535590",
+          "providerMd5": "d5f9128283112a4ac79593c6ad019594",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "rock_wall_04/rock_wall_04_ao_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_wall_04/rock_wall_04_ao_1k.png",
+          "bytes": 1901081,
+          "format": "PNG",
+          "role": "Ambient Occlusion",
+          "sha256": "9116f0d2185916369de31034804e0fd0e2075faee415aa0099fd4465e384ad81",
+          "providerMd5": "53a4480409d96c45c65f1660f17e53cd",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "format": "PNG (PBR)",
+      "file": "rock_wall_04/rock_wall_04_diff_1k.png",
+      "sha256": "970382dcf12cc0b56fdf2139be8e292b369e26187b162af31e705228b51635fe",
+      "bytes": 15602410
+    },
+    {
+      "id": "cobblestone_floor_001",
+      "name": "Cobblestone Floor 001",
+      "source": "https://polyhaven.com/a/cobblestone_floor_001",
+      "catalogUrl": "https://api.polyhaven.com/files/cobblestone_floor_001",
+      "author": "Rob Tuytel",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "resolution": "1K",
+      "changes": [],
+      "files": [
+        {
+          "file": "cobblestone_floor_001/cobblestone_floor_001_diff_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cobblestone_floor_001/cobblestone_floor_001_diff_1k.png",
+          "bytes": 2035399,
+          "format": "PNG",
+          "role": "Base Color",
+          "sha256": "bef4e72cfaab34dd3ecf66c9baee959a03e12daff711d0a190b8c6ba96a9099c",
+          "providerMd5": "18167e632088a07f2618f2a3bcccbfe2",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "cobblestone_floor_001/cobblestone_floor_001_nor_gl_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cobblestone_floor_001/cobblestone_floor_001_nor_gl_1k.png",
+          "bytes": 2106760,
+          "format": "PNG",
+          "role": "Normal OpenGL",
+          "sha256": "34e2ace7b704d34ede66643624ac2ed807a769f6ea4a535635111ad945ae0f8f",
+          "providerMd5": "36510d340777f7827a2a816abab8fe97",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "cobblestone_floor_001/cobblestone_floor_001_rough_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cobblestone_floor_001/cobblestone_floor_001_rough_1k.png",
+          "bytes": 615845,
+          "format": "PNG",
+          "role": "Roughness",
+          "sha256": "d6bf0c029cd2fc355bcceaac70753ee1792193af488805527ce987fa0153f4e1",
+          "providerMd5": "cde429b824281ddf596af925bdc2af52",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "format": "PNG (PBR)",
+      "file": "cobblestone_floor_001/cobblestone_floor_001_diff_1k.png",
+      "sha256": "bef4e72cfaab34dd3ecf66c9baee959a03e12daff711d0a190b8c6ba96a9099c",
+      "bytes": 4758004,
+      "unavailableMaps": [
+        "Ambient Occlusion"
+      ]
+    },
+    {
+      "id": "medieval_wood",
+      "name": "Medieval Wood",
+      "source": "https://polyhaven.com/a/medieval_wood",
+      "catalogUrl": "https://api.polyhaven.com/files/medieval_wood",
+      "author": "Rob Tuytel",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "resolution": "1K",
+      "changes": [],
+      "files": [
+        {
+          "file": "medieval_wood/medieval_wood_diff_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/medieval_wood/medieval_wood_diff_1k.png",
+          "bytes": 2316591,
+          "format": "PNG",
+          "role": "Base Color",
+          "sha256": "b96ec99338f9cc6afdf31c5f81dbc064a66a3f557b7f901a48e386191fa8eb5d",
+          "providerMd5": "fb5657feb2811634528d0a85f0aed67b",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "medieval_wood/medieval_wood_nor_gl_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/medieval_wood/medieval_wood_nor_gl_1k.png",
+          "bytes": 1946766,
+          "format": "PNG",
+          "role": "Normal OpenGL",
+          "sha256": "79a6a4302a0e5ce97030c2a5b144dd77b19514a1492860be21dc3c3d8229c46f",
+          "providerMd5": "0f06c9e0ee1b06a6e7136cd8d656b7c7",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "medieval_wood/medieval_wood_rough_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/medieval_wood/medieval_wood_rough_1k.png",
+          "bytes": 1926742,
+          "format": "PNG",
+          "role": "Roughness",
+          "sha256": "0eb91a428c10537f16b43e93839da8bd129643205174aff054cbd55816f1a96e",
+          "providerMd5": "4fcdc6b1e080c5b6ae797a029e9a3b2c",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "medieval_wood/medieval_wood_ao_1k.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/medieval_wood/medieval_wood_ao_1k.png",
+          "bytes": 856562,
+          "format": "PNG",
+          "role": "Ambient Occlusion",
+          "sha256": "c8b9b851cd8cb9cd012378d06b09d1d1b1df5ee585c18b2bc368f64ccc12ea46",
+          "providerMd5": "ea11df135641a4ad9e83846b7379e487",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "format": "PNG (PBR)",
+      "file": "medieval_wood/medieval_wood_diff_1k.png",
+      "sha256": "b96ec99338f9cc6afdf31c5f81dbc064a66a3f557b7f901a48e386191fa8eb5d",
+      "bytes": 7046661
+    },
+    {
+      "id": "wooden_barrels_01",
+      "name": "Wooden Barrels 01",
+      "source": "https://polyhaven.com/a/wooden_barrels_01",
+      "catalogUrl": "https://api.polyhaven.com/files/wooden_barrels_01",
+      "author": "James Ray Cock",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "resolution": "1K",
+      "changes": [],
+      "files": [
+        {
+          "file": "wooden_barrels_01/wooden_barrels_01_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_barrels_01/wooden_barrels_01_1k.gltf",
+          "bytes": 31017,
+          "format": "GLTF",
+          "role": "Modelo",
+          "sha256": "ff785e2150198c4cdb3cc74e532b02ce9574d6a7fc3606f5801fcbf68e3136af",
+          "providerMd5": "1228b95423a5430d74d238284fad724e"
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_barrel01_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_barrel01_arm_1k.jpg",
+          "bytes": 852652,
+          "format": "JPEG",
+          "role": "AO/Roughness/Metallic (RGB)",
+          "sha256": "35e34115f7657cadce27422730e936418a30e23397fb5c126591dff711acbf4b",
+          "providerMd5": "19e643936381b9ff0b5d3a17f41f590f",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "aoRedRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_barrel01_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_barrel01_diff_1k.jpg",
+          "bytes": 605063,
+          "format": "JPEG",
+          "role": "Base Color",
+          "sha256": "639e616e8d69acaadbf69725bb3d13f07a28fdff6c6b15e1d7f0574336564c72",
+          "providerMd5": "8387b4843c9331f8dd7935a5034d3d38",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_barrel01_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_barrel01_nor_gl_1k.jpg",
+          "bytes": 538634,
+          "format": "JPEG",
+          "role": "Normal OpenGL",
+          "sha256": "3dfa658b4a38a711887c9e4a492a319b20e2a821e4e08435368f98fe0c78a1b8",
+          "providerMd5": "21c030448f574a298f22a7edd2b5e176",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_barrel02_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_barrel02_arm_1k.jpg",
+          "bytes": 848051,
+          "format": "JPEG",
+          "role": "AO/Roughness/Metallic (RGB)",
+          "sha256": "970de5e9f682d4ac2a2098c88dafc1e5a6c27cf1dbe31eb7ed3f8bc2a92eb58f",
+          "providerMd5": "20a7bccad7bf899a8a4b18c73cd74dc9",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "aoRedRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_barrel02_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_barrel02_diff_1k.jpg",
+          "bytes": 618495,
+          "format": "JPEG",
+          "role": "Base Color",
+          "sha256": "c75f506a0c31093d4d3d425d4c979f49fce2dc99a8e6caefb50809fcf329845e",
+          "providerMd5": "5b3f9026ba99f55e3f9397e2e8818945",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_barrel02_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_barrel02_nor_gl_1k.jpg",
+          "bytes": 555954,
+          "format": "JPEG",
+          "role": "Normal OpenGL",
+          "sha256": "57c3d5682f299c97270228e3ec08f6c982fb2c2696ec30a74d0edbfe067235dd",
+          "providerMd5": "21e88f8d945b0a3b6861debe9db58a9f",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_pieces_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_pieces_arm_1k.jpg",
+          "bytes": 904545,
+          "format": "JPEG",
+          "role": "AO/Roughness/Metallic (RGB)",
+          "sha256": "785b59a19add1951bcd54d7607c18fcafa5a09068349ac437640d495b45a62fd",
+          "providerMd5": "4dc69d91b60da91029acf8e0706e4b33",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "aoRedRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_pieces_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_pieces_diff_1k.jpg",
+          "bytes": 672604,
+          "format": "JPEG",
+          "role": "Base Color",
+          "sha256": "399134703c974ad4c8bc71107d513e8c89f5ca09f9b6175dc02e2e607b75c43d",
+          "providerMd5": "9469a5822acae4616d98ca5fc2af97d2",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/textures/wooden_barrels_01_pieces_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_barrels_01/wooden_barrels_01_pieces_nor_gl_1k.jpg",
+          "bytes": 620276,
+          "format": "JPEG",
+          "role": "Normal OpenGL",
+          "sha256": "3be77f6310507c9c37414809ba31c39c89621e8bde916893bd676d54a5ceade2",
+          "providerMd5": "1f580f7f8ce6fa21694c6048bad318c4",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wooden_barrels_01/wooden_barrels_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_barrels_01/wooden_barrels_01.bin",
+          "bytes": 1243556,
+          "format": "BIN",
+          "role": "Geometría",
+          "sha256": "7de8294b07ecb6bd57ea3542760fa45bbefc296a47dd044723eb599ffc56084f",
+          "providerMd5": "6c1dbd45bc5f0b1e726a7343fae0fbdb"
+        }
+      ],
+      "format": "glTF 2.0",
+      "file": "wooden_barrels_01/wooden_barrels_01_1k.gltf",
+      "gltfMeshes": 19,
+      "gltfPbrMaterials": 3,
+      "validatedLocalDependencies": 10,
+      "sha256": "ff785e2150198c4cdb3cc74e532b02ce9574d6a7fc3606f5801fcbf68e3136af",
+      "bytes": 7490847
+    },
+    {
+      "id": "wine_barrel_01",
+      "name": "Wine Barrel 01",
+      "source": "https://polyhaven.com/a/wine_barrel_01",
+      "catalogUrl": "https://api.polyhaven.com/files/wine_barrel_01",
+      "author": "James Ray Cock",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "redistribution": true,
+      "resolution": "1K",
+      "changes": [],
+      "files": [
+        {
+          "file": "wine_barrel_01/wine_barrel_01_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wine_barrel_01/wine_barrel_01_1k.gltf",
+          "bytes": 6673,
+          "format": "GLTF",
+          "role": "Modelo",
+          "sha256": "503d3339677217c3241a3cdbc1c803ed1eb82d1a48f51436d1545ec5745ae8d8",
+          "providerMd5": "5397e6d959dd3ef20d1fc14436d0eb70"
+        },
+        {
+          "file": "wine_barrel_01/textures/wine_barrel_01_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wine_barrel_01/wine_barrel_01_arm_1k.jpg",
+          "bytes": 172531,
+          "format": "JPEG",
+          "role": "AO/Roughness/Metallic (RGB)",
+          "sha256": "be658e1389dbe8669e847b8fc7df8affdce46d6582f01ac701555b6446a40b9d",
+          "providerMd5": "2f0cc81ac07fdbe8c22927feac722927",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "aoRedRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "wine_barrel_01/textures/wine_barrel_01_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wine_barrel_01/wine_barrel_01_diff_1k.jpg",
+          "bytes": 195980,
+          "format": "JPEG",
+          "role": "Base Color",
+          "sha256": "6bea25b4fadda0636b6b7e46e0cc15153eda21ef62c823d5ee2e06a5a7589214",
+          "providerMd5": "fdea9538acf01a04a61626919a84b3fb",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wine_barrel_01/textures/wine_barrel_01_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wine_barrel_01/wine_barrel_01_nor_gl_1k.jpg",
+          "bytes": 163587,
+          "format": "JPEG",
+          "role": "Normal OpenGL",
+          "sha256": "86cdb0729b44d1687c75d895e6d0ef650f7580d70f3bcb52bce6fedc5fd79b6f",
+          "providerMd5": "6b3ce558fa74d3760fa0192dfc4564a3",
+          "dimensions": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "wine_barrel_01/wine_barrel_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wine_barrel_01/wine_barrel_01.bin",
+          "bytes": 385912,
+          "format": "BIN",
+          "role": "Geometría",
+          "sha256": "d827c31afed824b923ea9168462c93ab3ad3a88c4a68b155bd35efb1a02cbf00",
+          "providerMd5": "84f578460020912056a1e3fbe3ec1b97"
+        }
+      ],
+      "format": "glTF 2.0",
+      "file": "wine_barrel_01/wine_barrel_01_1k.gltf",
+      "gltfMeshes": 4,
+      "gltfPbrMaterials": 1,
+      "validatedLocalDependencies": 4,
+      "sha256": "503d3339677217c3241a3cdbc1c803ed1eb82d1a48f51436d1545ec5745ae8d8",
+      "bytes": 924683
+    }
+  ]
+}

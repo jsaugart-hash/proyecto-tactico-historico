@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite client --host 127.0.0.1 --port 3000 --strictPort",
     "typecheck": "tsc -p client/tsconfig.json --noEmit",
-    "build": "npm run typecheck && vite build client",
+    "build": "npm run typecheck && node tools/e01a3-build.mjs",
     "preview": "vite preview client --host 127.0.0.1 --port 3000 --strictPort",
     "assets:compress": "node tools/compress-assets.mjs",
     "verify:e01a": "node tools/e01a-browser.mjs verify",
@@ -18,7 +18,12 @@
     "capture:e01a2": "node tools/e01a2-browser.mjs capture",
     "bench:e01a2": "node tools/e01a2-browser.mjs bench",
     "portable:e01a2": "node tools/e01a2-portable.mjs",
-    "verify:portable:e01a2": "node tools/e01a2-browser.mjs portable"
+    "verify:portable:e01a2": "node tools/e01a2-browser.mjs portable",
+    "assets:e01a3": "node tools/e01a3-assets.mjs",
+    "portable:e01a3": "node tools/e01a3-portable.mjs",
+    "capture:e01a3": "node tools/e01a3-browser.mjs capture",
+    "bench:e01a3": "node tools/e01a3-browser.mjs bench",
+    "verify:portable:e01a3": "node tools/e01a3-browser.mjs portable"
   },
   "dependencies": {
     "three": "0.187.0"

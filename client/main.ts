@@ -1,5 +1,6 @@
 import './style.css';
 import { makeScene, tacticalDistances, validView, type Quality, type View } from './engine/scene.ts';
+import type { LightPreset } from './engine/premium.ts';
 import { bindControls } from './ui/controls.ts';
 import { makeMinimap } from './ui/minimap.ts';
 
@@ -15,6 +16,8 @@ async function start() {
   try {
     const app = await makeScene(viewport);
     const minimap = makeMinimap(byId<HTMLCanvasElement>('minimap'), app.world);
+    const lighting = byId<HTMLSelectElement>('lighting');
+    lighting.addEventListener('change', () => app.setLighting(lighting.value as LightPreset));
     const roof = byId<HTMLButtonElement>('cutaway');
     const quality = byId<HTMLSelectElement>('quality');
     const tactical = byId<HTMLButtonElement>('tactical');

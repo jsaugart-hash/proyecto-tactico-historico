@@ -1,0 +1,38 @@
+{
+  "horizontal": [
+    {
+      "span": 12,
+      "projectedCssHeight": 80.47883545324602
+    },
+    {
+      "span": 16,
+      "projectedCssHeight": 60.35912658993452
+    },
+    {
+      "span": 20,
+      "projectedCssHeight": 48.28730127194762
+    },
+    {
+      "span": 24,
+      "projectedCssHeight": 40.23941772662301
+    }
+  ],
+  "vertical": [
+    {
+      "span": 12,
+      "projectedCssHeight": 99.79375596202507
+    },
+    {
+      "span": 16,
+      "projectedCssHeight": 74.8453169715188
+    },
+    {
+      "span": 20,
+      "projectedCssHeight": 59.87625357721504
+    },
+    {
+      "span": 24,
+      "projectedCssHeight": 49.89687798101254
+    }
+  ]
+}

@@ -53,7 +53,7 @@ export function createCharacterFactory(model: Object3D, clips: AnimationClip[]) 
     let mode: ClipName = 'Idle_Stand';
     actions[mode].play();
     return {
-      root, body, ring, mixer,
+      root, body, ring, shadow, mixer,
       get mode() { return mode; },
       setClip(name: ClipName, speed = 1) {
         if (name !== mode) {
