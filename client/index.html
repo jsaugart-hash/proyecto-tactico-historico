@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#191c1b" />
+    <link rel="icon" href="data:," />
+    <title>Madrid, 1180 · Proyecto Táctico Histórico</title>
+  </head>
+  <body>
+    <main id="viewer" aria-label="Diorama interactivo">
+      <div id="viewport"></div>
+      <header class="masthead">
+        <p class="project-name">Proyecto Táctico Histórico</p>
+        <h1>Madrid, <em>1180</em></h1>
+        <p class="subtitle">Recinto medieval <span aria-hidden="true">·</span> 60 × 60 m</p>
+      </header>
+
+      <section class="view-panel" aria-label="Vista y calidad">
+        <div class="segmented">
+          <button type="button" id="tactical" aria-pressed="true">Táctica</button>
+          <button type="button" id="overview" aria-pressed="false">General</button>
+        </div>
+        <label class="quality-label">Calidad
+          <select id="quality">
+            <option value="low">Baja</option>
+            <option value="medium" selected>Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </label>
+      </section>
+
+      <aside class="map-panel" aria-label="Plano del recinto">
+        <div class="map-heading"><span>Plano del recinto</span><abbr title="Norte">N</abbr></div>
+        <canvas id="minimap" width="216" height="216" role="img" aria-label="Mapa del recinto y posición del viajero"></canvas>
+        <div class="map-heading map-scale"><span>0</span><span class="scale-line"></span><span>20 m</span></div>
+      </aside>
+
+      <div class="touch-pad" id="touch-pad" role="group" aria-label="Arrastra para mover al viajero">
+        <span class="touch-thumb"></span>
+      </div>
+
+      <footer class="toolbar" aria-label="Controles">
+        <span class="key-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Mover</span>
+        <span class="key-guide"><kbd>Mayús</kbd> Correr</span>
+        <div class="tools" aria-label="Cámara">
+          <button type="button" id="rotate-left" aria-label="Girar a la izquierda" title="Girar a la izquierda (Q)">↶</button>
+          <button type="button" id="rotate-right" aria-label="Girar a la derecha" title="Girar a la derecha (E)">↷</button>
+          <button type="button" id="zoom-out" aria-label="Alejar cámara" title="Alejar cámara">−</button>
+          <button type="button" id="zoom-in" aria-label="Acercar cámara" title="Acercar cámara">+</button>
+        </div>
+        <button type="button" id="cutaway" aria-pressed="false" title="Mostrar el interior de la posada (R)">Cubierta</button>
+        <button type="button" id="metrics-toggle" aria-pressed="false">Métricas</button>
+      </footer>
+
+      <output id="metrics" hidden></output>
+      <p class="status" id="status" role="status">Cargando el recinto…</p>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

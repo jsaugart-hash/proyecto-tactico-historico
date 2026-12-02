@@ -1,0 +1,4 @@
+{
+  "folders": [{"path": ".", "name": "Proyecto Táctico Histórico"}],
+  "settings": {"files.exclude": {"**/node_modules": true, "**/dist": true}, "search.exclude": {"**/node_modules": true, "**/dist": true}}
+}

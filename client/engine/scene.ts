@@ -1,0 +1,377 @@
+import {
+  ACESFilmicToneMapping, Box3, Color, DirectionalLight, Frustum, HemisphereLight,
+  Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D,
+} from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { createCharacterFactory } from './characters.ts';
+import { readColliders, SampleCollision } from './collision.ts';
+import { DEFAULT_YAW, TacticalCamera } from './camera.ts';
+import type { MotionInput } from '../ui/controls.ts';
+
+const SPAWN: [number, number, number] = [1.5, 0, 7.6];
+const MARKET: [number, number, number] = [0, .8, 6];
+const PITCH = Math.atan2(63.8, Math.hypot(51, 72));
+const views = {
+  overview: { target: [0, 1.2, 0], span: 57.375, yaw: DEFAULT_YAW, pitch: PITCH },
+  tactical: { target: [1.5, .4, 7.6], span: 34, yaw: DEFAULT_YAW, pitch: .69 },
+  market: { target: MARKET, span: 17.8, yaw: .45, pitch: .70 },
+  alley: { target: [-10.3, .92, -6.3], span: 11.6, yaw: .95, pitch: .68 },
+  wall: { target: [-20.5, 2.45, -16.9], span: 16, yaw: -.38, pitch: .52 },
+  character: { target: [0, .96, 0], span: 2.22, yaw: .48, pitch: .12 },
+  interior: { target: [16.3, .35, 0], span: 9.5, yaw: .53, pitch: 1.18 },
+  crowd: { target: [0, .65, 8.5], span: 18.5, yaw: .34, pitch: .93 },
+} satisfies Record<string, { target: [number, number, number]; span: number; yaw: number; pitch: number }>;
+
+export type View = keyof typeof views;
+export type Quality = 'low' | 'medium' | 'high';
+const settings = {
+  low: { dpr: .72, shadow: 0 },
+  medium: { dpr: 1, shadow: 1024 },
+  high: { dpr: 1.5, shadow: 2048 },
+};
+
+const noInput: MotionInput = { horizontal: 0, vertical: 0, running: false };
+const isMesh = (object: Object3D): object is Mesh => 'isMesh' in object;
+const crowdFormation: Array<[number, number]> = [
+  [-3.8, .4], [-.65, .25], [2.4, .75],
+  [-3.85, 3.28], [1.32, 3.09], [3.58, 3.65],
+  [-3.25, 6.50], [1.5, 7.6], [-.95, 6.45],
+  [-3.90, 9.56], [-1.05, 9.97], [2.60, 9.72],
+  [-3.8, 13.04], [-1.22, 12.9], [2.34, 13.6],
+];
+
+export function validView(value: string | null): value is View {
+  return value !== null && Object.hasOwn(views, value);
+}
+
+function getGpu(renderer: WebGLRenderer) {
+  const gl = renderer.getContext();
+  const extensions = gl.getExtension('WEBGL_debug_renderer_info');
+  return {
+    api: gl.getParameter(gl.VERSION) as string,
+    renderer: gl.getParameter(extensions?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) as string,
+  };
+}
+
+export async function makeScene(parent: HTMLElement) {
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-label', 'Recinto medieval en tres dimensiones');
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
+  if (!gl) throw new Error('Esta muestra requiere un navegador con WebGL 2.');
+  const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
+  renderer.setClearColor(0, 0);
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  parent.appendChild(canvas);
+
+  const scene = new Scene();
+  const rig = new TacticalCamera();
+  const skyLight = new HemisphereLight(0xffeed9, 0x7d6852, 1.85);
+  scene.add(skyLight);
+  const sun = new DirectionalLight(0xffe6c6, 2.25);
+  sun.position.set(-29, 42, 28);
+  sun.castShadow = true;
+  Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 44, bottom: -44, near: 2, far: 140 });
+  sun.shadow.bias = -.00048;
+  sun.shadow.normalBias = .045;
+  sun.shadow.radius = 2;
+  scene.add(sun, sun.target);
+
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const assetUrl = `${import.meta.env.BASE_URL}assets/e01a/`;
+  const [visual, collision, actor] = await Promise.all([
+    loader.loadAsync(`${assetUrl}recinto-visual.glb`),
+    loader.loadAsync(`${assetUrl}recinto-colision.glb`),
+    loader.loadAsync(`${assetUrl}viajero.glb`),
+  ]);
+
+  const world = new SampleCollision(readColliders(collision.scene));
+  const roof = visual.scene.getObjectByName('Roof_Interior_Posada');
+  if (!roof) throw new Error('El escenario no incluye la cubierta de la posada');
+  visual.scene.traverse((object) => {
+    if (isMesh(object)) {
+      object.castShadow = true;
+      object.receiveShadow = true;
+    }
+  });
+  scene.add(visual.scene);
+
+  const initCharacter = createCharacterFactory(actor.scene, actor.animations);
+  const player = initCharacter(true);
+  scene.add(player.root);
+  player.root.position.set(...SPAWN);
+  const extras = new Map<number, ReturnType<typeof initCharacter>>();
+  const dyedMaterials = new Map<string, MeshStandardMaterial>();
+  for (const [index, [x, z]] of crowdFormation.entries()) {
+    if (index === 7) continue;
+    const character = initCharacter();
+    character.root.position.set(x, 0, z);
+    character.root.rotation.y = Math.PI * (index * .39 - .5);
+    character.mixer.update(index * .137);
+    const palette = [0xd8af84, 0xb9c7aa, 0xe7d2ac, 0xabafc9];
+    const dye = palette[index % palette.length];
+    character.body.traverse((object) => {
+      if (!isMesh(object) || !(object.material instanceof MeshStandardMaterial)) return;
+      const source = object.material;
+      if (source.name !== 'Paño índigo' && source.name !== 'Lana granate') return;
+      const key = `${source.uuid}:${dye}`;
+      let material = dyedMaterials.get(key);
+      if (!material) {
+        material = source.clone();
+        material.color.setHex(dye);
+        dyedMaterials.set(key, material);
+      }
+      object.material = material;
+    });
+    character.root.visible = false;
+    scene.add(character.root);
+    extras.set(index, character);
+  }
+
+  const lowMaterials = new Map<Material, Material>();
+  const standardMeshes = new Map<Mesh, MeshStandardMaterial>();
+  scene.traverse((object) => {
+    if (!isMesh(object) || !(object.material instanceof MeshStandardMaterial)) return;
+    const source = object.material;
+    standardMeshes.set(object, source);
+    if (!lowMaterials.has(source)) {
+      lowMaterials.set(source, new MeshLambertMaterial({
+        color: source.color, map: source.map, vertexColors: source.vertexColors, side: source.side,
+      }));
+    }
+  });
+
+  let view: View = 'tactical';
+  let quality: Quality = 'medium';
+  let cutaway = false;
+  let roofOverride: boolean | null = null;
+  let detailView = false;
+  let lastFrameTime = 0;
+  let previousFrame = performance.now();
+  let measuring = false;
+  let elapsed = 0;
+  let frameSamples: number[] = [];
+  let onFrame: (() => void) | null = null;
+  let readInput = () => noInput;
+  let mountTime = 0;
+  let drawCalls = 0;
+  let triangles = 0;
+  let textures = 0;
+  const movement = new Vector3();
+  const previous = new Vector3();
+  const frustum = new Frustum();
+  const project = new Matrix4();
+  const sphere = new Sphere(undefined, .95);
+  const lightStage = new Color('#252923');
+
+  function resize() {
+    const { width, height } = parent.getBoundingClientRect();
+    renderer.setSize(width, height, false);
+    rig.setAspect(width / Math.max(1, height));
+  }
+  function applyQuality(mode: Quality) {
+    quality = mode;
+    const preset = settings[mode];
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dpr));
+    renderer.shadowMap.enabled = preset.shadow > 0 && view !== 'character';
+    for (const [mesh, source] of standardMeshes) {
+      mesh.material = quality === 'low' ? lowMaterials.get(source)! : source;
+    }
+    if (preset.shadow > 0) {
+      sun.shadow.mapSize.set(preset.shadow, preset.shadow);
+      sun.shadow.map?.dispose();
+      sun.shadow.map = null;
+      renderer.shadowMap.needsUpdate = true;
+    }
+    resize();
+  }
+  function toggleRoof(value: boolean) {
+    if (!roof || cutaway === value) return;
+    cutaway = value;
+    roof.visible = !cutaway;
+    renderer.shadowMap.needsUpdate = true;
+  }
+  function selectView(newView: View) {
+    view = newView;
+    roofOverride = null;
+    const data = views[newView];
+    rig.setView(data.target, data.span, data.yaw, data.pitch, newView === 'tactical');
+    for (const character of extras.values()) character.root.visible = newView === 'crowd';
+    const portrait = newView === 'character';
+    visual.scene.visible = !portrait;
+    scene.background = portrait ? lightStage : null;
+    player.ring.visible = !portrait;
+    if (portrait) {
+      player.root.position.set(0,0,0);
+      player.root.rotation.y = 0;
+    } else if (newView === 'interior') {
+      player.root.position.set(16.05, .09, -.12);
+      player.root.rotation.y = Math.PI;
+    } else if (newView === 'crowd') {
+      player.root.position.set(...SPAWN);
+      player.root.rotation.y = 0;
+    } else if (newView === 'alley') {
+      player.root.position.set(-10.8, 0, -6.0);
+      player.root.rotation.y = 1.17;
+    } else if (newView === 'wall') {
+      player.root.position.set(-18.9, 0, -17.8);
+      player.root.rotation.y = -.45;
+    } else if (newView === 'market') {
+      player.root.position.set(...SPAWN);
+    } else if (detailView) {
+      player.root.position.set(...SPAWN);
+    }
+    detailView = !['tactical','overview'].includes(newView);
+    if (newView === 'tactical') rig.focus.copy(player.root.position).y += .4;
+    toggleRoof(newView === 'interior');
+    if (portrait) {
+      renderer.shadowMap.enabled = false;
+      skyLight.intensity = 2.15;
+    } else {
+      renderer.shadowMap.enabled = settings[quality].shadow > 0;
+      renderer.shadowMap.needsUpdate = true;
+      skyLight.intensity = 1.85;
+    }
+    player.setClip('Idle_Stand');
+    rig.update(player.root.position, 0);
+  }
+  function charactersInFrustum() {
+    project.multiplyMatrices(rig.camera.projectionMatrix, rig.camera.matrixWorldInverse);
+    frustum.setFromProjectionMatrix(project);
+    return [player, ...extras.values()].filter((character) => {
+      if (!character.root.visible) return false;
+      sphere.center.copy(character.root.position).y += .9;
+      return frustum.intersectsSphere(sphere);
+    }).length;
+  }
+  function stats() {
+    const sample = [...frameSamples].sort((a,b) => a-b);
+    const total = sample.reduce((sum,value) => sum + value, 0);
+    const percentile = (fraction: number) => sample[Math.max(0, Math.ceil(sample.length * fraction) - 1)] ?? 0;
+    const memory = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory;
+    return {
+      fps: total > 0 ? sample.length * 1000 / total : 0,
+      frames: sample.length,
+      windowMs: total,
+      testElapsedMs: elapsed,
+      p50Ms: percentile(.5),
+      p95Ms: percentile(.95),
+      p99Ms: percentile(.99),
+      drawCalls, triangles, textures,
+      visibleCharacters: charactersInFrustum(),
+      dpr: renderer.getPixelRatio(),
+      resolution: [canvas.width, canvas.height],
+      jsHeapBytes: memory?.usedJSHeapSize ?? null,
+      ...getGpu(renderer),
+    };
+  }
+  function updatePlayer(dt: number) {
+    if (view === 'character' || view === 'crowd') {
+      player.mixer.update(dt);
+      return;
+    }
+
+    const input = readInput();
+    const scale = input.running ? 4.5 : 2.9;
+    movement.set(
+      Math.cos(rig.yaw) * input.horizontal - Math.sin(rig.yaw) * input.vertical,
+      0,
+      -Math.sin(rig.yaw) * input.horizontal - Math.cos(rig.yaw) * input.vertical,
+    );
+    movement.clampLength(0, 1).multiplyScalar(dt * scale);
+    previous.copy(player.root.position);
+    if (movement.lengthSq() > 0) world.move(player.root.position, movement.x, movement.z);
+    const dx = player.root.position.x - previous.x;
+    const dz = player.root.position.z - previous.z;
+    if (Math.hypot(dx,dz) > .0005) {
+      const target = Math.atan2(dx, dz);
+      const delta = Math.atan2(Math.sin(target - player.root.rotation.y), Math.cos(target - player.root.rotation.y));
+      player.root.rotation.y += delta * (1 - Math.exp(-dt * 17));
+      player.setClip(input.running ? 'Run' : 'Walk');
+    } else {
+      player.setClip('Idle_Stand');
+    }
+    player.mixer.update(dt);
+    if (view === 'tactical') {
+      const pos = player.root.position;
+      toggleRoof(roofOverride ?? (pos.x > 12.15 && pos.x < 20.45 && Math.abs(pos.z) < 4.45));
+    }
+  }
+  function animate(now: number) {
+    const delta = now - previousFrame;
+    previousFrame = now;
+    if (!mountTime) mountTime = now;
+    const dt = Math.min(delta / 1e3, .10);
+    if (delta > 0 && now - mountTime > 500) {
+      frameSamples.push(delta);
+      if (measuring) elapsed += delta;
+      else if (frameSamples.length > 180) frameSamples.shift();
+    }
+    updatePlayer(dt);
+    if (view === 'crowd') {
+      const time = now * .001;
+      for (const [index, character] of extras) {
+        const [x,z] = crowdFormation[index];
+        const moving = index % 4 !== 0;
+        const phase = time * .52 + index * 1.99;
+        if (moving) {
+          character.root.position.set(x + .37 * Math.cos(phase), 0, z + .37 * Math.sin(phase));
+          character.root.rotation.y = -phase;
+        }
+        character.setClip(moving ? 'Walk' : 'Idle_Stand', moving ? .53 : 1);
+        character.mixer.update(dt);
+      }
+    }
+    rig.update(player.root.position, dt);
+    renderer.render(scene, rig.camera);
+    ({ calls: drawCalls, triangles } = renderer.info.render);
+    textures = renderer.info.memory.textures;
+    if (now - lastFrameTime >= 250) {
+      onFrame?.();
+      lastFrameTime = now;
+    }
+    requestAnimationFrame(animate);
+  }
+  const information = {
+    colliders: world.colliders.length,
+    floor: world.floor.getSize(new Vector3()).toArray(),
+    visualBounds: new Box3().setFromObject(visual.scene).getSize(new Vector3()).toArray(),
+    clips: actor.animations.map((clip) => ({ name: clip.name, duration: clip.duration, tracks: clip.tracks.length })),
+    sockets: ['RightHand','LeftHand','Back','Head'].map((socket) => Boolean(actor.scene.getObjectByName(`Socket_${socket}`))),
+  };
+  window.addEventListener('resize', resize);
+  applyQuality('medium');
+  selectView('tactical');
+  requestAnimationFrame(animate);
+
+  return {
+    rig, world, player, information, stats, selectView, applyQuality,
+    get view() { return view; },
+    get quality() { return quality; },
+    get roofHidden() { return cutaway; },
+    toggleRoof() {
+      roofOverride = !cutaway;
+      toggleRoof(roofOverride);
+    },
+    setInput(input: () => MotionInput) { readInput = input; },
+    onFrame(callback: () => void) { onFrame = callback; },
+    state() {
+      return {
+        view, quality, cutaway, position: player.root.position.toArray(), clip: player.mode,
+        yaw: rig.yaw, span: rig.span, focus: rig.focus.toArray(), follows: rig.follow,
+      };
+    },
+    beginSample() {
+      frameSamples = [];
+      elapsed = 0;
+      measuring = true;
+    },
+    endSample() {
+      measuring = false;
+      return stats();
+    },
+  };
+}
