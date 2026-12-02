@@ -1,0 +1,10 @@
+{
+  "id": "mediterraneo-medieval",
+  "label": "Mediterráneo medieval",
+  "match": {
+    "participants": 50,
+    "humanMin": 8,
+    "humanMax": 12,
+    "durationSeconds": { "min": 600, "max": 720 }
+  }
+}

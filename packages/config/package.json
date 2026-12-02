@@ -1,0 +1,6 @@
+{
+  "name": "@pth/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": { "./era.json": "./era.json" }
+}

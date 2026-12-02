@@ -1,0 +1,31 @@
+{
+  "name": "proyecto-tactico-historico",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "24.22.3",
+    "npm": "11.19.1"
+  },
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "assets": "bash scripts/build-assets.sh",
+    "dev": "npm run dev -w @pth/client",
+    "preview": "npm run preview -w @pth/client",
+    "server": "npm run start -w @pth/server",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build -w @pth/client",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "0.18.10",
+    "@gltf-transform/cli": "4.5.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.9.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}
