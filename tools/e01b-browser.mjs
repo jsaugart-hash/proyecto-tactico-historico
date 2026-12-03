@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const mode = process.argv[2] ?? 'verify';
 const url = process.env.E01B_URL ?? 'http://127.0.0.1:3080/';
-const directory = new URL('../docs/evidence/E01B/', import.meta.url);
+const directory = new URL(`../docs/evidence/${process.env.E01B_EVIDENCE ?? 'E01B'}/`, import.meta.url);
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_BIN ?? '/usr/bin/chromium',
   args: ['--enable-unsafe-swiftshader'],
@@ -105,8 +105,8 @@ async function verify(a, b) {
         const { authoritative, remotes, displayed } = window.e01a.networkState();
         const representation = displayed[other];
         return authoritative.stance === stance && remotes[other]?.stance === stance && representation &&
-          representation.bodyHeight === (stance === 1 ? .61 : 1) &&
-          representation.bodyPitch === (stance === 2 ? Math.PI/2 : 0);
+          representation.bodyHeight === 1 &&
+          representation.clip === ['Idle_Stand','Crouch_Idle','Prone_Idle'][stance];
       }, { stance, other });
     }
     postures.push({ stance, aSeesB: (await state(a.page)).displayed[bid], bSeesA: (await state(b.page)).displayed[aid] });

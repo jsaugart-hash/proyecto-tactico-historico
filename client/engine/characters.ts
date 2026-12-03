@@ -1,11 +1,19 @@
 import {
-  AnimationMixer, CanvasTexture, DoubleSide, Group, Mesh, MeshBasicMaterial, PlaneGeometry,
+  AnimationMixer, CanvasTexture, DoubleSide, Group, LoopOnce, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, Vector3,
   SkinnedMesh, SRGBColorSpace, type AnimationClip, type Object3D, type Skeleton,
 } from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import type { Stance } from '../../shared/schema/plaza.ts';
 
 export const CLIP_NAMES = ['Idle_Stand', 'Walk', 'Run'] as const;
-export type ClipName = (typeof CLIP_NAMES)[number];
+export const STEALTH_CLIPS = ['Crouch_Idle', 'Crouch_Walk', 'Prone_Idle', 'Prone_Crawl'] as const;
+const POSTURES = ['Stand', 'Crouch', 'Prone'] as const;
+type PostureName = (typeof POSTURES)[number];
+export type ClipName = (typeof CLIP_NAMES)[number] | (typeof STEALTH_CLIPS)[number] |
+  `${PostureName}_To_${PostureName}`;
+const postureLoops = [
+  ['Idle_Stand', 'Run'], ['Crouch_Idle', 'Crouch_Walk'], ['Prone_Idle','Prone_Crawl'],
+] as const;
 
 function travellerRing() {
   const canvas = document.createElement('canvas');
@@ -66,22 +74,69 @@ export function createCharacterFactory(model: Object3D, clips: AnimationClip[]) 
     root.add(shadow);
     const ring = selected ? travellerRing() : null;
     if (ring) root.add(ring);
+    const spine = body.getObjectByName('Spine');
+    const hips = body.getObjectByName('Hips');
+    const chest = spine ? new Vector3(0, 0, 1)
+      .applyQuaternion(spine.getWorldQuaternion(new Quaternion()).invert()) : undefined;
     const mixer = new AnimationMixer(body);
-    const actions = Object.fromEntries(CLIP_NAMES.map((name) => [name, mixer.clipAction(source.get(name)!)]));
+    const actions = new Map(Array.from(source, ([name, clip]) => [name, mixer.clipAction(clip)]));
     let mode: ClipName = 'Idle_Stand';
-    actions[mode].play();
+    let displayedStance: Stance | undefined;
+    let transition: { to: Stance; finished: boolean } | undefined;
+    actions.get(mode)!.play();
+    mixer.addEventListener('finished', ({ action }) => {
+      if (transition && action === actions.get(mode)) transition.finished = true;
+    });
+
+    function play(name: ClipName, speed = 1, fade = .17, once = false) {
+      const next = actions.get(name);
+      if (!next) throw new Error(`El personaje no incluye el clip ${name}`);
+      if (name !== mode) {
+        const previous = actions.get(mode)!;
+        if (fade) previous.fadeOut(fade);
+        else previous.stop();
+        next.reset();
+        if (once) {
+          next.setLoop(LoopOnce, 1);
+          next.clampWhenFinished = true;
+        }
+        if (fade) next.fadeIn(fade);
+        next.play();
+        mode = name;
+      }
+      next.setEffectiveTimeScale(speed);
+    }
+
     return {
       root, body, ring, shadow, mixer,
       get mode() { return mode; },
+      poseDiagnostics() {
+        return {
+          clip: mode, time: actions.get(mode)!.time,
+          chestY: spine && chest ? chest.clone().applyQuaternion(spine.getWorldQuaternion(new Quaternion())).y : null,
+          hipsHeight: hips ? hips.getWorldPosition(new Vector3()).y - root.position.y : null,
+          rootPitch: body.rotation.x,
+        };
+      },
       advance(dt: number) { mixer.update(dt); },
       pose(time: number) { mixer.setTime(time); },
-      setClip(name: ClipName, speed = 1) {
-        if (name !== mode) {
-          actions[mode].fadeOut(.17);
-          actions[name].reset().fadeIn(.17).play();
-          mode = name;
+      setClip(name: ClipName, speed = 1) { play(name, speed); },
+      showPosture(stance: Stance, moving: boolean) {
+        if (transition && !transition.finished) return;
+        if (transition?.finished) {
+          displayedStance = transition.to;
+          transition = undefined;
+          // Enter the completed posture's loop before applying any newer transition.
+          play(postureLoops[displayedStance][Number(moving)], 1, .055);
         }
-        actions[name].setEffectiveTimeScale(speed);
+        if (displayedStance !== undefined && displayedStance !== stance) {
+          const name = `${POSTURES[displayedStance]}_To_${POSTURES[stance]}` as const;
+          transition = { to: stance, finished: false };
+          play(name, 1, .075, true);
+          return;
+        }
+        play(postureLoops[stance][Number(moving)], 1, displayedStance === undefined ? 0 : .13);
+        displayedStance = stance;
       },
     };
   };

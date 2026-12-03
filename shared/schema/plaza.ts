@@ -1,6 +1,6 @@
 import { schema, t, type SchemaType } from '@colyseus/schema';
 
-export const PROTOCOL = 1;
+export const PROTOCOL = 2;
 export const TICK_MS = 50;
 export const MAX_ACTORS = 50;
 export const MAX_PENDING = 8;
@@ -31,7 +31,7 @@ export type PlazaActor = SchemaType<typeof PlazaActor>;
 
 export const PlazaState = schema({
   version: t.uint8().default(PROTOCOL), eraId: t.string().default('medieval'),
-  tick: t.uint32().default(0), entities: t.map(PlazaActor),
+  tick: t.uint32().default(0), entities: t.map(PlazaActor).view(),
 }, 'PlazaState');
 export type PlazaState = SchemaType<typeof PlazaState>;
 

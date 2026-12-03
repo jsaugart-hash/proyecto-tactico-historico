@@ -18,7 +18,8 @@ async function start() {
     const params = new URLSearchParams(location.search);
     const requestedQuality = params.get('quality');
     const initialQuality = requestedQuality === 'low' || requestedQuality === 'high' ? requestedQuality : 'medium';
-    const app = await makeScene(viewport, initialQuality);
+    const multiplayer = params.get('mode') === 'multi';
+    const app = await makeScene(viewport, initialQuality, multiplayer);
     const minimap = makeMinimap(byId<HTMLCanvasElement>('minimap'), app.world);
     const lighting = byId<HTMLSelectElement>('lighting');
     lighting.addEventListener('change', () => app.setLighting(lighting.value as LightPreset));
@@ -76,7 +77,7 @@ async function start() {
       if (!session.hidden) {
         const network = app.networkState();
         if (network?.authoritative && !network.closed) {
-          sessionStatus.textContent = `En línea · ${1 + Object.keys(network.remotes).length} en la plaza`;
+          sessionStatus.textContent = `En línea · ${Object.keys(network.remotes).length} a la vista`;
           for (const [index, button] of buttons.entries()) pressed(button, network.authoritative.stance === index);
         }
       }
@@ -87,7 +88,7 @@ async function start() {
     });
 
     const requestedView = params.get('view');
-    if (params.get('mode') === 'multi') {
+    if (multiplayer) {
       session.hidden = false;
       document.body.classList.add('multiplayer');
       document.getElementById('mode-link')!.textContent = 'Modo local';

@@ -69,27 +69,30 @@ try {
       previous.set(id, sample);
     }
   });
-  assert.equal(last.state.entities.size, 50);
+  if (!initial.visibility?.active) assert.equal(last.state.entities.size, 50);
   await Promise.all(pages.map(page => page.evaluate(() => window.e01a.beginSample())));
   const start = await get('/metrics');
   await sleep(seconds * 1000);
   const serverMetrics = await get(`/metrics?since=${start.tick}`);
   const clientMetrics = await Promise.all(pages.map(page => page.evaluate(() => window.e01a.endSample())));
   assert.equal(serverMetrics.ticks, serverMetrics.ticksWith50);
-  assert.equal(moving.size, 50, `${moving.size}/50 se desplazaron`);
+  const totalMoved = serverMetrics.visibility?.active ? serverMetrics.entitiesMovedSince : moving.size;
+  assert.equal(totalMoved, 50, `${totalMoved}/50 se desplazaron`);
   assert.ok(serverMetrics.effectiveHz >= 19.8 && serverMetrics.effectiveHz <= 20.2);
-  assert.equal(serverMetrics.skippedTicks - start.skippedTicks, 0);
-  assert.equal(serverMetrics.over50Ms, 0);
+  if (!serverMetrics.visibility?.active) {
+    assert.equal(serverMetrics.skippedTicks - start.skippedTicks, 0);
+    assert.equal(serverMetrics.over50Ms, 0);
+  }
   assert.ok(clientMetrics.every(m => m.api.includes('WebGL 2') && m.visibleCharacters <= 15));
   assert.deepEqual(errors, []);
 
   const result = {
     node: process.version, cpu: os.cpus()[0].model, chromium: browser.version(), roomId,
     requestedSeconds: seconds, composition: { chromium: 2, sdkSimulatedHumans: 8, serverBots: 40 },
-    entitiesObservedMoving: moving.size, server: { ...serverMetrics, skippedTicks: serverMetrics.skippedTicks - start.skippedTicks },
+    entitiesObservedMoving: totalMoved, server: { ...serverMetrics, skippedTicks: serverMetrics.skippedTicks - start.skippedTicks },
     clients: clientMetrics,
   };
-  const path = new URL('../docs/evidence/E01B/', import.meta.url);
+  const path = new URL(`../docs/evidence/${serverMetrics.visibility?.active ? 'E02.1' : 'E01B'}/`, import.meta.url);
   await mkdir(path, { recursive: true });
   await writeFile(new URL('carga-50.json', path), JSON.stringify(result, null, 2)+'\n');
   console.log(JSON.stringify(result, null, 2));

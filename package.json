@@ -36,7 +36,12 @@
     "verify:protocol:e01b": "node tools/e01b-protocol.mjs",
     "verify:e01b": "node tools/e01b-browser.mjs verify",
     "verify:latency:e01b": "node tools/e01b-browser.mjs latency",
-    "bench:e01b": "node tools/e01b-load.mjs"
+    "bench:e01b": "node tools/e01b-load.mjs",
+    "assets:e021": "node tools/e021-assets.mjs",
+    "test:e021": "node --test server/visibility.test.ts",
+    "verify:e021": "node tools/e021-browser.mjs cover",
+    "verify:low:e021": "node tools/e021-browser.mjs low",
+    "verify:prone:e021": "node tools/e021-browser.mjs pose"
   },
   "dependencies": {
     "@colyseus/core": "0.18.30",

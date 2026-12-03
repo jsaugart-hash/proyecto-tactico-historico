@@ -2,7 +2,9 @@ import type { Request, Response } from 'express';
 import { Server, matchMaker } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
 import { loadPlaza } from './physics/plaza.ts';
+import { DEFAULT_VISION, PlazaVisibility } from './physics/visibility.ts';
 import { PlazaRoom } from './rooms/plaza.ts';
+import { visibilityScenarios, type VisibilityScenario } from './rooms/visibility-scenarios.ts';
 
 const port = Number(process.env.E01B_PORT ?? 3081);
 const bots = Number(process.env.E01B_BOTS ?? 0);
@@ -11,6 +13,15 @@ if (!Number.isInteger(bots) || bots < 0 || bots > 40 ||
     !Number.isFinite(latency) || latency < 0 || latency > 300) throw new Error('Configuración E01B inválida');
 
 const map = await loadPlaza();
+const visibility = process.env.E02_VISIBILITY === '0' ? undefined : new PlazaVisibility({
+  near: Number(process.env.E02_VISION_NEAR ?? DEFAULT_VISION.near),
+  far: Number(process.env.E02_VISION_FAR ?? DEFAULT_VISION.far),
+  angle: Number(process.env.E02_VISION_ANGLE ?? DEFAULT_VISION.angle),
+}, map.obstructed);
+const scenario = process.env.E02_SCENARIO as VisibilityScenario | undefined;
+if (scenario && (!Object.hasOwn(visibilityScenarios, scenario) || !visibility || bots)) {
+  throw new Error('El escenario E02.1 requiere visibilidad y cero bots');
+}
 let plaza: PlazaRoom | undefined;
 const server = new Server({
   greet: false,
@@ -18,7 +29,7 @@ const server = new Server({
   express(app) {
     app.get('/session', (_req: Request, res: Response) => {
       if (!plaza) return res.sendStatus(503);
-      res.json({ roomId: plaza.roomId, simulatedRttMs: latency });
+      res.json({ roomId: plaza.roomId, simulatedRttMs: latency, visibility: Boolean(visibility), scenario });
     });
     app.get('/metrics', (req: Request, res: Response) => {
       if (!plaza) return res.sendStatus(503);
@@ -30,10 +41,10 @@ const server = new Server({
 });
 matchMaker.controller.exposedMethods = ['joinById'];
 matchMaker.controller.standardHttpStatus = true;
-server.define('plaza', PlazaRoom, { world: map.world, bots });
+server.define('plaza', PlazaRoom, { world: map.world, bots, visibility, scenario });
 await server.listen(port, '127.0.0.1');
 const room = await matchMaker.createRoom('plaza', {});
 plaza = matchMaker.getLocalRoomById(room.roomId) as PlazaRoom;
 if (latency) server.simulateLatency(latency);
 server.onShutdown(map.dispose);
-console.log(`Plaza E01B · http://127.0.0.1:${port} · sala ${room.roomId} · ${bots} bots · ${latency} ms RTT simulado`);
+console.log(`Plaza · http://127.0.0.1:${port} · sala ${room.roomId} · ${bots} bots · ${latency} ms RTT simulado`);

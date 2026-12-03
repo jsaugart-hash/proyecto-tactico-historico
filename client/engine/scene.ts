@@ -64,7 +64,7 @@ function getGpu(renderer: WebGLRenderer) {
   };
 }
 
-export async function makeScene(parent: HTMLElement, initialQuality: Quality = 'medium') {
+export async function makeScene(parent: HTMLElement, initialQuality: Quality = 'medium', multiplayer = false) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-label', 'Recinto medieval en tres dimensiones');
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -116,7 +116,7 @@ export async function makeScene(parent: HTMLElement, initialQuality: Quality = '
   const profiles = Object.keys(lightPresets) as LightPreset[];
   const [gltfs, skies] = await Promise.all([
     Promise.all([
-      'recinto-visual.glb','recinto-colision.glb','viajero-e01a7.glb','oficios-e01a5.glb','oficios-colision.glb','viajero-lod-e01a5.glb',
+      'recinto-visual.glb','recinto-colision.glb',multiplayer ? 'viajero-e021.glb' : 'viajero-e01a7.glb','oficios-e01a5.glb','oficios-colision.glb','viajero-lod-e01a5.glb',
       'mercader-e01a7.glb','mercader-lod-e01a7.glb',
     ].map(async (name) => loader.parseAsync(await bytes(name), assetUrl))),
     Promise.all(profiles.map(async (profile) => {
@@ -390,15 +390,35 @@ export async function makeScene(parent: HTMLElement, initialQuality: Quality = '
     ).clampLength(0, 1);
   }
 
+  const presentedActors = new WeakSet<Object3D>();
+
   function showPose(character: ReturnType<typeof initCharacter>, pose: Pose, dt: number) {
-    character.root.position.set(pose.x, pose.y, pose.z);
+    const previousPosition = character.root.position;
+    const displaced = presentedActors.has(character.root) &&
+      Math.hypot(pose.x - previousPosition.x, pose.z - previousPosition.z) > .003;
+    presentedActors.add(character.root);
+    previousPosition.set(pose.x, pose.y, pose.z);
     character.root.rotation.y = pose.rotY;
-    // Temporary silhouettes until the four compatible crouch/prone clips are authored.
-    character.body.scale.set(1, pose.stance === 1 ? .61 : 1, pose.stance === 2 ? .70 : 1);
-    character.body.rotation.x = pose.stance === 2 ? Math.PI / 2 : 0;
-    character.body.position.y = pose.stance === 2 ? .19 : 0;
-    character.setClip(pose.moving && pose.stance === 0 ? 'Run' :
-      pose.moving && pose.stance === 1 ? 'Walk' : 'Idle_Stand', pose.stance === 2 ? 0 : 1);
+    let pitch = 0, roll = 0, lift = 0;
+    if (pose.stance === 2) {
+      const forwardX = Math.sin(pose.rotY), forwardZ = Math.cos(pose.rotY);
+      const support = (forward: number, side: number) => world.supportHeight(
+        pose.x + forward * forwardX + side * forwardZ,
+        pose.z + forward * forwardZ - side * forwardX, pose.y + .27,
+      );
+      const fore = support(.65, 0), aft = support(-.65, 0);
+      const right = support(0, .28), left = support(0, -.28);
+      const limit = (slope: number) => Math.max(-.37, Math.min(.37, Math.atan(slope)));
+      pitch = -limit((fore - aft) / 1.3);
+      roll = limit((right - left) / .56);
+      lift = Math.max(0, (fore + aft) / 2 - pose.y, (right + left) / 2 - pose.y);
+    }
+    const blend = 1 - Math.exp(-dt * 14);
+    character.body.rotation.x += (pitch - character.body.rotation.x) * blend;
+    character.body.rotation.z += (roll - character.body.rotation.z) * blend;
+    character.body.position.y += (lift - character.body.position.y) * blend;
+    // A render can skip the tick that moved this actor. Animate the displacement too.
+    character.showPosture(pose.stance, pose.moving || displaced);
     character.advance(dt);
   }
 
@@ -564,6 +584,9 @@ export async function makeScene(parent: HTMLElement, initialQuality: Quality = '
       return { x, z, stance };
     },
     setStance(value: Stance) { stance = value; },
+    poseDiagnostics(id?: string) {
+      return (id === undefined ? player : remoteActors.get(id))?.poseDiagnostics();
+    },
     inspectInterpolation(id: string) { return network?.inspectInterpolation(id); },
     networkState() {
       if (!network) return;

@@ -59,6 +59,15 @@ export class SampleCollision {
     return this.intersections[0]?.point.y ?? this.floor.max.y;
   }
 
+  supportHeight(x: number, z: number, maximum: number) {
+    let y = this.groundHeight(x, z);
+    for (const { type, box } of this.colliders) {
+      if (type !== 'Step' || box.max.y > maximum) continue;
+      if (x >= box.min.x && x <= box.max.x && z >= box.min.z && z <= box.max.z) y = Math.max(y, box.max.y);
+    }
+    return y;
+  }
+
   private tryStep(position: Vector3, dx: number, dz: number, height: number) {
     const x = Math.max(this.floor.min.x + ACTOR_RADIUS, Math.min(this.floor.max.x - ACTOR_RADIUS, position.x + dx));
     const z = Math.max(this.floor.min.z + ACTOR_RADIUS, Math.min(this.floor.max.z - ACTOR_RADIUS, position.z + dz));

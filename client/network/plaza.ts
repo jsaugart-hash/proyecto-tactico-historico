@@ -110,6 +110,8 @@ export async function connectPlaza(world: SampleCollision, readIntent: () => Omi
       return {
         id, roomId, tick, ack, seq, pending: pending.length, authoritative, predicted, renderTick, closed,
         reconciliations, maxCorrection,
+        remoteHistory: Object.fromEntries(Array.from(others, ([key, history]) =>
+          [key, { first: history[0].tick, samples: history.length }])),
         remotes: Object.fromEntries(Array.from(others, ([key, history]) => [key, history.at(-1)!.pose])),
       };
     },
