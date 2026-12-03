@@ -4,7 +4,8 @@
 - Leer README, docs/roadmap.md y el documento maestro GDD+TDD. Si no se puede leer el PDF, informar y utilizar los resúmenes sin inventar requisitos.
 - No modificar, mover, borrar ni copiar automáticamente archivos de STREEKO, Madrid 1180 u otros proyectos. Reutilizar herramientas instaladas y procedimientos; activos y código solo con autorización y licencias verificadas.
 - No publicar, desplegar externamente, instalar globalmente, alterar configuración global, ni iniciar servicios públicos sin aprobación.
-- Trabajar por hitos verificables. Documentar decisiones, cambios, pruebas reales, pendientes y riesgos; no afirmar pruebas no realizadas. No hacer commits ni push sin autorización.
+- Trabajar por hitos verificables. Documentar decisiones, cambios, pruebas reales, pendientes y riesgos; no afirmar pruebas no realizadas.
+- Al completar cada entrega de este proyecto, registrar los cambios en Git y actualizar `jsaugart-hash/proyecto-tactico-historico` en GitHub. El propietario concede autorización permanente para esos commits y envíos.
 
 ## Arquitectura
 - Monorepo con shared, server, client, assets-blender. Dependencias locales al proyecto; lockfile versionado. Verificar compatibilidad de las versiones antes de fijarlas.

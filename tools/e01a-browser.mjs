@@ -90,6 +90,13 @@ async function verify() {
       const current = window.e01a.state().position;
       return Math.hypot(current[0] - x,current[2] - z) > .12;
     }, { x: initial.position[0], z: initial.position[2] });
+    const ringDrift = await page.evaluate(() => {
+      const { ring, root } = window.e01a.player;
+      const feet = root.getWorldPosition(root.position.clone());
+      const marker = ring.getWorldPosition(feet.clone());
+      return marker.sub(feet).sub(ring.position).length();
+    });
+    assert.ok(ringDrift < .000001, 'El indicador debe acompañar los pies durante Walk');
   } finally { await page.keyboard.up('KeyW'); }
   await page.keyboard.down('Shift');
   await page.keyboard.down('KeyD');

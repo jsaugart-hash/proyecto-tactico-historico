@@ -13,10 +13,12 @@ const baselines = [
   ['E01A.2', process.env.E01A2_BASELINE_URL ?? 'http://127.0.0.1:3003/'],
   ['E01A.3', process.env.E01A3_BASELINE_URL ?? 'http://127.0.0.1:3004/'],
 ];
-const output = new URL('../docs/evidence/E01A.5/', import.meta.url);
+const version = process.argv[3] ?? 'E01A.5';
+assert.ok(version === 'E01A.5' || (version === 'E01A.6' && action === 'portable'));
+const output = new URL(`../docs/evidence/${version}/`, import.meta.url);
 const desktop = { width: 1920, height: 1080 };
 const landscape = { width: 1280, height: 720 };
-const portablePath = new URL('../client/dist/Madrid-1180-E01A.5.html', import.meta.url);
+const portablePath = new URL(`../client/dist/Madrid-1180-${version}.html`, import.meta.url);
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_BIN ?? '/usr/bin/chromium',
   args: ['--enable-unsafe-swiftshader'],
@@ -200,6 +202,10 @@ async function portable() {
     assert.deepEqual(result.info.visualBounds.filter((_, i) => i !== 1), [60,60]);
     assert.deepEqual(result.info.clips.map(clip => clip.name).sort(), ['Idle_Stand', 'Run', 'Walk']);
     assert.deepEqual(result.info.sockets, [true, true, true, true]);
+    if (version === 'E01A.6') {
+      assert.equal(result.info.roofTileMaps, 2);
+      assert.deepEqual(Object.values(result.info.crowdVariants), [5,4,5]);
+    }
     assert.ok(result.collision[2] > -1.6, JSON.stringify(result));
     assert.equal(result.state.quality, 'low');
     await page.evaluate(() => document.activeElement?.blur());

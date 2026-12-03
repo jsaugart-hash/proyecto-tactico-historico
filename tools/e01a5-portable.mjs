@@ -5,6 +5,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dir = 'client/dist';
+const version = process.argv[2] ?? 'E01A.5';
+const screenshots = {
+  'E01A.5': '00-comparativa-E01A.5.png',
+  'E01A.6': '01-despues-16m.png',
+};
+assert.ok(Object.hasOwn(screenshots, version), 'Versión portátil desconocida');
 const html=await readFile(join(dir,'index.html'),'utf8');
 const script=html.match(/<script type="module"[^>]+src="([^"]+)"[^>]*><\/script>/);
 const style=html.match(/<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/);
@@ -16,7 +22,7 @@ assert.equal([...code.matchAll(basisDefaults)].length,2,'Se esperaban dos rutas 
 // The scene supplies its own embedded Basis files. These unused defaults must
 // also be origin-independent when a local preview hosts the document itself.
 const portableCode=code.replace(basisDefaults,(_,extension)=>JSON.stringify(`/pth-basis/basis_transcoder.${extension}`));
-const screenshot=fileURLToPath(new URL('../docs/evidence/E01A.5/00-comparativa-E01A.5.png',import.meta.url));
+const screenshot=fileURLToPath(new URL(`../docs/evidence/${version}/${screenshots[version]}`,import.meta.url));
 const preview=execFileSync('magick',[screenshot,'-resize','1440x>','-strip','-quality','83','jpeg:-']).toString('base64');
 const previewStyle=`
   .portable-preview { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; overflow: hidden; }
@@ -41,10 +47,10 @@ const notices=await Promise.all([
 const bundle=html
   .replace(script[0],()=>`<script>window.pthEmbeddedAssets=${JSON.stringify(embedded)}</script>\n<script type="module">\n${portableCode.replace(/<\/script/gi,'<\\/script')}\n</script>`)
   .replace(style[0],()=>`<style>\n${css}\n${previewStyle}\n</style>`)
-  .replace('</main>',`  <figure class="portable-preview"><img src="data:image/jpeg;base64,${preview}" alt="Vista táctica de la Plaza de los Oficios en E01A.5" /></figure>
+  .replace('</main>',`  <figure class="portable-preview"><img src="data:image/jpeg;base64,${preview}" alt="Vista táctica de la Plaza de los Oficios en ${version}" /></figure>
       <noscript><style>#status { display: none; }</style><p class="status" style="z-index: 3">La vista 3D necesita JavaScript y WebGL 2.</p></noscript>
     </main>`)
   .replace("</body>",`<script type="text/plain" id="license-notices">\n${notices.join("\n\n")}\n</script>\n</body>`);
-const output=join(dir,'Madrid-1180-E01A.5.html');
+const output=join(dir,`Madrid-1180-${version}.html`);
 await writeFile(output,bundle);
 console.log(output);

@@ -1,0 +1,65 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "chromium": "156.0.8078.79",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "quality": "medium",
+  "light": "evening",
+  "camera": {
+    "target": [
+      -9.8,
+      1.05,
+      -3.35
+    ],
+    "span": 16,
+    "yaw": 0.42,
+    "pitch": 0.73
+  },
+  "milliseconds": 20000,
+  "versions": {
+    "E01A.5": {
+      "fps": 0.527880910066689,
+      "frames": 12,
+      "windowMs": 22732.399999999998,
+      "testElapsedMs": 22732.399999999998,
+      "p50Ms": 1783.2000000000007,
+      "p95Ms": 2233.2999999999956,
+      "p99Ms": 2233.2999999999956,
+      "drawCalls": 124,
+      "triangles": 345942,
+      "textures": 127,
+      "visibleCharacters": 15,
+      "dpr": 1,
+      "resolution": [
+        1280,
+        720
+      ],
+      "jsHeapBytes": 112249025,
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "E01A.6": {
+      "fps": 0.5413745499824053,
+      "frames": 12,
+      "windowMs": 22165.8,
+      "testElapsedMs": 22165.8,
+      "p50Ms": 1833.2000000000007,
+      "p95Ms": 1999.9000000000015,
+      "p99Ms": 1999.9000000000015,
+      "drawCalls": 124,
+      "triangles": 345722,
+      "textures": 128,
+      "visibleCharacters": 15,
+      "dpr": 1,
+      "resolution": [
+        1280,
+        720
+      ],
+      "jsHeapBytes": 89410756,
+      "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  }
+}

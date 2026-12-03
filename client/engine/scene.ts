@@ -1,7 +1,7 @@
 import {
   AgXToneMapping, Box3, Color, DataTexture, DirectionalLight, Frustum, HemisphereLight, LoadingManager,
   EquirectangularReflectionMapping, LinearFilter, LinearSRGBColorSpace, PMREMGenerator,
-  InstancedMesh, Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D,
+  InstancedMesh, Matrix4, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, Scene, Sphere, Vector3, WebGLRenderer, type Material, type Mesh, type Object3D, type Texture,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
@@ -10,6 +10,8 @@ import basisJs from 'three/addons/libs/basis/basis_transcoder.js?raw';
 import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url&inline';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { createCharacterFactory } from './characters.ts';
+import { crowdAppearances } from './crowd.ts';
+import { softenRoofTiles } from './roof-tiles.ts';
 import { readColliders, SampleCollision } from './collision.ts';
 import { DEFAULT_YAW, TacticalCamera } from './camera.ts';
 import type { MotionInput } from '../ui/controls.ts';
@@ -157,6 +159,8 @@ export async function makeScene(parent: HTMLElement) {
 
   const initCharacter = createCharacterFactory(actor.scene, actor.animations);
   const initCrowdActor = createCharacterFactory(actorLod.scene, actorLod.animations);
+  const outfits = crowdAppearances(actorLod.scene);
+  const crowdVariants = new Map(outfits.map((outfit) => [outfit.name, 0]));
   const player = initCharacter(true);
   scene.add(player.root);
   player.root.position.set(...SPAWN);
@@ -164,7 +168,9 @@ export async function makeScene(parent: HTMLElement) {
   let crowdShadows: InstancedMesh | undefined;
   for (const [index, [x, z]] of crowdFormation.entries()) {
     if (index === 7) continue;
-    const character = initCrowdActor();
+    const outfit = outfits[index % outfits.length];
+    const character = initCrowdActor(false, outfit.appearance);
+    crowdVariants.set(outfit.name, crowdVariants.get(outfit.name)! + 1);
     character.root.position.set(x, 0, z);
     character.root.rotation.y = Math.PI * (index * .39 - .5);
     character.mixer.update(index * .137);
@@ -182,6 +188,7 @@ export async function makeScene(parent: HTMLElement) {
 
   const lowMaterials = new Map<Material, Material>();
   const standardMeshes = new Map<Mesh, MeshStandardMaterial>();
+  const roofMaps = new Map<Texture, Texture>();
   let groundBasisMipLevels = 0;
   scene.traverse((object) => {
     if (!isMesh(object) || !(object.material instanceof MeshStandardMaterial)) return;
@@ -191,6 +198,7 @@ export async function makeScene(parent: HTMLElement) {
     }
     standardMeshes.set(object, source);
     if (!lowMaterials.has(source)) {
+      if (source.name === 'Teja') softenRoofTiles(source, roofMaps);
       lowMaterials.set(source, new MeshLambertMaterial({
         color: source.color, map: source.map, vertexColors: source.vertexColors, side: source.side,
       }));
@@ -292,7 +300,7 @@ export async function makeScene(parent: HTMLElement) {
     const portrait = newView === 'character';
     visual.scene.visible = !portrait;
     scene.background = portrait ? lightStage : null;
-    player.ring.visible = !portrait;
+    if (player.ring) player.ring.visible = !portrait;
     if (portrait) {
       player.root.position.set(0,0,0);
       player.root.rotation.y = 0;
@@ -448,6 +456,8 @@ export async function makeScene(parent: HTMLElement) {
     professionalReplacements: replaced.length,
     hdrProfiles: profiles.length,
     groundBasisMipLevels,
+    crowdVariants: Object.fromEntries(crowdVariants),
+    roofTileMaps: roofMaps.size,
     floor: world.floor.getSize(new Vector3()).toArray(),
     visualBounds: new Box3().setFromObject(visual.scene).getSize(new Vector3()).toArray(),
     clips: actor.animations.map((clip) => ({ name: clip.name, duration: clip.duration, tracks: clip.tracks.length })),
