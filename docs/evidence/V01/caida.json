@@ -1,0 +1,295 @@
+{
+  "chromium": "156.0.8078.79",
+  "result": {
+    "winner": "comuneros",
+    "position": {
+      "x": 1151.449951171875,
+      "z": -1429.800048828125
+    },
+    "early": true
+  },
+  "snapshots": [
+    {
+      "label": "01-portador",
+      "comuneros": {
+        "id": "zerRELdIW",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 4985,
+          "phase": "search",
+          "startAt": 4891,
+          "bellAt": 6891,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 4,
+          "entities": {
+            "zerRELdIW": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 13,
+              "isBot": false
+            },
+            "0cqUIEdUR": {
+              "team": "realistas",
+              "alive": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 12,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 77,
+        "fps": 6.553487093460387,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.3031666984558101,
+          "chestY": 3.9191343964243696e-9,
+          "hipsHeight": 0.9316298773739258,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "0cqUIEdUR": {
+            "clip": "Idle_Stand",
+            "time": 1.3031666984558101,
+            "chestY": 3.9191343919249306e-9,
+            "hipsHeight": 0.9316298773739258,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "0cqUIEdUR",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 4988,
+          "phase": "search",
+          "startAt": 4891,
+          "bellAt": 6891,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 4,
+          "entities": {
+            "zerRELdIW": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 14,
+              "isBot": false
+            },
+            "0cqUIEdUR": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 13,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 43,
+        "fps": 4.849824616807463,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.0567666984558102,
+          "chestY": -1.7533618433291254e-9,
+          "hipsHeight": 0.9360233591363405,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "zerRELdIW": {
+            "clip": "Idle_Stand",
+            "time": 1.0567666984558102,
+            "chestY": -1.7533618398935598e-9,
+            "hipsHeight": 0.9360233591363405,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "02-caida-antes-del-toque",
+      "comuneros": {
+        "id": "zerRELdIW",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 5235,
+          "phase": "ended",
+          "startAt": 4891,
+          "bellAt": 6891,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "ground",
+          "letter": {
+            "x": 1151.449951171875,
+            "z": -1429.800048828125
+          },
+          "winner": "comuneros",
+          "ending": "encuentro",
+          "notice": "Victoria de Comuneros",
+          "round": 4,
+          "entities": {
+            "zerRELdIW": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1150.1500244140625,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.57436203956604,
+              "stance": 0,
+              "moving": false,
+              "ack": 48,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 138,
+        "fps": 5.687046761948053,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.8666666984558091,
+          "chestY": 2.287868279385769e-9,
+          "hipsHeight": 0.9338175660147106,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      },
+      "realistas": {
+        "id": "0cqUIEdUR",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 5243,
+          "phase": "ended",
+          "startAt": 4891,
+          "bellAt": 6891,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "ground",
+          "letter": {
+            "x": 1151.449951171875,
+            "z": -1429.800048828125
+          },
+          "winner": "comuneros",
+          "ending": "encuentro",
+          "notice": "Victoria de Comuneros",
+          "round": 4,
+          "entities": {
+            "0cqUIEdUR": {
+              "team": "realistas",
+              "alive": false,
+              "health": 0,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 47,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 108,
+        "fps": 4.996368380390179,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.2669334922790494,
+          "chestY": 4.78574371558444e-10,
+          "hipsHeight": 0.9321465209539892,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      }
+    }
+  ]
+}

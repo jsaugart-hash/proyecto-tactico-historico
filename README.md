@@ -2,6 +2,50 @@
 
 Nombre técnico provisional. Workspace independiente de STREEKO y Madrid 1180. El PDF `docs/Documento_Maestro_Proyecto_Tactico_Historico.pdf` es la especificación de referencia.
 
+## V01 · Villalar, 1521
+
+Con Node.js 24, inicia las dos salas en una terminal de Codex Web.
+
+```bash
+npm ci
+E01B_PORT=3145 npm run server:v01
+```
+
+En otra terminal, inicia el cliente.
+
+```bash
+E01B_PORT=3145 npm run dev -- --port 3144
+```
+
+Abre `http://127.0.0.1:3144/?scenario=villalar` en dos pestañas del navegador de Codex Web y elige un bando distinto en cada una. La ruta raíz abre Madrid. En Villalar usa WASD, las flechas o el joystick. Las teclas **1**, **2** y **3** cambian la postura. **F** recoge o entrega la carta, **H** usa la cura y **Espacio** resuelve el encuentro ficticio a corta distancia. También hay botones táctiles. La elección A/B aparece al entregar y el atlas muestra los dos cierres desde el inicio. Tras el desenlace, ambos clientes vuelven a la entrada antes de elegir otro bando.
+
+Para ensayar las tres rondas en poco tiempo, detén el servidor de ese puerto e inícialo con el perfil de verificación. Usa una sala libre y deja el cliente abierto en el mismo puerto.
+
+```bash
+E01B_PORT=3145 V01_PROFILE=fixture npm run server:v01
+```
+
+En una tercera terminal, ejecuta cada caso. Playwright abre dos contextos Chromium y los cierra al terminar cada ronda.
+
+```bash
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- comuneros
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- realistas
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- sin-carta
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- carrera
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- caida
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- arte
+V01_URL=http://127.0.0.1:3144/ npm run verify:v01 -- reptado
+npm run test:v01
+npm run measure:v01
+python3 tools/v01-atlas.py
+```
+
+El perfil `fixture` acerca los puntos de entrada y entrega a la carta y acelera los avisos y el cierre. `V01_PROFILE=fast` acelera el cierre en el mapa a escala real. `V01_BELL_SECONDS`, `V01_CHOICE_SECONDS` y `V01_WARNINGS_SECONDS` permiten ajustar el toque, el plazo de elección y los siete márgenes entre reducciones. El último recibe siete números separados por comas.
+
+- [Informe de V01](docs/V01-informe-villalar-correo-extraviado.md)
+- [Plano con recorridos medidos](docs/evidence/V01/plano-recorridos.png)
+- [Capturas, trazas y métricas de Villalar](docs/evidence/V01/)
+
 ## E02.1 · sigilo y visibilidad
 
 En la terminal de Codex Web, instala las dependencias con Node.js 24 e inicia el escenario de la esquina de la plaza.

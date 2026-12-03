@@ -1,0 +1,138 @@
+{
+  "chromium": "156.0.8078.79",
+  "result": {
+    "comuneros": {
+      "id": "j3VvPP_a4",
+      "state": {
+        "version": 1,
+        "eraId": "medieval",
+        "tick": 15180,
+        "phase": "search",
+        "startAt": 15077,
+        "bellAt": 17077,
+        "chooseBy": 0,
+        "nextAt": 0,
+        "stage": 0,
+        "radius": 0,
+        "nextRadius": 0,
+        "destination": "",
+        "firstDelivery": "",
+        "letterStatus": "ground",
+        "letter": {
+          "x": 1150,
+          "z": -1430
+        },
+        "winner": "",
+        "ending": "",
+        "notice": "La carta está en el camino",
+        "round": 6,
+        "entities": {
+          "j3VvPP_a4": {
+            "team": "comuneros",
+            "alive": true,
+            "health": 60,
+            "resistance": 100,
+            "cure": false,
+            "carrying": false,
+            "x": 1148.4013671875,
+            "y": 0,
+            "z": -1429.7406005859375,
+            "rotY": -1.1907963752746582,
+            "stance": 2,
+            "moving": false,
+            "ack": 24,
+            "isBot": false
+          }
+        }
+      },
+      "camera": {
+        "yaw": 0.38,
+        "span": 16
+      },
+      "frame": 100,
+      "fps": 8.608713154062048,
+      "drawCalls": 42,
+      "triangles": 23154,
+      "geometries": 51,
+      "textures": 29,
+      "jsHeapBytes": 25557120,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "local": {
+        "clip": "Prone_Crawl",
+        "time": 0.31670000000000076,
+        "chestY": -0.9999969009403559,
+        "hipsHeight": 0.2651161254048152,
+        "rootPitch": 0
+      },
+      "remotes": {}
+    },
+    "realistas": {
+      "id": "7msRmiZV0",
+      "state": {
+        "version": 1,
+        "eraId": "medieval",
+        "tick": 15188,
+        "phase": "search",
+        "startAt": 15077,
+        "bellAt": 17077,
+        "chooseBy": 0,
+        "nextAt": 0,
+        "stage": 0,
+        "radius": 0,
+        "nextRadius": 0,
+        "destination": "",
+        "firstDelivery": "",
+        "letterStatus": "ground",
+        "letter": {
+          "x": 1150,
+          "z": -1430
+        },
+        "winner": "",
+        "ending": "",
+        "notice": "La carta está en el camino",
+        "round": 6,
+        "entities": {
+          "7msRmiZV0": {
+            "team": "realistas",
+            "alive": true,
+            "health": 60,
+            "resistance": 100,
+            "cure": false,
+            "carrying": false,
+            "x": 1151.5242919921875,
+            "y": 0,
+            "z": -1429.8297119140625,
+            "rotY": 1.950796365737915,
+            "stance": 2,
+            "moving": false,
+            "ack": 24,
+            "isBot": false
+          }
+        }
+      },
+      "camera": {
+        "yaw": 0.38,
+        "span": 16
+      },
+      "frame": 74,
+      "fps": 7.762515692869563,
+      "drawCalls": 51,
+      "triangles": 22894,
+      "geometries": 58,
+      "textures": 29,
+      "jsHeapBytes": 23249177,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "local": {
+        "clip": "Prone_Crawl",
+        "time": 0.23329999999999929,
+        "chestY": -0.9999965292587187,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remotes": {}
+    }
+  },
+  "snapshots": []
+}

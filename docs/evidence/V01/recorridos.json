@@ -1,0 +1,409 @@
+{
+  "speed": 4.5,
+  "mapSize": [
+    2000,
+    3000
+  ],
+  "routeResults": {
+    "comuneros": {
+      "legs": [
+        {
+          "path": [
+            [
+              480,
+              1100
+            ],
+            [
+              780,
+              1275
+            ],
+            [
+              1150,
+              1430
+            ]
+          ],
+          "pose": {
+            "x": 1150,
+            "y": 0,
+            "z": -1430,
+            "rotY": 1.9675049896867756,
+            "stance": 0,
+            "moving": true
+          },
+          "distance": 748.4656834069589,
+          "seconds": 166.35,
+          "bridgeSeconds": 0,
+          "waitSeconds": 0,
+          "designMetres": 748,
+          "deltaSeconds": 0.12777777777776578
+        },
+        {
+          "path": [
+            [
+              1150,
+              1430
+            ],
+            [
+              995,
+              1490
+            ],
+            [
+              880,
+              1630
+            ]
+          ],
+          "pose": {
+            "x": 880,
+            "y": 0,
+            "z": -1630,
+            "rotY": -2.4539213975537333,
+            "stance": 0,
+            "moving": true
+          },
+          "distance": 348.9908763019988,
+          "seconds": 78.65,
+          "bridgeSeconds": 0,
+          "waitSeconds": 0,
+          "designMetres": 349,
+          "deltaSeconds": 1.0944444444444485
+        },
+        {
+          "path": [
+            [
+              880,
+              1630
+            ],
+            [
+              1150,
+              1900
+            ],
+            [
+              1150,
+              2050
+            ],
+            [
+              1150,
+              2250
+            ]
+          ],
+          "pose": {
+            "x": 1150,
+            "y": 0,
+            "z": -2250,
+            "rotY": 3.141592653589793,
+            "stance": 0,
+            "moving": true
+          },
+          "distance": 731.8376618407417,
+          "seconds": 162.7,
+          "bridgeSeconds": 4.45,
+          "waitSeconds": 0,
+          "designMetres": 729,
+          "deltaSeconds": 0.6999999999999886
+        }
+      ],
+      "alternate": {
+        "pose": {
+          "x": 1194.9999999999818,
+          "y": 0,
+          "z": -2250,
+          "rotY": 1.5707963267948966,
+          "stance": 0,
+          "moving": true
+        },
+        "distance": 44.99999999998181,
+        "seconds": 10,
+        "bridgeSeconds": 0,
+        "waitSeconds": 0
+      },
+      "totalA": 407.7,
+      "totalB": 417.7
+    },
+    "realistas": {
+      "legs": [
+        {
+          "path": [
+            [
+              1810,
+              1110
+            ],
+            [
+              1150,
+              1430
+            ]
+          ],
+          "pose": {
+            "x": 1150,
+            "y": 0,
+            "z": -1430,
+            "rotY": -2.022249418348456,
+            "stance": 0,
+            "moving": true
+          },
+          "distance": 733.4848328356962,
+          "seconds": 163,
+          "bridgeSeconds": 0,
+          "waitSeconds": 0,
+          "designMetres": 733,
+          "deltaSeconds": 0.11111111111111427
+        },
+        {
+          "path": [
+            [
+              1150,
+              1430
+            ],
+            [
+              1310,
+              1510
+            ],
+            [
+              1400,
+              1650
+            ]
+          ],
+          "pose": {
+            "x": 1400,
+            "y": 0,
+            "z": -1650,
+            "rotY": 2.570255173756512,
+            "stance": 0,
+            "moving": true
+          },
+          "distance": 345.54368456780287,
+          "seconds": 76.9,
+          "bridgeSeconds": 0,
+          "waitSeconds": 0,
+          "designMetres": 345,
+          "deltaSeconds": 0.23333333333333428
+        },
+        {
+          "path": [
+            [
+              1400,
+              1650
+            ],
+            [
+              1150,
+              1900
+            ],
+            [
+              1150,
+              2050
+            ],
+            [
+              1150,
+              2250
+            ]
+          ],
+          "pose": {
+            "x": 1150,
+            "y": 0,
+            "z": -2250,
+            "rotY": 3.141592653589793,
+            "stance": 0,
+            "moving": true
+          },
+          "distance": 703.5533905932789,
+          "seconds": 156.4,
+          "bridgeSeconds": 4.45,
+          "waitSeconds": 0,
+          "designMetres": 701,
+          "deltaSeconds": 0.6222222222222342
+        }
+      ],
+      "alternate": {
+        "pose": {
+          "x": 1194.9999999999818,
+          "y": 0,
+          "z": -2250,
+          "rotY": 1.5707963267948966,
+          "stance": 0,
+          "moving": true
+        },
+        "distance": 44.99999999998181,
+        "seconds": 10,
+        "bridgeSeconds": 0,
+        "waitSeconds": 0
+      },
+      "totalA": 396.3,
+      "totalB": 406.3
+    }
+  },
+  "safety": {
+    "A": [
+      {
+        "radius": 1550,
+        "worstMetres": 1048.3842930179742,
+        "marginSeconds": 314
+      },
+      {
+        "radius": 1000,
+        "worstMetres": 800,
+        "marginSeconds": 245
+      },
+      {
+        "radius": 560,
+        "worstMetres": 1081.7709082547021,
+        "marginSeconds": 323
+      },
+      {
+        "radius": 260,
+        "worstMetres": 420.71067811865476,
+        "marginSeconds": 139
+      },
+      {
+        "radius": 100,
+        "worstMetres": 312.2120407813078,
+        "marginSeconds": 109
+      },
+      {
+        "radius": 30,
+        "worstMetres": 85.35533905932738,
+        "marginSeconds": 46
+      },
+      {
+        "radius": 0,
+        "worstMetres": 0,
+        "marginSeconds": 15
+      }
+    ],
+    "B": [
+      {
+        "radius": 1550,
+        "worstMetres": 1069.0949711366288,
+        "marginSeconds": 319
+      },
+      {
+        "radius": 1000,
+        "worstMetres": 1020.7106781186548,
+        "marginSeconds": 306
+      },
+      {
+        "radius": 560,
+        "worstMetres": 861.0602301360473,
+        "marginSeconds": 262
+      },
+      {
+        "radius": 260,
+        "worstMetres": 420.71067811865476,
+        "marginSeconds": 139
+      },
+      {
+        "radius": 100,
+        "worstMetres": 386.30748245636386,
+        "marginSeconds": 130
+      },
+      {
+        "radius": 30,
+        "worstMetres": 89.05124837953328,
+        "marginSeconds": 47
+      },
+      {
+        "radius": 0,
+        "worstMetres": 0,
+        "marginSeconds": 15
+      }
+    ]
+  },
+  "warnings": [
+    319,
+    306,
+    323,
+    139,
+    130,
+    47,
+    15
+  ],
+  "grid": 50,
+  "data": {
+    "hornija": [
+      [
+        300,
+        0
+      ],
+      [
+        250,
+        700
+      ],
+      [
+        350,
+        1400
+      ],
+      [
+        240,
+        2100
+      ],
+      [
+        290,
+        2600
+      ],
+      [
+        220,
+        3000
+      ]
+    ],
+    "molinos": [
+      [
+        240,
+        2100
+      ],
+      [
+        600,
+        2130
+      ],
+      [
+        1150,
+        2050
+      ],
+      [
+        1500,
+        2100
+      ],
+      [
+        2000,
+        1980
+      ]
+    ],
+    "bridge": [
+      1150,
+      2050
+    ],
+    "village": [
+      [
+        775,
+        699
+      ],
+      [
+        836,
+        724
+      ],
+      [
+        936,
+        718
+      ],
+      [
+        855,
+        645
+      ],
+      [
+        906,
+        662
+      ]
+    ],
+    "exits": {
+      "A": [
+        1150,
+        2250
+      ],
+      "B": [
+        1195,
+        2250
+      ]
+    },
+    "fords": [
+      450,
+      2450
+    ]
+  }
+}

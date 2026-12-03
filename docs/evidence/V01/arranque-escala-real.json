@@ -1,0 +1,104 @@
+{
+  "profile": "standard",
+  "plaza": {
+    "version": 2,
+    "eraId": "medieval",
+    "tick": 378,
+    "entities": {
+      "QlEjI04g5": {
+        "x": -9.399999618530273,
+        "y": 0,
+        "z": -3.4000000953674316,
+        "rotY": 0,
+        "stance": 0,
+        "moving": false,
+        "ack": 0,
+        "isBot": false
+      }
+    }
+  },
+  "comuneros": {
+    "version": 1,
+    "eraId": "medieval",
+    "tick": 378,
+    "phase": "lobby",
+    "startAt": 0,
+    "bellAt": 0,
+    "chooseBy": 0,
+    "nextAt": 0,
+    "stage": 0,
+    "radius": 0,
+    "nextRadius": 0,
+    "destination": "",
+    "firstDelivery": "",
+    "letterStatus": "ground",
+    "letter": {
+      "x": 1150,
+      "z": -1430
+    },
+    "winner": "",
+    "ending": "",
+    "notice": "Esperando a los dos bandos",
+    "round": 1,
+    "entities": {
+      "BdR7f7YN4": {
+        "x": 480,
+        "y": 0,
+        "z": -1100,
+        "rotY": 2.028455972671509,
+        "stance": 0,
+        "moving": false,
+        "ack": 0,
+        "isBot": false,
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false
+      }
+    }
+  },
+  "realistas": {
+    "version": 1,
+    "eraId": "medieval",
+    "tick": 378,
+    "phase": "lobby",
+    "startAt": 0,
+    "bellAt": 0,
+    "chooseBy": 0,
+    "nextAt": 0,
+    "stage": 0,
+    "radius": 0,
+    "nextRadius": 0,
+    "destination": "",
+    "firstDelivery": "",
+    "letterStatus": "ground",
+    "letter": {
+      "x": 1150,
+      "z": -1430
+    },
+    "winner": "",
+    "ending": "",
+    "notice": "Esperando a los dos bandos",
+    "round": 1,
+    "entities": {
+      "sUorNMH3L": {
+        "x": 1810,
+        "y": 0,
+        "z": -1110,
+        "rotY": -2.022249460220337,
+        "stance": 0,
+        "moving": false,
+        "ack": 0,
+        "isBot": false,
+        "team": "realistas",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false
+      }
+    }
+  }
+}

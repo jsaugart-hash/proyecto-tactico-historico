@@ -1,0 +1,723 @@
+{
+  "chromium": "156.0.8078.79",
+  "result": {
+    "winner": "comuneros",
+    "destination": "A",
+    "early": true
+  },
+  "snapshots": [
+    {
+      "label": "01-carta-en-tierra",
+      "comuneros": {
+        "id": "cFqFYhOfd",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 836,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "ground",
+          "letter": {
+            "x": 1150,
+            "z": -1430
+          },
+          "winner": "",
+          "ending": "",
+          "notice": "La carta está en el camino",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 14,
+              "isBot": false
+            },
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 6,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 66,
+        "fps": 2.7503667155630995,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.2166666984558097,
+          "chestY": -1.226653067583171e-9,
+          "hipsHeight": 0.9329656958580017,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "V851SaBrF": {
+            "clip": "Idle_Stand",
+            "time": 0.9566666984558098,
+            "chestY": 5.03714426950811e-9,
+            "hipsHeight": 0.9380458225876415,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "V851SaBrF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 844,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "ground",
+          "letter": {
+            "x": 1150,
+            "z": -1430
+          },
+          "winner": "",
+          "ending": "",
+          "notice": "La carta está en el camino",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 15,
+              "isBot": false
+            },
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 6,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 33,
+        "fps": 1.7203111823980262,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.9499999999999993,
+          "chestY": 2.107950214233888e-9,
+          "hipsHeight": 0.9356490077726457,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "cFqFYhOfd": {
+            "clip": "Idle_Stand",
+            "time": 1.9499999999999993,
+            "chestY": 2.1079502207882288e-9,
+            "hipsHeight": 0.9356490077726457,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "02-carta-recogida",
+      "comuneros": {
+        "id": "cFqFYhOfd",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1038,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 34,
+              "isBot": false
+            },
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 25,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 98,
+        "fps": 2.8770219886688113,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.3100000953674291,
+          "chestY": 2.060411564715187e-9,
+          "hipsHeight": 0.9315426334724503,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "V851SaBrF": {
+            "clip": "Idle_Stand",
+            "time": 1.0500000953674293,
+            "chestY": -1.5993177679379355e-9,
+            "hipsHeight": 0.9361609799579655,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "V851SaBrF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1044,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 35,
+              "isBot": false
+            },
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 25,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 65,
+        "fps": 2.2261207113613253,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 0.010000095367429296,
+          "chestY": 8.817612980917267e-18,
+          "hipsHeight": 0.9364999532699585,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "cFqFYhOfd": {
+            "clip": "Idle_Stand",
+            "time": 0.010000095367429296,
+            "chestY": 8.817612980917267e-18,
+            "hipsHeight": 0.9364999532699585,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "03-primera-entrega",
+      "comuneros": {
+        "id": "cFqFYhOfd",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1274,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 1483,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "comuneros",
+          "letterStatus": "delivered",
+          "winner": "",
+          "ending": "",
+          "notice": "Comuneros entregan la carta. Pueden elegir el cierre",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": true,
+              "carrying": false,
+              "x": 1148.0999755859375,
+              "y": 0,
+              "z": -1427.2999267578125,
+              "rotY": -0.17703364789485931,
+              "stance": 0,
+              "moving": false,
+              "ack": 59,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 137,
+        "fps": 2.98393033720649,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 0.03326669845580854,
+          "chestY": 1.4426665157635243e-17,
+          "hipsHeight": 0.9364999532699585,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      },
+      "realistas": {
+        "id": "V851SaBrF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1281,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 1483,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "comuneros",
+          "letterStatus": "delivered",
+          "winner": "",
+          "ending": "",
+          "notice": "Comuneros entregan la carta. Pueden elegir el cierre",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.0999755859375,
+              "y": 0,
+              "z": -1427.2999267578125,
+              "rotY": -0.17703364789485931,
+              "stance": 0,
+              "moving": false,
+              "ack": 61,
+              "isBot": false
+            },
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 49,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 104,
+        "fps": 2.531542286638938,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.013333492279049,
+          "chestY": -1.6752110273950485e-9,
+          "hipsHeight": 0.9369067157164603,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "cFqFYhOfd": {
+            "clip": "Idle_Stand",
+            "time": 1.9499999999999993,
+            "chestY": 2.107950215777182e-9,
+            "hipsHeight": 0.9356490077726457,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "04-cierre-elegido-y-cura",
+      "comuneros": {
+        "id": "cFqFYhOfd",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1453,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "A",
+          "firstDelivery": "comuneros",
+          "letterStatus": "delivered",
+          "winner": "",
+          "ending": "",
+          "notice": "Comuneros eligen el cierre A",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 90,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1148.0999755859375,
+              "y": 0,
+              "z": -1427.2999267578125,
+              "rotY": -0.17703364789485931,
+              "stance": 0,
+              "moving": false,
+              "ack": 80,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 171,
+        "fps": 3.1169001607669373,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 0.386600095367428,
+          "chestY": 3.804079542596542e-9,
+          "hipsHeight": 0.9424842800410169,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      },
+      "realistas": {
+        "id": "V851SaBrF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1459,
+          "phase": "search",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "A",
+          "firstDelivery": "comuneros",
+          "letterStatus": "delivered",
+          "winner": "",
+          "ending": "",
+          "notice": "Comuneros eligen el cierre A",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.0999755859375,
+              "y": 0,
+              "z": -1427.2999267578125,
+              "rotY": -0.17703364789485931,
+              "stance": 0,
+              "moving": false,
+              "ack": 81,
+              "isBot": false
+            },
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 73,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 142,
+        "fps": 2.8401149678538986,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.7467668891906665,
+          "chestY": -6.952194455058403e-10,
+          "hipsHeight": 0.9312891697191907,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "cFqFYhOfd": {
+            "clip": "Idle_Stand",
+            "time": 0.6501000953674283,
+            "chestY": 2.8674483155918557e-9,
+            "hipsHeight": 0.9425526072387611,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "05-desenlace",
+      "comuneros": {
+        "id": "cFqFYhOfd",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1845,
+          "phase": "ended",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "A",
+          "firstDelivery": "comuneros",
+          "letterStatus": "delivered",
+          "winner": "comuneros",
+          "ending": "encuentro",
+          "notice": "Victoria de Comuneros",
+          "round": 1,
+          "entities": {
+            "cFqFYhOfd": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 90,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1150.1500244140625,
+              "y": 0,
+              "z": -1429.7999267578125,
+              "rotY": 2.454329490661621,
+              "stance": 0,
+              "moving": false,
+              "ack": 123,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 248,
+        "fps": 3.3313318476671916,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 0.35333339691161947,
+          "chestY": 1.2425393065580867e-9,
+          "hipsHeight": 0.9421544200699983,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      },
+      "realistas": {
+        "id": "V851SaBrF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 1854,
+          "phase": "ended",
+          "startAt": 607,
+          "bellAt": 2607,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "A",
+          "firstDelivery": "comuneros",
+          "letterStatus": "delivered",
+          "winner": "comuneros",
+          "ending": "encuentro",
+          "notice": "Victoria de Comuneros",
+          "round": 1,
+          "entities": {
+            "V851SaBrF": {
+              "team": "realistas",
+              "alive": false,
+              "health": 0,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 120,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 222,
+        "fps": 3.1836868573792607,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.9068003814697123,
+          "chestY": -2.637521182496461e-10,
+          "hipsHeight": 0.934768532480112,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      }
+    }
+  ]
+}

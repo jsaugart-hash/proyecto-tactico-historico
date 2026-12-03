@@ -1,0 +1,853 @@
+{
+  "chromium": "156.0.8078.79",
+  "result": {
+    "before": {
+      "id": "AF8dHaalF",
+      "state": {
+        "version": 1,
+        "eraId": "medieval",
+        "tick": 15743,
+        "phase": "search",
+        "startAt": 15394,
+        "bellAt": 17394,
+        "chooseBy": 0,
+        "nextAt": 0,
+        "stage": 0,
+        "radius": 0,
+        "nextRadius": 0,
+        "destination": "",
+        "firstDelivery": "",
+        "letterStatus": "carried",
+        "winner": "",
+        "ending": "",
+        "notice": "Han recogido la carta",
+        "round": 7,
+        "entities": {
+          "AF8dHaalF": {
+            "team": "comuneros",
+            "alive": true,
+            "health": 60,
+            "resistance": 100,
+            "cure": false,
+            "carrying": true,
+            "x": 1146.800048828125,
+            "y": 0,
+            "z": -1429.7999267578125,
+            "rotY": -1.569762110710144,
+            "stance": 2,
+            "moving": false,
+            "ack": 86,
+            "isBot": false
+          }
+        }
+      },
+      "camera": {
+        "yaw": 3.521592653589793,
+        "span": 16
+      },
+      "frame": 217,
+      "fps": 8.930371906778442,
+      "drawCalls": 41,
+      "triangles": 23154,
+      "geometries": 51,
+      "textures": 29,
+      "jsHeapBytes": 21493672,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "local": {
+        "clip": "Prone_Idle",
+        "time": 0.46,
+        "chestY": -0.9999969316361301,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remotes": {}
+    },
+    "after": {
+      "id": "AF8dHaalF",
+      "state": {
+        "version": 1,
+        "eraId": "medieval",
+        "tick": 15798,
+        "phase": "search",
+        "startAt": 15394,
+        "bellAt": 17394,
+        "chooseBy": 0,
+        "nextAt": 0,
+        "stage": 0,
+        "radius": 0,
+        "nextRadius": 0,
+        "destination": "",
+        "firstDelivery": "",
+        "letterStatus": "carried",
+        "winner": "",
+        "ending": "",
+        "notice": "Han recogido la carta",
+        "round": 7,
+        "entities": {
+          "AF8dHaalF": {
+            "team": "comuneros",
+            "alive": true,
+            "health": 60,
+            "resistance": 100,
+            "cure": false,
+            "carrying": true,
+            "x": 1146.800048828125,
+            "y": 0,
+            "z": -1429.7999267578125,
+            "rotY": -1.569762110710144,
+            "stance": 2,
+            "moving": false,
+            "ack": 100,
+            "isBot": false
+          }
+        }
+      },
+      "camera": {
+        "yaw": 3.914291735288517,
+        "span": 19.52
+      },
+      "frame": 242,
+      "fps": 8.952253415358664,
+      "drawCalls": 44,
+      "triangles": 23190,
+      "geometries": 52,
+      "textures": 29,
+      "jsHeapBytes": 21907417,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "local": {
+        "clip": "Prone_Idle",
+        "time": 1.1299666984558134,
+        "chestY": -0.9999969316361301,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remotes": {}
+    },
+    "hiddenCarrier": {
+      "version": 1,
+      "eraId": "medieval",
+      "tick": 15954,
+      "phase": "search",
+      "startAt": 15394,
+      "bellAt": 17394,
+      "chooseBy": 0,
+      "nextAt": 0,
+      "stage": 0,
+      "radius": 0,
+      "nextRadius": 0,
+      "destination": "",
+      "firstDelivery": "",
+      "letterStatus": "carried",
+      "winner": "",
+      "ending": "",
+      "notice": "Han recogido la carta",
+      "round": 7,
+      "entities": {
+        "jMjw2NMKB": {
+          "team": "realistas",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1153.199951171875,
+          "y": 0,
+          "z": -1429.7999267578125,
+          "rotY": 1.569762110710144,
+          "stance": 2,
+          "moving": false,
+          "ack": 142,
+          "isBot": false
+        }
+      }
+    },
+    "touchEmulation": true
+  },
+  "snapshots": [
+    {
+      "label": "00-entrada",
+      "comuneros": {
+        "camera": {
+          "yaw": 0.38,
+          "span": 23
+        },
+        "frame": 28,
+        "fps": 14.609966084007306,
+        "drawCalls": 41,
+        "triangles": 17480,
+        "geometries": 39,
+        "textures": 6,
+        "jsHeapBytes": 18202145,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "remotes": {}
+      },
+      "realistas": {
+        "camera": {
+          "yaw": 0.38,
+          "span": 23
+        },
+        "frame": 1,
+        "fps": 1000,
+        "drawCalls": 48,
+        "triangles": 17564,
+        "geometries": 46,
+        "textures": 6,
+        "jsHeapBytes": 19022413,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "remotes": {}
+      }
+    },
+    {
+      "label": "01-pie-16m",
+      "comuneros": {
+        "id": "AF8dHaalF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15452,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 14,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 14,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 96,
+        "fps": 9.880304231034447,
+        "drawCalls": 48,
+        "triangles": 28552,
+        "geometries": 51,
+        "textures": 29,
+        "jsHeapBytes": 21139459,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.7465666984558104,
+          "chestY": -7.051316981617492e-10,
+          "hipsHeight": 0.9312860790125087,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "jMjw2NMKB": {
+            "clip": "Idle_Stand",
+            "time": 1.7465666984558104,
+            "chestY": -7.051317077925138e-10,
+            "hipsHeight": 0.9312860790125087,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "jMjw2NMKB",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15455,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 15,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 15,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 71,
+        "fps": 9.006723328681973,
+        "drawCalls": 56,
+        "triangles": 28648,
+        "geometries": 58,
+        "textures": 29,
+        "jsHeapBytes": 21692100,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 1.8932666984558102,
+          "chestY": -1.8637260686832097e-12,
+          "hipsHeight": 0.9344574994958637,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "AF8dHaalF": {
+            "clip": "Idle_Stand",
+            "time": 1.8932666984558102,
+            "chestY": -1.863726241477931e-12,
+            "hipsHeight": 0.9344574994958637,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "02-otro-giro-16m",
+      "comuneros": {
+        "id": "AF8dHaalF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15503,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 26,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 31,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 3.521592653589793,
+          "span": 16
+        },
+        "frame": 118,
+        "fps": 9.58095501010872,
+        "drawCalls": 48,
+        "triangles": 28552,
+        "geometries": 51,
+        "textures": 29,
+        "jsHeapBytes": 22595742,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 0.15640009536743327,
+          "chestY": -1.0186294196880914e-10,
+          "hipsHeight": 0.938155386985469,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "jMjw2NMKB": {
+            "clip": "Idle_Stand",
+            "time": 0.15640009536743327,
+            "chestY": -1.0186293741685408e-10,
+            "hipsHeight": 0.938155386985469,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "jMjw2NMKB",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15507,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 27,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 0,
+              "moving": false,
+              "ack": 33,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 93,
+        "fps": 8.871590876570416,
+        "drawCalls": 56,
+        "triangles": 28648,
+        "geometries": 58,
+        "textures": 29,
+        "jsHeapBytes": 23157166,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Idle_Stand",
+          "time": 0.3701000953674295,
+          "chestY": 3.1196611203677016e-9,
+          "hipsHeight": 0.942341626746057,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "AF8dHaalF": {
+            "clip": "Idle_Stand",
+            "time": 0.3701000953674295,
+            "chestY": 3.1196611279469524e-9,
+            "hipsHeight": 0.942341626746057,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "03-tumbado-16m",
+      "comuneros": {
+        "id": "AF8dHaalF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15613,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 2,
+              "moving": false,
+              "ack": 52,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 2,
+              "moving": false,
+              "ack": 59,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 3.521592653589793,
+          "span": 16
+        },
+        "frame": 164,
+        "fps": 9.22249839730973,
+        "drawCalls": 48,
+        "triangles": 28552,
+        "geometries": 51,
+        "textures": 29,
+        "jsHeapBytes": 21652015,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Prone_Idle",
+          "time": 1.266700000000001,
+          "chestY": -0.9999969258691477,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "jMjw2NMKB": {
+            "clip": "Prone_Idle",
+            "time": 0.33,
+            "chestY": -0.9999968362135789,
+            "hipsHeight": 0.2651161551475525,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "jMjw2NMKB",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15616,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1148.550048828125,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": 1.7078624963760376,
+              "stance": 2,
+              "moving": false,
+              "ack": 53,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 2,
+              "moving": false,
+              "ack": 59,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 140,
+        "fps": 8.786960151135716,
+        "drawCalls": 56,
+        "triangles": 28648,
+        "geometries": 58,
+        "textures": 29,
+        "jsHeapBytes": 21692524,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Prone_Idle",
+          "time": 1.0097999999999994,
+          "chestY": -0.9999968362135789,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "AF8dHaalF": {
+            "clip": "Prone_Idle",
+            "time": 0.9265000000000001,
+            "chestY": -0.9999969258691477,
+            "hipsHeight": 0.2651161551475525,
+            "rootPitch": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "04-visibilidad-y-camara",
+      "comuneros": {
+        "id": "AF8dHaalF",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15803,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": true,
+              "x": 1146.800048828125,
+              "y": 0,
+              "z": -1429.7999267578125,
+              "rotY": -1.569762110710144,
+              "stance": 2,
+              "moving": false,
+              "ack": 101,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 3.914291735288517,
+          "span": 19.52
+        },
+        "frame": 244,
+        "fps": 8.932624580825609,
+        "drawCalls": 44,
+        "triangles": 23190,
+        "geometries": 52,
+        "textures": 29,
+        "jsHeapBytes": 21079126,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Prone_Idle",
+          "time": 1.3599666984558136,
+          "chestY": -0.9999969316361301,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      },
+      "realistas": {
+        "id": "jMjw2NMKB",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 15807,
+          "phase": "search",
+          "startAt": 15394,
+          "bellAt": 17394,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "carried",
+          "winner": "",
+          "ending": "",
+          "notice": "Han recogido la carta",
+          "round": 7,
+          "entities": {
+            "AF8dHaalF": {
+              "team": "comuneros",
+              "alive": true,
+              "x": 1146.800048828125,
+              "y": 0,
+              "z": -1429.7999267578125,
+              "rotY": -1.569762110710144,
+              "stance": 2,
+              "moving": false,
+              "ack": 102,
+              "isBot": false
+            },
+            "jMjw2NMKB": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1151.449951171875,
+              "y": 0,
+              "z": -1429.800048828125,
+              "rotY": -1.7078624963760376,
+              "stance": 2,
+              "moving": false,
+              "ack": 110,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "frame": 232,
+        "fps": 9.098431697053599,
+        "drawCalls": 56,
+        "triangles": 28648,
+        "geometries": 58,
+        "textures": 29,
+        "jsHeapBytes": 21149237,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Prone_Idle",
+          "time": 0.14603349227905033,
+          "chestY": -0.9999968362135789,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "AF8dHaalF": {
+            "clip": "Prone_Idle",
+            "time": 1.3397666984558092,
+            "chestY": -0.9999969316361301,
+            "hipsHeight": 0.2651161551475525,
+            "rootPitch": 0
+          }
+        }
+      }
+    }
+  ]
+}
