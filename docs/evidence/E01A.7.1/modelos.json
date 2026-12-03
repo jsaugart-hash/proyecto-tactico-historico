@@ -1,0 +1,25 @@
+{
+  "Viajero E01A.6": {
+    "triangles": 9244,
+    "primitives": 9
+  },
+  "Secundario E01A.6": {
+    "triangles": 1474,
+    "primitives": 1
+  },
+  "Viajero E01A.7.1": {
+    "triangles": 5788,
+    "primitives": 8,
+    "bytes": 1288644
+  },
+  "Mercader E01A.7.1": {
+    "triangles": 5376,
+    "primitives": 8,
+    "bytes": 1278480
+  },
+  "Mercader LOD E01A.7.1": {
+    "triangles": 2355,
+    "primitives": 8,
+    "bytes": 1242248
+  }
+}

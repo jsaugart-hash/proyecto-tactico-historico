@@ -14,7 +14,7 @@ const baselines = [
   ['E01A.3', process.env.E01A3_BASELINE_URL ?? 'http://127.0.0.1:3004/'],
 ];
 const version = process.argv[3] ?? 'E01A.5';
-assert.ok(version === 'E01A.5' || (['E01A.6','E01A.7'].includes(version) && action === 'portable'));
+assert.ok(version === 'E01A.5' || (['E01A.6','E01A.7','E01A.7.1'].includes(version) && action === 'portable'));
 const output = new URL(`../docs/evidence/${version}/`, import.meta.url);
 const desktop = { width: 1920, height: 1080 };
 const landscape = { width: 1280, height: 720 };
@@ -206,7 +206,7 @@ async function portable() {
       assert.equal(result.info.roofTileMaps, 2);
       assert.deepEqual(Object.values(result.info.crowdVariants), [5,4,5]);
     }
-    if (version === 'E01A.7') {
+    if (['E01A.7','E01A.7.1'].includes(version)) {
       assert.equal(result.info.roofTileMaps, 2);
       assert.equal(result.info.merchantSlot, 8);
       assert.deepEqual(Object.values(result.info.crowdVariants), [5,4,4]);
@@ -222,7 +222,7 @@ async function portable() {
     } finally { await page.keyboard.up('KeyW'); }
     await page.waitForFunction(() => window.e01a.state().clip === 'Idle_Stand');
     let merchantLod;
-    if (version === 'E01A.7') {
+    if (['E01A.7','E01A.7.1'].includes(version)) {
       merchantLod = await page.evaluate(async () => {
         const app = window.e01a;
         app.selectView('crowd');

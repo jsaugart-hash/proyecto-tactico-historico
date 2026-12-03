@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { chromium } from 'playwright-core';
@@ -8,8 +8,9 @@ import { plazaCamera, plazaSpawn } from '../client/engine/premium.ts';
 const mode = process.argv[2] ?? 'capture';
 assert.ok(['capture', 'bench'].includes(mode));
 const version = process.argv[3] ?? 'E01A.6';
-assert.ok(['E01A.6', 'E01A.7'].includes(version));
-const redesigned = version === 'E01A.7';
+assert.ok(['E01A.6', 'E01A.7', 'E01A.7.1'].includes(version));
+const silhouettes = version === 'E01A.7.1';
+const redesigned = silhouettes || version === 'E01A.7';
 const baseline = redesigned ? 'E01A.6' : 'E01A.5';
 const before = process.env.E01A_BASELINE_URL ?? (redesigned ? 'http://127.0.0.1:3071/' : 'http://127.0.0.1:3061/');
 const after = process.env.E01A_URL ?? (redesigned ? 'http://127.0.0.1:3072/' : 'http://127.0.0.1:3062/');
@@ -79,15 +80,16 @@ async function image(page, name) {
   return buffer;
 }
 
-async function pair(page, { span = 12, light = 'evening', yaw = 1.28, clip = 'Idle_Stand' } = {}) {
-  await page.evaluate(({ camera, span, light, yaw, clip }) => {
+async function pair(page, { span = 12, light = 'evening', yaw = 1.28, clip = 'Idle_Stand', turn = 0 } = {}) {
+  await page.evaluate(({ camera, span, light, yaw, clip, turn, silhouettes }) => {
     const app = window.e01a;
     app.selectView('crowd');
     app.setCrowdCount(1);
     app.setLighting(light);
     app.freezeActors();
-    app.player.root.position.set(-11.43,0,-3.83);
-    app.merchant.root.position.set(-9.45,0,-3.83);
+    if (silhouettes) app.player.ring.visible = false;
+    app.player.root.position.set(...(silhouettes ? [-10.05,0,-4.25] : [-11.43,0,-3.83]));
+    app.merchant.root.position.set(...(silhouettes ? [-9.1,0,-2.8] : [-9.45,0,-3.83]));
     app.player.root.rotation.y = app.merchant.root.rotation.y = yaw;
     app.merchant.root.visible = true;
     for (const actor of [app.player, app.merchant]) {
@@ -96,14 +98,16 @@ async function pair(page, { span = 12, light = 'evening', yaw = 1.28, clip = 'Id
       actor.advance(.35);
       actor.pose(clip === 'Run' ? .20 : .35);
     }
-    app.rig.setView([-10.44, .93, -3.83], span, camera.yaw, camera.pitch, false);
-  }, { camera: plazaCamera, span, light, yaw, clip });
+    app.rig.setView([-10.44, .93, -3.83], span, camera.yaw + turn, camera.pitch, false);
+  }, { camera: plazaCamera, span, light, yaw, clip, turn, silhouettes });
   await frames(page);
-  assert.deepEqual(await page.evaluate(() => [window.e01a.stats().visibleCharacters,window.e01a.merchant.detailed]), [2,true]);
+  assert.deepEqual(await page.evaluate(() => [window.e01a.stats().visibleCharacters,window.e01a.merchant.detailed]), [2,span <= 13]);
 }
 
 async function capture() {
-  if (process.env.E01A_CAPTURE_LATEST_ONLY !== '1') {
+  if (silhouettes) {
+    await copyFile(new URL('../E01A.7/01-despues-16m.png', output), new URL('00-antes-16m.png', output));
+  } else if (process.env.E01A_CAPTURE_LATEST_ONLY !== '1') {
     await session(before, desktop, async page => {
       await view(page, { crowd: 15 });
       await image(page, '00-antes-16m');
@@ -115,6 +119,17 @@ async function capture() {
     await view(page, { crowd: 15 });
     if (redesigned) assert.equal(await page.evaluate(() => window.e01a.merchant.detailed), false);
     await image(page, '01-despues-16m');
+    if (silhouettes) {
+      for (const [file, settings] of [
+        ['02-pareja-habitual', {span:16}], ['03-pareja-lateral', {span:16,turn:Math.PI/2}],
+        ['04-pareja-difusa', {span:16,light:'soft'}], ['05-reposo-12m', {}],
+        ['06-marcha-12m', {clip:'Walk'}], ['07-carrera-12m', {clip:'Run'}],
+      ]) {
+        await pair(page, settings);
+        await image(page, file);
+      }
+      return;
+    }
     await view(page, { span: 12 });
     await image(page, '03-despues-12m');
     if (redesigned) {
@@ -181,7 +196,7 @@ async function bench() {
   const milliseconds = Number(process.env.E01A_BENCH_SECONDS ?? 20) * 1000;
   assert.ok(milliseconds >= 5000);
   const versions = {};
-  for (const [label, url] of [[baseline, before], [version, after]]) {
+  for (const [label, url] of (silhouettes ? [[version, after]] : [[baseline, before], [version, after]])) {
     await session(url, landscape, async page => {
       await view(page, { crowd: 15, active: true });
       await page.waitForTimeout(3800);
