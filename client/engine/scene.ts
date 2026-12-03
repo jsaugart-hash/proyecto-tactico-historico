@@ -564,6 +564,7 @@ export async function makeScene(parent: HTMLElement, initialQuality: Quality = '
       return { x, z, stance };
     },
     setStance(value: Stance) { stance = value; },
+    inspectInterpolation(id: string) { return network?.inspectInterpolation(id); },
     networkState() {
       if (!network) return;
       return {

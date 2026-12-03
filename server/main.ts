@@ -18,7 +18,7 @@ const server = new Server({
   express(app) {
     app.get('/session', (_req: Request, res: Response) => {
       if (!plaza) return res.sendStatus(503);
-      res.json({ roomId: plaza.roomId });
+      res.json({ roomId: plaza.roomId, simulatedRttMs: latency });
     });
     app.get('/metrics', (req: Request, res: Response) => {
       if (!plaza) return res.sendStatus(503);

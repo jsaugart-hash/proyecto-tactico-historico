@@ -96,6 +96,16 @@ export async function connectPlaza(world: SampleCollision, readIntent: () => Omi
       renderTick = Math.min(tick, Math.max(renderTick, estimate));
       return Array.from(others, ([key, history]) => [key, interpolate(history, renderTick)] as const);
     },
+    inspectInterpolation(otherId: string) {
+      const history = others.get(otherId);
+      if (!history) return;
+      for (let i = history.length - 1; i > 0; i--) {
+        const from = history[i - 1], to = history[i];
+        if (Math.hypot(to.pose.x - from.pose.x, to.pose.y - from.pose.y, to.pose.z - from.pose.z) <= .001) continue;
+        const middle = (from.tick + to.tick) / 2;
+        return { from, to, tick: middle, pose: interpolate(history, middle) };
+      }
+    },
     debug() {
       return {
         id, roomId, tick, ack, seq, pending: pending.length, authoritative, predicted, renderTick, closed,

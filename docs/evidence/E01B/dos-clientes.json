@@ -1,0 +1,137 @@
+{
+  "chromium": "156.0.8078.79",
+  "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "aid": "XADwXoemz",
+  "bid": "i5Bg_hvAy",
+  "roomId": "xI2Vz5t-M",
+  "movement": {
+    "A": {
+      "input": "keyboard",
+      "start": {
+        "x": -9.399999618530273,
+        "y": 0,
+        "z": -3.4000000953674316,
+        "rotY": 0,
+        "stance": 0,
+        "moving": false
+      },
+      "end": {
+        "x": -8.78366470336914,
+        "y": 0,
+        "z": -3.6752383708953857,
+        "rotY": 1.9907963275909424,
+        "stance": 0,
+        "moving": false
+      }
+    },
+    "B": {
+      "input": "touch joystick",
+      "start": {
+        "x": -8.619999885559082,
+        "y": 0,
+        "z": -3.4000000953674316,
+        "rotY": 0,
+        "stance": 0,
+        "moving": false
+      },
+      "end": {
+        "x": -8.28447151184082,
+        "y": 0,
+        "z": -2.648658275604248,
+        "rotY": 0.41999998688697815,
+        "stance": 0,
+        "moving": false
+      }
+    }
+  },
+  "postures": [
+    {
+      "stance": 1,
+      "aSeesB": {
+        "position": [
+          -9,
+          0,
+          -4.200000286102295
+        ],
+        "clip": "Idle_Stand",
+        "bodyHeight": 0.61,
+        "bodyPitch": 0
+      },
+      "bSeesA": {
+        "position": [
+          -10.5,
+          0,
+          -4.449999809265137
+        ],
+        "clip": "Idle_Stand",
+        "bodyHeight": 0.61,
+        "bodyPitch": 0
+      }
+    },
+    {
+      "stance": 2,
+      "aSeesB": {
+        "position": [
+          -9,
+          0,
+          -4.200000286102295
+        ],
+        "clip": "Idle_Stand",
+        "bodyHeight": 1,
+        "bodyPitch": 1.5707963267948966
+      },
+      "bSeesA": {
+        "position": [
+          -10.5,
+          0,
+          -4.449999809265137
+        ],
+        "clip": "Idle_Stand",
+        "bodyHeight": 1,
+        "bodyPitch": 1.5707963267948966
+      }
+    },
+    {
+      "stance": 0,
+      "aSeesB": {
+        "position": [
+          -9,
+          0,
+          -4.200000286102295
+        ],
+        "clip": "Idle_Stand",
+        "bodyHeight": 1,
+        "bodyPitch": 0
+      },
+      "bSeesA": {
+        "position": [
+          -10.5,
+          0,
+          -4.449999809265137
+        ],
+        "clip": "Idle_Stand",
+        "bodyHeight": 1,
+        "bodyPitch": 0
+      }
+    }
+  ],
+  "stairs": {
+    "x": -8.100000381469727,
+    "y": 1.0199999809265137,
+    "z": -9.600000381469727,
+    "rotY": 3.141592502593994,
+    "stance": 0,
+    "moving": false
+  },
+  "wall": {
+    "x": -5.700000286102295,
+    "y": 0,
+    "z": -2.8375000953674316,
+    "rotY": -1.6207346220653562e-7,
+    "stance": 0,
+    "moving": false
+  },
+  "removed": "i5Bg_hvAy",
+  "reentered": "ZQlqFKRrF"
+}

@@ -50,6 +50,23 @@ async function drive(page, x, z, options = {}) {
   return (await state(page)).authoritative;
 }
 
+async function startMovement(source, key) {
+  if (key) {
+    await source.page.keyboard.down(key);
+    return () => source.page.keyboard.up(key);
+  }
+  const pad = await source.page.locator('#touch-pad').boundingBox();
+  assert.ok(pad, 'El joystick táctil debe estar visible');
+  const cdp = await source.context.newCDPSession(source.page);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart', touchPoints: [{ x: pad.x + pad.width * .5, y: pad.y + pad.height * .82 }],
+  });
+  return async () => {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.detach();
+  };
+}
+
 async function verify(a, b) {
   const aid = (await state(a.page)).id, bid = (await state(b.page)).id;
   await wait(a.page, id => window.e01a.networkState().displayed[id], bid);
@@ -57,24 +74,28 @@ async function verify(a, b) {
   assert.equal((await state(a.page)).roomId, (await state(b.page)).roomId);
   const movement = {};
   for (const [source, observer, id, key, label] of [
-    [a, b, aid, 'KeyD', 'A'], [b, a, bid, 'KeyS', 'B'],
+    [a, b, aid, 'KeyD', 'A'], [b, a, bid, null, 'B'],
   ]) {
     const start = (await state(source.page)).authoritative;
-    await source.page.keyboard.down(key);
+    const stop = await startMovement(source, key);
     try {
       await wait(observer.page, ({ id, start }) => {
         const { remotes, displayed } = window.e01a.networkState();
         return Math.hypot(remotes[id].x-start.x, remotes[id].z-start.z) > .27 &&
           Math.hypot(displayed[id].position[0]-start.x, displayed[id].position[2]-start.z) > .12;
       }, { id, start });
-    } finally { await source.page.keyboard.up(key); }
+    } finally { await stop(); }
     await wait(source.page, () => !window.e01a.networkState().authoritative.moving);
     const end = (await state(source.page)).authoritative;
     assert.ok(distance(start,end) > .27);
-    movement[label] = { start, end };
+    movement[label] = { input: key ? 'keyboard' : 'touch joystick', start, end };
     console.log(`Movimiento de ${label} verificado`);
   }
   assert.equal(await a.page.evaluate(() => window.e01a.state().follows), true);
+  // Stage the screenshots in a clear part of the plaza using ordinary inputs.
+  await drive(a.page, -10.50, -4.45);
+  await drive(b.page, -9, -4.2);
+  await Promise.all([a.page, b.page].map(page => page.selectOption('#distance', 'near')));
   const postures = [];
   for (const stance of [1,2,0]) {
     await a.page.keyboard.press(`Digit${stance+1}`);
@@ -93,6 +114,7 @@ async function verify(a, b) {
     await shot(b.page, `B-postura-${stance}`);
     console.log(`Postura ${stance} verificada en ambos clientes`);
   }
+  await Promise.all([a.page, b.page].map(page => page.selectOption('#distance', 'standard')));
   await drive(a.page, -8.1, -3.4);
   await drive(a.page, -8.1, -5.9);
   const stairs = await drive(a.page, -8.1, -9.6);
@@ -123,51 +145,70 @@ async function verify(a, b) {
 }
 
 async function latency(a, b) {
+  const response = await fetch(new URL('/e01b/session', url));
+  assert.ok(response.ok);
+  const { simulatedRttMs } = await response.json();
+  assert.equal(simulatedRttMs, 180);
   const aid = (await state(a.page)).id;
   await wait(b.page, id => window.e01a.networkState().displayed[id], aid);
-  const local = a.page.evaluate(() => {
+  await b.page.evaluate(id => {
+    const app = window.e01a;
+    const samples = [];
+    const timer = setInterval(() => {
+      const n = app.networkState(), displayed = n.displayed[id];
+      if (displayed) samples.push({
+        tick: n.tick, renderTick: n.renderTick, authoritative: n.remotes[id],
+        displayed: displayed.position, interpolation: app.inspectInterpolation(id),
+      });
+    }, 40);
+    window.readLatencyTrace = () => { clearInterval(timer); return samples; };
+  }, aid);
+  const prediction = await a.page.evaluate(() => {
     const app = window.e01a;
     const start = app.networkState().authoritative;
     const started = performance.now();
     const moved = pose => Math.hypot(pose.x-start.x,pose.z-start.z) > .08;
-    app.setInput(() => ({horizontal: performance.now()-started < 400 ? -1 : 0, vertical:0, running:false}));
+    let predictedMs, confirmedMs, finalCommand;
+    let inputs = 0;
+    app.setInput(() => {
+      // Count input samples instead of timing a key press against the software GPU.
+      const moving = inputs++ < 12;
+      queueMicrotask(() => {
+        if (inputs === 12) finalCommand = app.networkState().seq;
+        if (predictedMs === undefined && moved(app.networkState().predicted)) predictedMs = performance.now()-started;
+      });
+      return {horizontal: moving ? (inputs <= 6 ? -1 : 1) : 0, vertical:0, running:false};
+    });
     return new Promise(resolve => {
-      let predictedMs, confirmedMs;
       const timer = setInterval(() => {
         const n = app.networkState(), ms = performance.now()-started;
-        if (predictedMs === undefined && moved(n.predicted)) predictedMs = ms;
-        if (confirmedMs === undefined && moved(n.authoritative)) confirmedMs = ms;
-        if (ms < 1200) return;
-        clearInterval(timer);
+        if (confirmedMs === undefined && (moved(n.authoritative) || n.authoritative.moving)) confirmedMs = ms;
         const error = Math.hypot(n.predicted.x-n.authoritative.x,n.predicted.y-n.authoritative.y,n.predicted.z-n.authoritative.z);
-        resolve({ predictedMs, confirmedMs, error, convergedByMs: ms, reconciliations: n.reconciliations,
+        const settled = confirmedMs !== undefined && finalCommand !== undefined && n.ack >= finalCommand && !n.authoritative.moving && error < .005;
+        if (!settled && ms < 20000) return;
+        clearInterval(timer);
+        resolve({ inputs, predictedMs, confirmedMs, error, convergedByMs: ms, reconciliations: n.reconciliations,
           maxCorrection: n.maxCorrection, final: n.authoritative });
       }, 10);
     });
   });
-  const remote = b.page.evaluate(id => {
-    const app = window.e01a;
-    const samples = [];
-    function record() {
-      const n = app.networkState(), displayed = n.displayed[id];
-      if (displayed) samples.push({ tick:n.tick, renderTick:n.renderTick, authoritative:n.remotes[id], displayed:displayed.position });
-    }
-    return new Promise(resolve => {
-      const timer = setInterval(record, 35);
-      setTimeout(() => { clearInterval(timer); resolve(samples); }, 1600);
-    });
-  }, aid);
-  const [prediction, samples] = await Promise.all([local, remote]);
   assert.ok(prediction.predictedMs < prediction.confirmedMs, JSON.stringify(prediction));
-  assert.ok(prediction.error < .005 && samples.length > 3);
-  assert.ok(samples.some(s => s.tick > s.renderTick && Math.hypot(s.authoritative.x-s.displayed[0], s.authoritative.z-s.displayed[2]) > .05));
+  assert.ok(prediction.error < .005);
+  await wait(b.page, () => window.readLatencyTrace && Object.keys(window.e01a.networkState().displayed).length > 0);
+  const samples = await b.page.evaluate(() => window.readLatencyTrace());
+  const probe = samples.find(s => s.interpolation)?.interpolation;
+  assert.ok(probe && probe.from.tick < probe.to.tick, JSON.stringify(samples.slice(-3)));
+  for (const axis of ['x','y','z']) {
+    assert.ok(Math.abs((probe.from.pose[axis] + probe.to.pose[axis]) * .5 - probe.pose[axis]) < 1e-6);
+  }
+  assert.ok(samples.some(s => s.tick > s.renderTick));
   await wait(b.page, ({ id, final }) => {
     const n = window.e01a.networkState().displayed[id].position;
     return Math.hypot(n[0]-final.x,n[2]-final.z) < .015;
   }, { id: aid, final: prediction.final });
   await shot(a.page, 'latencia-A');
   await shot(b.page, 'latencia-B');
-  return { simulatedRttMs: 180, prediction, samples };
+  return { simulatedRttMs, prediction, samples };
 }
 
 try {

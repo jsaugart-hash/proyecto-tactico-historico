@@ -32,7 +32,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(new URL('?mode=multi&quality=low', url).href);
     await page.waitForFunction(() => window.e01a?.networkState()?.authoritative, {}, {timeout:55_000});
-      await page.evaluate(index => {
+    await page.evaluate(index => {
       const app = window.e01a;
       const start = performance.now();
       app.setInput(() => {
