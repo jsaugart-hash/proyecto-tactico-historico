@@ -54,7 +54,7 @@ const shell = `
     </div>
     <output id="v-join-status" role="status"></output>
   </section>
-  <div class="touch-pad" id="v-stick" aria-label="Joystick"><span class="touch-thumb"></span></div>
+  <div class="touch-pad" id="v-stick" aria-label="Joystick" hidden><span class="touch-thumb"></span></div>
   <nav class="v-controls" id="v-controls" hidden aria-label="Controles">
     <span class="v-keys">WASD / flechas</span>
     <div aria-label="Postura">
@@ -184,6 +184,7 @@ export async function mountVillalar() {
       scene.add(local.root);
       at('v-lobby').hidden=true;
       at('v-controls').hidden=false;
+      at('v-stick').hidden=false;
       at('v-vitals').hidden=false;
       at('v-side').textContent=teamLabels[team];
       at('v-side').style.color=fabric[team];

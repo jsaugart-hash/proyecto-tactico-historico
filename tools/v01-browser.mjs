@@ -225,16 +225,24 @@ async function crawl(run) {
   await Promise.all([c.locator('[data-stance="2"]').click(),r.locator('[data-stance="2"]').tap()]);
   await Promise.all([selfIs(c,'stance',2),selfIs(r,'stance',2)]);
   for(const page of [c,r]) await wait(page,()=>window.v01.snapshot().local?.clip==='Prone_Idle');
-  const courses={comuneros:[1139,1428.8],realistas:[1162,1429.8]};
+  const touch=await r.context().newCDPSession(r);
+  const pad=await r.locator('#v-stick').boundingBox();
+  assert.ok(pad);
+  const x=Math.round(pad.x+pad.width/2),y=Math.round(pad.y+pad.height/2);
   const seen={};
   await Promise.all(Object.entries(pages).map(async ([team,page])=>{
-    await page.evaluate(point=>window.v01.course(point),courses[team]);
+    if (team==='comuneros') await page.keyboard.down('a');
+    else {
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+      await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+24,y}]});
+    }
     await wait(page,()=>window.v01.snapshot().local?.clip==='Prone_Crawl');
     const sample=await read(page);
     assert.ok(sample.local.chestY<-.8 && sample.camera.span===16);
     seen[team]=sample;
     await page.screenshot({path:file('01-reptado-16m',team)});
-    await page.evaluate(()=>window.v01.course(null));
+    if (team==='comuneros') await page.keyboard.up('a');
+    else await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await wait(page,()=>window.v01.snapshot().local?.clip==='Prone_Idle');
     await selfIs(page,'stance',2);
   }));

@@ -42,7 +42,7 @@
 .v-controls button[aria-pressed=true] { border-color:#caa564;color:#efd29a;background:#b98f4938; }
 .v-controls button:disabled,.v-lobby button:disabled { opacity:.42; }
 .v-controls .v-keys { color:#ddc8a4;font-size:11px;padding:0 6px; }
-.v-view #v-stick { z-index:2;bottom:40%;left:14px; }
+.v-view #v-stick { z-index:2;bottom:72px;left:max(14px,env(safe-area-inset-left));width:64px;height:64px; }
 @media(max-width:720px) {
   .v-atlas { width:144px; }
   .v-title h1 { font-size:clamp(31px,7vw,51px); }
@@ -54,4 +54,11 @@
 @media (max-height:520px) {
   .v-atlas canvas { max-height:225px;object-fit:contain; background:#ded1b1; }
   .v-dispatch { bottom:64px; }
+}
+@media (pointer:coarse) {
+  .v-controls .v-keys { display:none; }
+  .v-dispatch { bottom:148px; }
+}
+@media (pointer:coarse) and (orientation:landscape) {
+  .v-dispatch { bottom:70px;left:calc(max(14px,env(safe-area-inset-left)) + 74px);width:min(250px,32vw); }
 }
