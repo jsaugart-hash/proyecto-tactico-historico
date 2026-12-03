@@ -9,6 +9,7 @@ const version = process.argv[2] ?? 'E01A.5';
 const screenshots = {
   'E01A.5': '00-comparativa-E01A.5.png',
   'E01A.6': '01-despues-16m.png',
+  'E01A.7': '01-despues-16m.png',
 };
 assert.ok(Object.hasOwn(screenshots, version), 'Versión portátil desconocida');
 const html=await readFile(join(dir,'index.html'),'utf8');
@@ -33,7 +34,10 @@ const previewStyle=`
 `;
 const embedded={};
 for(const name of [
-  'recinto-visual.glb','recinto-colision.glb','viajero.glb',
+  'recinto-visual.glb','recinto-colision.glb',
+  ...(version === 'E01A.7'
+    ? ['viajero-e01a7.glb','mercader-e01a7.glb','mercader-lod-e01a7.glb']
+    : ['viajero.glb']),
   'oficios-e01a5.glb','oficios-colision.glb','viajero-lod-e01a5.glb',
   'oficios-morning.hdr','oficios-evening.hdr','oficios-soft.hdr',
 ]){

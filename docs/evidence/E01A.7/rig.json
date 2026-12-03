@@ -1,0 +1,56 @@
+{
+  "viajero": {
+    "boundsZ": [
+      0.005459632724523544,
+      1.8309967517852783
+    ],
+    "bones": 20,
+    "tracks": [
+      "Idle_Stand",
+      "Walk",
+      "Run"
+    ],
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ]
+  },
+  "viajero-e01a7": {
+    "boundsZ": [
+      0.005634938832372427,
+      1.8229999542236328
+    ],
+    "bones": 20,
+    "tracks": [
+      "Idle_Stand",
+      "Walk",
+      "Run"
+    ],
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ]
+  },
+  "mercader-e01a7": {
+    "boundsZ": [
+      0.005634938832372427,
+      1.8229999542236328
+    ],
+    "bones": 20,
+    "tracks": [
+      "Idle_Stand",
+      "Walk",
+      "Run"
+    ],
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ]
+  }
+}

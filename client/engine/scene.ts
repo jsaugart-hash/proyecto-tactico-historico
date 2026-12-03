@@ -9,7 +9,7 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import basisJs from 'three/addons/libs/basis/basis_transcoder.js?raw';
 import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url&inline';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { createCharacterFactory } from './characters.ts';
+import { createCharacterFactory, withCharacterLod } from './characters.ts';
 import { crowdAppearances } from './crowd.ts';
 import { softenRoofTiles } from './roof-tiles.ts';
 import { readColliders, SampleCollision } from './collision.ts';
@@ -113,7 +113,8 @@ export async function makeScene(parent: HTMLElement) {
   const profiles = Object.keys(lightPresets) as LightPreset[];
   const [gltfs, skies] = await Promise.all([
     Promise.all([
-      'recinto-visual.glb','recinto-colision.glb','viajero.glb','oficios-e01a5.glb','oficios-colision.glb','viajero-lod-e01a5.glb',
+      'recinto-visual.glb','recinto-colision.glb','viajero-e01a7.glb','oficios-e01a5.glb','oficios-colision.glb','viajero-lod-e01a5.glb',
+      'mercader-e01a7.glb','mercader-lod-e01a7.glb',
     ].map(async (name) => loader.parseAsync(await bytes(name), assetUrl))),
     Promise.all(profiles.map(async (profile) => {
       const hdr = hdrLoader.parse(await bytes(`oficios-${profile}.hdr`));
@@ -126,7 +127,7 @@ export async function makeScene(parent: HTMLElement) {
       return [profile, texture] as const;
     })),
   ]);
-  const [visual, collision, actor, premium, premiumCollision, actorLod] = gltfs;
+  const [visual, collision, actor, premium, premiumCollision, actorLod, merchantModel, merchantLod] = gltfs;
   ktx.dispose();
   const sourceEnvironments = new Map(skies);
   const environments = new Map<LightPreset, ReturnType<PMREMGenerator['fromEquirectangular']>>();
@@ -162,6 +163,11 @@ export async function makeScene(parent: HTMLElement) {
   const outfits = crowdAppearances(actorLod.scene);
   const crowdVariants = new Map(outfits.map((outfit) => [outfit.name, 0]));
   const player = initCharacter(true);
+  const merchant = withCharacterLod(
+    createCharacterFactory(merchantModel.scene, merchantModel.animations)(),
+    createCharacterFactory(merchantLod.scene, merchantLod.animations)(),
+  );
+  const merchantSlot = 8;
   scene.add(player.root);
   player.root.position.set(...SPAWN);
   const extras = new Map<number, ReturnType<typeof initCharacter>>();
@@ -169,11 +175,11 @@ export async function makeScene(parent: HTMLElement) {
   for (const [index, [x, z]] of crowdFormation.entries()) {
     if (index === 7) continue;
     const outfit = outfits[index % outfits.length];
-    const character = initCrowdActor(false, outfit.appearance);
-    crowdVariants.set(outfit.name, crowdVariants.get(outfit.name)! + 1);
+    const character = index === merchantSlot ? merchant : initCrowdActor(false, outfit.appearance);
+    if (character !== merchant) crowdVariants.set(outfit.name, crowdVariants.get(outfit.name)! + 1);
     character.root.position.set(x, 0, z);
     character.root.rotation.y = Math.PI * (index * .39 - .5);
-    character.mixer.update(index * .137);
+    character.advance(index * .137);
     if (!crowdShadows) {
       crowdShadows = new InstancedMesh(character.shadow.geometry,character.shadow.material,14);
       crowdShadows.frustumCulled = false;
@@ -426,7 +432,7 @@ export async function makeScene(parent: HTMLElement) {
           character.root.rotation.y = -phase;
         }
         character.setClip(moving ? 'Walk' : 'Idle_Stand', moving ? .53 : 1);
-        character.mixer.update(dt);
+        character.advance(dt);
       }
     }
     if (crowdShadows) {
@@ -442,6 +448,7 @@ export async function makeScene(parent: HTMLElement) {
       crowdShadows.instanceMatrix.needsUpdate = i > 0;
     }
     rig.update(player.root.position, dt);
+    merchant.useDetail(rig.span <= 13);
     renderer.render(scene, rig.camera);
     capturedFrame = freezeActors;
     ({ calls: drawCalls, triangles } = renderer.info.render);
@@ -457,6 +464,7 @@ export async function makeScene(parent: HTMLElement) {
     hdrProfiles: profiles.length,
     groundBasisMipLevels,
     crowdVariants: Object.fromEntries(crowdVariants),
+    merchantSlot,
     roofTileMaps: roofMaps.size,
     floor: world.floor.getSize(new Vector3()).toArray(),
     visualBounds: new Box3().setFromObject(visual.scene).getSize(new Vector3()).toArray(),
@@ -470,7 +478,7 @@ export async function makeScene(parent: HTMLElement) {
   requestAnimationFrame(animate);
 
   return {
-    rig, world, player, information, stats, selectView, applyQuality, setLighting,
+    rig, world, player, merchant, information, stats, selectView, applyQuality, setLighting,
     setTacticalDistance(distance: keyof typeof tacticalDistances) {
       tacticalDistance = distance;
       selectView('tactical');
@@ -487,7 +495,7 @@ export async function makeScene(parent: HTMLElement) {
         const [x,z] = crowdFormation[index];
         character.root.position.set(x,0,z);
         character.root.rotation.y = Math.PI * (index * .39 - .5);
-        character.mixer.setTime(index * .137);
+        character.pose(index * .137);
       }
     },
     get view() { return view; },

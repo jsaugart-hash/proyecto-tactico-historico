@@ -2,6 +2,13 @@
 
 Nombre técnico provisional. Workspace independiente de STREEKO y Madrid 1180. El PDF `docs/Documento_Maestro_Proyecto_Tactico_Historico.pdf` es la especificación de referencia.
 
+## Prototipo E01A.7
+
+- [Descargar el ZIP portátil](entregas/E01A.7/Madrid-1180-E01A.7.zip)
+- [Ver la comparativa de 16 m](docs/evidence/E01A.7/comparativa-16m.png)
+- [Ver al Viajero y al mercader a 12 m](docs/evidence/E01A.7/04-viajero-y-mercader-12m.png)
+- [Consultar el informe de rediseño](docs/E01A.7-informe-rediseño-personajes.md)
+
 ## Prototipo E01A.6
 
 - [Descargar el ZIP portátil](entregas/E01A.6/Madrid-1180-E01A.6.zip)

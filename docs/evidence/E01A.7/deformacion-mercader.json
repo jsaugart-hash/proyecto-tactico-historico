@@ -1,0 +1,794 @@
+[
+  {
+    "clip": "Idle_Stand",
+    "frame": 1.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 2.875,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 4.75,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 6.625,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 8.5,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 10.375,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 12.25,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 14.125,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 16.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 17.875,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 19.75,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 21.625,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 23.5,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 25.375,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 27.25,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 29.125,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 31.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 32.875,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 34.75,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 36.625,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 38.5,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 40.375,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 42.25,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 44.125,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 46.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 47.875,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 49.75,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 51.625,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 53.5,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 55.375,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 57.25,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 59.125,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Idle_Stand",
+    "frame": 61.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 1.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 2.031,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 3.062,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 4.094,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 5.125,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 6.156,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 7.188,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 8.219,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 9.25,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 10.281,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 11.312,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 12.344,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 13.375,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 14.406,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 15.438,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 16.469,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 17.5,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 18.531,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 19.562,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 20.594,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 21.625,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 22.656,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 23.688,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 24.719,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 25.75,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 26.781,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 27.812,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 28.844,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 29.875,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 30.906,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 31.938,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 32.969,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Walk",
+    "frame": 34.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 1.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 1.719,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 2.438,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 3.156,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 3.875,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 4.594,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 5.312,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 6.031,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 6.75,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 7.469,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 8.188,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 8.906,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 9.625,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 10.344,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 11.062,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 11.781,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 12.5,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 13.219,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 13.938,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 14.656,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 15.375,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 16.094,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 16.812,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 17.531,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 18.25,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 18.969,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 19.688,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 20.406,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 21.125,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 21.844,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 22.562,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 23.281,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  },
+  {
+    "clip": "Run",
+    "frame": 24.0,
+    "intersections": {
+      "Manto de hombros / brazos": 0,
+      "Manto de hombros / piernas": 0
+    }
+  }
+]

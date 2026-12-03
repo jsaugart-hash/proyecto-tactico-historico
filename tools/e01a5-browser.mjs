@@ -14,7 +14,7 @@ const baselines = [
   ['E01A.3', process.env.E01A3_BASELINE_URL ?? 'http://127.0.0.1:3004/'],
 ];
 const version = process.argv[3] ?? 'E01A.5';
-assert.ok(version === 'E01A.5' || (version === 'E01A.6' && action === 'portable'));
+assert.ok(version === 'E01A.5' || (['E01A.6','E01A.7'].includes(version) && action === 'portable'));
 const output = new URL(`../docs/evidence/${version}/`, import.meta.url);
 const desktop = { width: 1920, height: 1080 };
 const landscape = { width: 1280, height: 720 };
@@ -206,6 +206,11 @@ async function portable() {
       assert.equal(result.info.roofTileMaps, 2);
       assert.deepEqual(Object.values(result.info.crowdVariants), [5,4,5]);
     }
+    if (version === 'E01A.7') {
+      assert.equal(result.info.roofTileMaps, 2);
+      assert.equal(result.info.merchantSlot, 8);
+      assert.deepEqual(Object.values(result.info.crowdVariants), [5,4,4]);
+    }
     assert.ok(result.collision[2] > -1.6, JSON.stringify(result));
     assert.equal(result.state.quality, 'low');
     await page.evaluate(() => document.activeElement?.blur());
@@ -216,8 +221,20 @@ async function portable() {
         .some((value, i) => Math.abs(value - start[i]) > .12), result.state.position, { timeout: 45_000 });
     } finally { await page.keyboard.up('KeyW'); }
     await page.waitForFunction(() => window.e01a.state().clip === 'Idle_Stand');
+    let merchantLod;
+    if (version === 'E01A.7') {
+      merchantLod = await page.evaluate(async () => {
+        const app = window.e01a;
+        app.selectView('crowd');
+        app.setCrowdCount(15);
+        app.freezeActors();
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return app.merchant.root.visible && !app.merchant.detailed;
+      });
+      assert.equal(merchantLod, true);
+    }
     assert.deepEqual(requests, []);
-    const evidence = { offline: true, document: 'local bytes in about:blank', fallbackWithoutWebGl2: true, requests, keyboardMoved: true, ...result };
+    const evidence = { offline: true, document: 'local bytes in about:blank', fallbackWithoutWebGl2: true, requests, keyboardMoved: true, merchantLod, ...result };
     await writeFile(new URL('portatil.json', output), JSON.stringify(evidence, null, 2) + '\n');
     console.log(JSON.stringify(evidence));
   }, true);

@@ -7,9 +7,13 @@ import { plazaCamera, plazaSpawn } from '../client/engine/premium.ts';
 
 const mode = process.argv[2] ?? 'capture';
 assert.ok(['capture', 'bench'].includes(mode));
-const before = process.env.E01A_BASELINE_URL ?? 'http://127.0.0.1:3061/';
-const after = process.env.E01A_URL ?? 'http://127.0.0.1:3062/';
-const output = new URL('../docs/evidence/E01A.6/', import.meta.url);
+const version = process.argv[3] ?? 'E01A.6';
+assert.ok(['E01A.6', 'E01A.7'].includes(version));
+const redesigned = version === 'E01A.7';
+const baseline = redesigned ? 'E01A.6' : 'E01A.5';
+const before = process.env.E01A_BASELINE_URL ?? (redesigned ? 'http://127.0.0.1:3071/' : 'http://127.0.0.1:3061/');
+const after = process.env.E01A_URL ?? (redesigned ? 'http://127.0.0.1:3072/' : 'http://127.0.0.1:3062/');
+const output = new URL(`../docs/evidence/${version}/`, import.meta.url);
 const desktop = { width: 1920, height: 1080 };
 const landscape = { width: 1280, height: 720 };
 const browser = await chromium.launch({
@@ -38,7 +42,7 @@ async function session(url, viewport, work) {
     }));
     assert.match(data.api, /WebGL 2/);
     if (url === after) {
-      assert.deepEqual(Object.values(data.info.crowdVariants), [5,4,5]);
+      assert.deepEqual(Object.values(data.info.crowdVariants), redesigned ? [5,4,4] : [5,4,5]);
       assert.equal(data.info.roofTileMaps, 2);
     }
     await work(page);
@@ -75,6 +79,29 @@ async function image(page, name) {
   return buffer;
 }
 
+async function pair(page, { span = 12, light = 'evening', yaw = 1.28, clip = 'Idle_Stand' } = {}) {
+  await page.evaluate(({ camera, span, light, yaw, clip }) => {
+    const app = window.e01a;
+    app.selectView('crowd');
+    app.setCrowdCount(1);
+    app.setLighting(light);
+    app.freezeActors();
+    app.player.root.position.set(-11.43,0,-3.83);
+    app.merchant.root.position.set(-9.45,0,-3.83);
+    app.player.root.rotation.y = app.merchant.root.rotation.y = yaw;
+    app.merchant.root.visible = true;
+    for (const actor of [app.player, app.merchant]) {
+      actor.setClip(clip);
+      // Move beyond the crossfade and sample the same phase on both LOD meshes.
+      actor.advance(.35);
+      actor.pose(clip === 'Run' ? .20 : .35);
+    }
+    app.rig.setView([-10.44, .93, -3.83], span, camera.yaw, camera.pitch, false);
+  }, { camera: plazaCamera, span, light, yaw, clip });
+  await frames(page);
+  assert.deepEqual(await page.evaluate(() => [window.e01a.stats().visibleCharacters,window.e01a.merchant.detailed]), [2,true]);
+}
+
 async function capture() {
   if (process.env.E01A_CAPTURE_LATEST_ONLY !== '1') {
     await session(before, desktop, async page => {
@@ -86,13 +113,25 @@ async function capture() {
   }
   await session(after, desktop, async page => {
     await view(page, { crowd: 15 });
+    if (redesigned) assert.equal(await page.evaluate(() => window.e01a.merchant.detailed), false);
     await image(page, '01-despues-16m');
     await view(page, { span: 12 });
     await image(page, '03-despues-12m');
-    await view(page, { light: 'soft', position: [-9.55,0,-2.16] });
-    await image(page, '04-aro-adoquin-difusa');
-    await view(page, { light: 'soft', position: [-3.9,0,-.55] });
-    await image(page, '05-aro-tierra-difusa');
+    if (redesigned) {
+      await pair(page);
+      await image(page, '04-viajero-y-mercader-12m');
+      await pair(page, { span: 4.5 });
+      await image(page, '05-detalle-vestuario');
+      await pair(page, { light: 'soft' });
+      await image(page, '06-pareja-luz-difusa');
+      await pair(page, { span: 4.5, yaw: 2.45, clip: 'Run' });
+      await image(page, '07-capa-y-manto-en-carrera');
+    } else {
+      await view(page, { light: 'soft', position: [-9.55,0,-2.16] });
+      await image(page, '04-aro-adoquin-difusa');
+      await view(page, { light: 'soft', position: [-3.9,0,-.55] });
+      await image(page, '05-aro-tierra-difusa');
+    }
 
     const stairs = await page.evaluate(() => {
       const { player, world } = window.e01a;
@@ -118,6 +157,11 @@ async function capture() {
     assert.equal(stairs.depthWrite, false);
     assert.equal(stairs.triangles, 2);
     await view(page, { span: 12, light: 'soft', position: stairs.position, target: [-10,2,-8] });
+    if (redesigned) {
+      await image(page, '08-aro-escalon');
+      await writeFile(new URL('aro.json', output), JSON.stringify(stairs, null, 2) + '\n');
+      return;
+    }
     await image(page, '06-aro-escalon');
 
     await view(page, { span: 12, light: 'soft', position: [-19.8,0,-4.95], target: [-18.15,2.4,-2] });
@@ -137,7 +181,7 @@ async function bench() {
   const milliseconds = Number(process.env.E01A_BENCH_SECONDS ?? 20) * 1000;
   assert.ok(milliseconds >= 5000);
   const versions = {};
-  for (const [label, url] of [['E01A.5', before], ['E01A.6', after]]) {
+  for (const [label, url] of [[baseline, before], [version, after]]) {
     await session(url, landscape, async page => {
       await view(page, { crowd: 15, active: true });
       await page.waitForTimeout(3800);
@@ -151,7 +195,7 @@ async function bench() {
       console.log(label, result.drawCalls, result.triangles, result.fps.toFixed(2), result.renderer);
     });
   }
-  assert.ok(versions['E01A.6'].drawCalls < 150);
+  assert.ok(versions[version].drawCalls < 150);
   await writeFile(new URL('rendimiento.json', output), JSON.stringify({
     viewport: landscape, chromium: browser.version(), cpu: os.cpus()[0].model,
     quality: 'medium', light: 'evening', camera: plazaCamera, milliseconds, versions,

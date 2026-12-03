@@ -5,7 +5,7 @@ import {
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
 export const CLIP_NAMES = ['Idle_Stand', 'Walk', 'Run'] as const;
-type ClipName = (typeof CLIP_NAMES)[number];
+export type ClipName = (typeof CLIP_NAMES)[number];
 
 function travellerRing() {
   const canvas = document.createElement('canvas');
@@ -34,7 +34,7 @@ function travellerRing() {
 export function createCharacterFactory(model: Object3D, clips: AnimationClip[]) {
   const source = new Map(clips.map((clip) => [clip.name, clip]));
   for (const name of CLIP_NAMES) {
-    if (!source.has(name)) throw new Error(`El viajero no incluye el clip ${name}`);
+    if (!source.has(name)) throw new Error(`El personaje no incluye el clip ${name}`);
   }
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 64;
@@ -73,6 +73,8 @@ export function createCharacterFactory(model: Object3D, clips: AnimationClip[]) 
     return {
       root, body, ring, shadow, mixer,
       get mode() { return mode; },
+      advance(dt: number) { mixer.update(dt); },
+      pose(time: number) { mixer.setTime(time); },
       setClip(name: ClipName, speed = 1) {
         if (name !== mode) {
           actions[mode].fadeOut(.17);
@@ -82,5 +84,33 @@ export function createCharacterFactory(model: Object3D, clips: AnimationClip[]) 
         actions[name].setEffectiveTimeScale(speed);
       },
     };
+  };
+}
+
+type Character = ReturnType<ReturnType<typeof createCharacterFactory>>;
+
+export function withCharacterLod(close: Character, distant: Character) {
+  distant.root.add(close.body);
+  close.body.visible = false;
+  return {
+    ...distant,
+    get mode() { return distant.mode; },
+    get detailed() { return close.body.visible; },
+    useDetail(enabled: boolean) {
+      close.body.visible = enabled;
+      distant.body.visible = !enabled;
+    },
+    advance(dt: number) {
+      distant.advance(dt);
+      close.advance(dt);
+    },
+    pose(time: number) {
+      distant.pose(time);
+      close.pose(time);
+    },
+    setClip(name: ClipName, speed = 1) {
+      distant.setClip(name, speed);
+      close.setClip(name, speed);
+    },
   };
 }
