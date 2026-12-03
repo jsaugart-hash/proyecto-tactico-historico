@@ -1,10 +1,10 @@
 import {
   BoxGeometry, BufferGeometry, CanvasTexture, Color, ConeGeometry, CylinderGeometry, DoubleSide,
-  Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial,
-  Object3D, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Sprite, SpriteMaterial, Vector3, type Scene,
+  Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial,
+  Object3D, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Sprite, SpriteMaterial, type Scene,
 } from 'three';
 import {
-  bridge, buildings, covers, exits, fords, hornija, letterStart, lineAt, mapSize, molinos, posts, routes, starts,
+  buildings, covers, exits, fords, hornija, letterStart, lineAt, mapSize, molinos, posts, routes, starts,
   type Point, type Team,
 } from '../../shared/data/villalar.ts';
 
@@ -119,6 +119,15 @@ export function landscape(scene:Scene) {
     marker(scene,'Vado', '#b69e6e',[east-9,north]);
   }
 
+  // The detailed riverbed sits below the original map plane.
+  for (const surface of [carpet.material,wet,riverEdge,trail]) {
+    surface.onBeforeCompile = shader => {
+      shader.vertexShader = 'varying vec2 fieldPosition;\n'+shader.vertexShader.replace(
+        '#include <project_vertex>', '#include <project_vertex>\nfieldPosition=(modelMatrix*vec4(transformed,1.)).xz;');
+      shader.fragmentShader = 'varying vec2 fieldPosition;\n'+shader.fragmentShader.replace(
+        '#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif(all(lessThan(abs(fieldPosition-vec2(1150.,-2050.)),vec2(75.)))) discard;');
+    };
+  }
   for (const item of buildings) {
     box(scene,[item.east,item.north],item.width,item.depth,item.height,0x92745c);
     const roof=new Mesh(new ConeGeometry(item.width*.72,3,4),new MeshLambertMaterial({color:0x624835}));
@@ -139,13 +148,6 @@ export function landscape(scene:Scene) {
     }
   }
 
-  const deck=box(scene,bridge,11.8,20,.14,0x7d6a53);
-  deck.position.y=-.018;
-  for (const side of [-1,1]) {
-    const parapet=box(scene,[bridge[0]+side*6.4,bridge[1]],.65,20,1.05,0x8b8274);
-    parapet.position.y=.49;
-  }
-  marker(scene,'Puente del Fierro','#b1a58d',[1139,2050],1.22);
   marker(scene,'Acceso a Villalar','#b1a58d',[865,745],1.45);
   marker(scene,'Cierre A','#d3ac69',exits.A,1.16);
   marker(scene,'Cierre B','#d3ac69',exits.B,1.16);
@@ -153,7 +155,7 @@ export function landscape(scene:Scene) {
 
   const rng=random(1521);
   const vegetationAnchors=[letterStart,[780,1275],[1300,1390],...Object.values(starts),...Object.values(posts),
-    bridge,exits.A,exits.B,[1130,1910],[1180,2150],[865,745]] as Point[];
+    exits.A,exits.B,[1130,1910],[1180,2150],[865,745]] as Point[];
   const tuft=new InstancedMesh(new ConeGeometry(.18,.48,4),new MeshLambertMaterial({color:0xffffff}),vegetationAnchors.length*165);
   const shade=new Color();
   const placement=new Object3D();
@@ -175,54 +177,8 @@ export function landscape(scene:Scene) {
   scene.add(tuft);
 
   const puddle=new MeshLambertMaterial({color:0x918b75,side:DoubleSide});
-  for (const [x,n] of [letterStart,bridge,...Object.values(posts)]) {
+  for (const [x,n] of [letterStart,...Object.values(posts)]) {
     // Uneven puddles beside the routes, laid flat on the prototype soil.
     scene.add(strip([[x-3.2,n+2.1],[x-3.8,n+4.7],[x-3.4,n+6]],.62,.023,puddle));
   }
-}
-
-export function teamAppearance(model:Object3D,team:Team) {
-  // The original arms and body remain skinned. The royalist mantle rides the same spine bone.
-  model.traverse(object=>{
-    if (!(object instanceof Mesh) || Array.isArray(object.material)) return;
-    if (object.material.name.includes('Lana del Viajero')) {
-      if (team==='realistas') object.visible=false;
-      else {
-        const wool=(object.material as MeshStandardMaterial).clone();
-        wool.map=null;
-        wool.color.set(fabric.comuneros);
-        object.material=wool;
-      }
-    }
-  });
-  if (team==='comuneros') return;
-  const spine=model.getObjectByName('Spine');
-  if (!spine) throw new Error('El rig de Villalar carece de Spine');
-  model.updateMatrixWorld(true);
-  const rings=[
-    {width:.088,depth:.078,y:1.495},
-    {width:.205,depth:.125,y:1.426},
-    {width:.346,depth:.213,y:1.344},
-  ];
-  const vertices:number[]=[], indices:number[]=[];
-  for(const [row,ring] of rings.entries()) {
-    for(let i=0;i<32;i++) {
-      const angle=Math.PI*2*i/32;
-      const side=Math.abs(Math.cos(angle));
-      const position=new Vector3(ring.width*Math.cos(angle),ring.y+row*.051*side*side,-.018+ring.depth*Math.sin(angle));
-      spine.worldToLocal(position);
-      vertices.push(...position);
-      if(row<rings.length-1) {
-        const a=row*32+i,b=row*32+(i+1)%32;
-        indices.push(a,b,a+32,b,b+32,a+32);
-      }
-    }
-  }
-  const geometry=new BufferGeometry();
-  geometry.setAttribute('position',new Float32BufferAttribute(vertices,3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  const mantle=new Mesh(geometry,new MeshLambertMaterial({color:fabric.realistas,side:DoubleSide}));
-  mantle.name='Manto realista';
-  spine.add(mantle);
 }

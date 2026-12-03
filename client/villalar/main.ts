@@ -1,3 +1,5 @@
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { EquirectangularReflectionMapping, PCFShadowMap, MeshLambertMaterial, MeshStandardMaterial } from 'three';
 import './style.css';
 import {
   AgXToneMapping, AmbientLight, DirectionalLight, Group, Mesh, MeshBasicMaterial, RingGeometry,
@@ -5,7 +7,6 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { exits, letterStart, posts, teamLabels, teams, type Point, type Team } from '../../shared/data/villalar.ts';
 import { STANCES, TICK_MS, type Pose, type Stance } from '../../shared/schema/plaza.ts';
 import { type Command } from '../../shared/schema/villalar.ts';
@@ -13,7 +14,7 @@ import { TacticalCamera } from '../engine/camera.ts';
 import { createCharacterFactory } from '../engine/characters.ts';
 import { bindControls } from '../ui/controls.ts';
 import { drawAtlas } from './atlas.ts';
-import { fabric, landscape, marker, teamAppearance } from './terrain.ts';
+import { fabric, landscape, marker } from './terrain.ts';
 import { enterMission, missionSettings, type MissionConnection } from './network.ts';
 
 type Character = ReturnType<ReturnType<typeof createCharacterFactory>>;
@@ -96,15 +97,23 @@ export async function mountVillalar() {
   const renderer=new WebGLRenderer({canvas:drawing,context:gl,antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.35));
   renderer.toneMapping=AgXToneMapping;
-  renderer.toneMappingExposure=1.13;
+  renderer.toneMappingExposure=.92;
   renderer.setClearColor(0x413f33);
   viewport.appendChild(renderer.domElement);
   const scene=new Scene(), camera=new TacticalCamera();
   const focus=new Vector3(letterStart[0],.4,-letterStart[1]);
   camera.setView(focus.toArray(),23,.38,.76,false);
-  const light=new DirectionalLight(0xffe6bf,2.4);
-  light.position.set(-25,38,12);
-  scene.add(light,new AmbientLight(0xb4bcc2,1.16));
+  const light=new DirectionalLight(0xffefd9,1.7);
+  light.position.set(1127,32,-2036);
+  light.target.position.set(1150,0,-2050);
+  scene.add(light.target);
+  Object.assign(light.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:.1,far:100});
+  light.shadow.mapSize.set(1024,1024);
+  light.shadow.normalBias=.027;
+  light.castShadow=true;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=PCFShadowMap;
+  scene.add(light,new AmbientLight(0xc3cfda,.37));
   landscape(scene);
   const edge=new Mesh(new RingGeometry(.998,1,160),new MeshBasicMaterial({color:0xb1774b,transparent:true,opacity:.8,depthWrite:false}));
   edge.rotation.x=-Math.PI/2;
@@ -120,17 +129,44 @@ export async function mountVillalar() {
   camera.update(focus,0);
   renderer.render(scene,camera.camera);
 
-  const [settings,model]=await Promise.all([
+  const [settings,models,sector,sky]=await Promise.all([
     missionSettings(),
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${import.meta.env.BASE_URL}assets/e01a/viajero-e021.glb`),
+    Promise.all(teams.map(team=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+      .loadAsync(import.meta.env.BASE_URL+'assets/villalar/'+team+'.glb'))),
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(import.meta.env.BASE_URL+'assets/villalar/puente.glb'),
+    new HDRLoader().loadAsync(import.meta.env.BASE_URL+'assets/e01a/oficios-soft.hdr'),
   ]).catch(error=>{
     notice.textContent=error instanceof Error ? error.message : 'Villalar no pudo iniciarse';
     throw error;
   });
-  const factories=new Map(teams.map(team=>{
-    const mesh=clone(model.scene);
-    teamAppearance(mesh,team);
-    return [team,createCharacterFactory(mesh,model.animations)];
+  sky.mapping=EquirectangularReflectionMapping;
+  scene.environment=sky;
+  scene.environmentIntensity=.37;
+  sector.scene.position.set(1150,0,-2050);
+  // The scanned ground colour already contains the variation across the field.
+  // Reserve per-pixel environment sampling for water, timber, cloth and stone.
+  const diffuseMaterials=new Map<MeshStandardMaterial,MeshLambertMaterial>();
+  sector.scene.traverse(part=>{
+    if (!(part instanceof Mesh)) return;
+    if (/^(Orillas|Calzada|Juncales|Espigas|Espadañas|Follaje|Ramas|Sargas)/.test(part.name)
+        && part.material instanceof MeshStandardMaterial) {
+      const original=part.material;
+      let diffuse=diffuseMaterials.get(original);
+      if (!diffuse) {
+        diffuse=new MeshLambertMaterial({color:original.color,map:original.map,side:original.side});
+        diffuseMaterials.set(original,diffuse);
+      }
+      part.material=diffuse;
+    }
+    part.receiveShadow=!/^(Juncales|Espigas|Espadañas|Follaje|Ramas)/.test(part.name);
+    part.castShadow=!/^(Orillas|Molinos|Calzada)/.test(part.name);
+  });
+  scene.add(sector.scene);
+  light.shadow.autoUpdate=false;
+  light.shadow.needsUpdate=true;
+  const factories=new Map(teams.map((team,index)=>{
+    const model=models[index];
+    return [team,createCharacterFactory(model.scene,model.animations)];
   }));
   for (const team of teams) marker(scene,`Enlace · ${teamLabels[team]}`,fabric[team],settings.posts[team]??posts[team],.91);
   const letter=marker(scene,'Carta','#d6ae6e',letterStart,.79);
@@ -305,6 +341,12 @@ export async function mountVillalar() {
       }
     }
     if(now-hudAt>150) {updateHud();hudAt=now;}
+    const distance=Math.max(Math.abs(focus.x-1150),Math.abs(focus.z+2050));
+    const skyBlend=Math.max(0,Math.min(1,(110-distance)/25));
+    sector.scene.visible=distance<190;
+    scene.environmentIntensity=.37*skyBlend;
+    light.intensity=2.4-.7*skyBlend;
+    renderer.toneMappingExposure=1.13-.21*skyBlend;
     camera.update(focus,dt);
     renderer.render(scene,camera.camera);
   }

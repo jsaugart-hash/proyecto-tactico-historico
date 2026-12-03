@@ -10,8 +10,10 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'meshopt.encoder': MeshoptEncoder,
 });
 
-for (const name of ['recinto-visual', 'viajero']) {
-  const file = fileURLToPath(new URL(`../client/public/assets/e01a/${name}.glb`, import.meta.url));
+const villalar=process.argv.includes('--villalar');
+const directory=villalar ? 'villalar' : 'e01a';
+for (const name of villalar ? ['puente'] : ['recinto-visual','viajero']) {
+  const file = fileURLToPath(new URL(`../client/public/assets/${directory}/${name}.glb`, import.meta.url));
   const before = (await stat(file)).size;
   const document = await io.read(file);
   for (const material of document.getRoot().listMaterials()) {

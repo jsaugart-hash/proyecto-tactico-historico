@@ -1,0 +1,82 @@
+[
+  {
+    "id": "muddy_tracks",
+    "source": "https://polyhaven.com/a/muddy_tracks",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/muddy_tracks/muddy_tracks_diff_1k.jpg",
+    "providerMd5": "a0d904939720504810f60377c6463deb",
+    "file": "muddy_tracks.jpg",
+    "bytes": 277784,
+    "sha256": "1ed116db7df64766d2e8ff62fe96c6a5527c3b6bc0f431908c62f5bf302a9bdd",
+    "changes": "RGB JPEG 1K, incorporado al terreno."
+  },
+  {
+    "id": "withered_grass",
+    "source": "https://polyhaven.com/a/withered_grass",
+    "authors": {
+      "Charlotte Baglioni": "All"
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/withered_grass/withered_grass_diff_1k.jpg",
+    "providerMd5": "a6e00946839a9ab1975457ae4a39823b",
+    "file": "withered_grass.jpg",
+    "bytes": 558837,
+    "sha256": "7f63e9e12c0cabdf087070813b1e66456459d3d0e1bbf9759818cea93892eedf",
+    "changes": "RGB JPEG 1K, incorporado al terreno."
+  },
+  {
+    "id": "dry_river_pebbles",
+    "source": "https://polyhaven.com/a/dry_river_pebbles",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_river_pebbles/dry_river_pebbles_diff_1k.jpg",
+    "providerMd5": "970ed34655bdf437d6016b130742668f",
+    "file": "dry_river_pebbles.jpg",
+    "bytes": 396645,
+    "sha256": "3f2cb7fc13b42dfcc97e65f4ada3e60c564d84857733b418f79906d931820860",
+    "changes": "RGB JPEG 1K, incorporado al terreno."
+  },
+  {
+    "id": "shrub_01",
+    "authors": {
+      "Rico Cilliers": "All"
+    },
+    "source": "https://polyhaven.com/a/shrub_01",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "original": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/shrub_01/shrub_01_1k.gltf",
+    "file": "shrub_01/shrub_01.gltf",
+    "providerMd5": "4ac1312e5ea687b321b78382f5f209c8",
+    "dependencies": {
+      "textures/shrub_01_nor_gl_1k.jpg": {
+        "size": 746497,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_nor_gl_1k.jpg",
+        "md5": "985fa065ed411dc49e07d564330555ac"
+      },
+      "shrub_01.bin": {
+        "size": 5239664,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_01/shrub_01.bin",
+        "md5": "baf77d162f397f43fa4737b545d73e1a"
+      },
+      "textures/shrub_01_arm_1k.jpg": {
+        "size": 386309,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_arm_1k.jpg",
+        "md5": "1682705926a9fc60ab34d079564f1a9e"
+      },
+      "textures/shrub_01_diff_1k.jpg": {
+        "size": 502162,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg",
+        "md5": "c5ac2665a0e2b4f11fd20b3296d62fe2"
+      }
+    },
+    "changes": "Decimación al 6,5 % y diez ejemplares con malla compartida."
+  }
+]
