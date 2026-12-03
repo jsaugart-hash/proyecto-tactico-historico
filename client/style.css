@@ -139,3 +139,5 @@ kbd { border: 1px solid var(--line); padding: 2px 4px; border-radius: 2px; margi
 #session .segmented { margin-top: 4px; background: var(--panel); width: fit-content; }
 #session button { white-space: nowrap; }
 .multiplayer .toolbar .local-run { display: none; }
+
+#villalar-link { pointer-events: auto; margin-right: 9px; color: var(--gold); font-size: 11px; }

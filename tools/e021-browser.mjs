@@ -10,7 +10,7 @@ const endpoint = new URL('/e01b/', url).href;
 const session = await (await fetch(endpoint + 'session')).json();
 assert.equal(session.visibility, true);
 assert.equal(session.scenario, scenario);
-const directory = new URL('../docs/evidence/E02.1/', import.meta.url);
+const directory = new URL(`../docs/evidence/${process.env.E02_EVIDENCE ?? 'E02.1'}/`, import.meta.url);
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_BIN ?? '/usr/bin/chromium',

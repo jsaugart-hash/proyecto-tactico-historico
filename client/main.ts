@@ -16,6 +16,10 @@ async function start() {
   const status = byId('status');
   try {
     const params = new URLSearchParams(location.search);
+    if (params.get('scenario') === 'villalar') {
+      await (await import('./villalar/main.ts')).mountVillalar();
+      return;
+    }
     const requestedQuality = params.get('quality');
     const initialQuality = requestedQuality === 'low' || requestedQuality === 'high' ? requestedQuality : 'medium';
     const multiplayer = params.get('mode') === 'multi';

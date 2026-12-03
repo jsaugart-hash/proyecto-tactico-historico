@@ -41,7 +41,11 @@
     "test:e021": "node --test server/visibility.test.ts",
     "verify:e021": "node tools/e021-browser.mjs cover",
     "verify:low:e021": "node tools/e021-browser.mjs low",
-    "verify:prone:e021": "node tools/e021-browser.mjs pose"
+    "verify:prone:e021": "node tools/e021-browser.mjs pose",
+    "server:v01": "node server/main.ts",
+    "test:v01": "node --test server/villalar.test.ts",
+    "measure:v01": "node tools/v01-routes.mjs",
+    "verify:v01": "node tools/v01-browser.mjs"
   },
   "dependencies": {
     "@colyseus/core": "0.18.30",

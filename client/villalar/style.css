@@ -1,0 +1,57 @@
+.v-view { --parchment:#eee1c5; --line:#beaa7759; --panel:#22241eeb; color:var(--parchment); background:#34372a; }
+.v-view [hidden] { display:none !important; }
+.v-view #v-scene,.v-view #v-scene canvas { position:absolute; inset:0; width:100%;height:100%;touch-action:none; }
+.v-view #v-scene { cursor:grab; }
+.v-title,.v-atlas,.v-dispatch,.v-lobby,.v-controls { position:absolute; }
+.v-title { top:clamp(16px,3vw,40px);left:clamp(16px,3.8vw,52px);filter:drop-shadow(0 3px 8px #221b0e); }
+.v-return { color:#e7d6a5;font-size:12px; }
+.v-title h1 { margin:8px 0 0;font:400 clamp(36px,6.1vw,89px)/.93 Georgia,serif;letter-spacing:-.061em;color:#fbebcb; }
+.v-title h1 span { color:#e5c783; }
+.v-title p { margin:11px 0 0;letter-spacing:.15em;font-size:11px;text-transform:uppercase; }
+.v-atlas,.v-dispatch,.v-lobby,.v-controls { background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 40px #19160c48; }
+.v-atlas { top:clamp(16px,3.3vw,43px);right:clamp(16px,3.8vw,52px);padding:10px;width:clamp(135px,21vw,270px); }
+.v-atlas div { display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 3px 7px; }
+.v-atlas h2 { font:400 16px Georgia,serif;margin:0; }
+.v-atlas button { padding:2px 3px;color:#e3c88a;font-size:10px; }
+.v-atlas canvas { width:100%;display:block;border-radius:4px; }
+.v-dispatch { bottom:104px;left:clamp(16px,3.8vw,52px);width:min(310px,calc(100vw - 32px));padding:15px 17px; }
+.v-dispatch p { margin:6px 0;color:#e0d1b3;line-height:1.35; }
+.v-dispatch #v-side { font-size:11px;letter-spacing:.14em;text-transform:uppercase; }
+.v-dispatch #v-side:empty { display:none; }
+.v-dispatch h2,.v-lobby h2 { margin:0;font:400 25px/1.12 Georgia,serif; }
+.v-dispatch #v-timer { font-variant-numeric:tabular-nums;color:#e8c986;font-size:11px; }
+#v-vitals { display:grid;gap:4px;margin-top:12px; }
+#v-vitals label { display:grid;grid-template-columns:74px 1fr 24px;align-items:center;gap:7px;font-size:11px;font-variant-numeric:tabular-nums; }
+#v-vitals meter { width:100%;height:9px; }
+#v-health::-webkit-meter-optimum-value { background:#a55d60; }
+#v-stamina::-webkit-meter-optimum-value { background:#b9a16d; }
+#v-choose { display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11px; }
+#v-restart { color:#e8c986;display:inline-block;margin-top:8px; }
+.v-lobby { top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));padding:24px; }
+.v-lobby p { font-size:13px;line-height:1.55;color:#ddd0ad;margin:10px 0 18px; }
+.v-lobby div { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
+.v-lobby button,.v-controls button,#v-choose button { border:1px solid var(--line);background:#f9e3ad10;color:#f8eaca; }
+.v-lobby button { display:flex;align-items:center;gap:8px;justify-content:center;padding:11px 8px; }
+.v-lobby i { width:9px;height:9px;background:#a65364;transform:rotate(45deg); }
+.v-lobby [data-team=realistas] i { background:#8bb6ce; }
+.v-lobby output { display:block;margin-top:8px;color:#e7c89a;font-size:11px; }
+.v-lobby output:empty { display:none; }
+.v-controls { display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:8px; }
+.v-controls>div { display:flex;gap:4px;align-items:center; }
+.v-controls button { padding:6px 8px;font-size:11px; }
+.v-controls button[aria-pressed=true] { border-color:#caa564;color:#efd29a;background:#b98f4938; }
+.v-controls button:disabled,.v-lobby button:disabled { opacity:.42; }
+.v-controls .v-keys { color:#ddc8a4;font-size:11px;padding:0 6px; }
+.v-view #v-stick { z-index:2;bottom:40%;left:14px; }
+@media(max-width:720px) {
+  .v-atlas { width:144px; }
+  .v-title h1 { font-size:clamp(31px,7vw,51px); }
+  .v-title p { letter-spacing:.09em;font-size:10px; }
+  .v-dispatch { bottom:104px;padding:11px;width:min(254px,calc(100vw - 32px)); }
+  .v-dispatch h2 { font-size:21px; }
+  .v-controls .v-keys { display:none; }
+}
+@media (max-height:520px) {
+  .v-atlas canvas { max-height:225px;object-fit:contain; background:#ded1b1; }
+  .v-dispatch { bottom:64px; }
+}
