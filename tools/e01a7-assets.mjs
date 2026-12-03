@@ -41,9 +41,9 @@ const measured = {
   'Secundario E01A.6': measure((await io.read(published + '/viajero-lod-e01a5.glb')).getRoot()),
 };
 for (const [source, file, label, reduced] of [
-  ['viajero-e01a7', 'viajero-e01a7', 'Viajero E01A.7', false],
-  ['mercader-e01a7', 'mercader-e01a7', 'Mercader E01A.7', false],
-  ['mercader-e01a7', 'mercader-lod-e01a7', 'Mercader LOD E01A.7', true],
+  ['viajero-e01a7', 'viajero-e01a7', 'Viajero E01A.7.1', false],
+  ['mercader-e01a7', 'mercader-e01a7', 'Mercader E01A.7.1', false],
+  ['mercader-e01a7', 'mercader-lod-e01a7', 'Mercader LOD E01A.7.1', true],
 ]) {
   const doc = await io.read(`${raw}/${source}.glb`);
   await doc.transform(weld(), dedup());
@@ -57,6 +57,6 @@ for (const [source, file, label, reduced] of [
   await io.write(path, doc);
   measured[label] = { ...measure(doc.getRoot()), bytes: (await stat(path)).size };
 }
-assert.ok(measured['Mercader LOD E01A.7'].triangles < measured['Mercader E01A.7'].triangles * .7);
-await writeFile('docs/evidence/E01A.7/modelos.json', JSON.stringify(measured, null, 2) + '\n');
+assert.ok(measured['Mercader LOD E01A.7.1'].triangles < measured['Mercader E01A.7.1'].triangles * .7);
+await writeFile('docs/evidence/E01A.7.1/modelos.json', JSON.stringify(measured, null, 2) + '\n');
 console.log(measured);

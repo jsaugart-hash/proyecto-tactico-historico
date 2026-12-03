@@ -16,7 +16,7 @@ from geometry import MATERIALS, RNG, MeshBatch, collection, material
 from surfaces import field, maps, packed
 
 RAW = SOURCES / "characters" / "derived"
-EVIDENCE = ROOT / "docs" / "evidence" / "E01A.7"
+EVIDENCE = ROOT / "docs" / "evidence" / "E01A.7.1"
 WOOL = "Paño índigo"
 CAPE = "Lana del Viajero"
 MANTLE = "Lana del mercader"
@@ -27,9 +27,9 @@ SKIN = "Piel"
 HAIR = "Pelo"
 BRASS = "Latón"
 PALETTE = {
-    WOOL: ((.19, .29, .30), 4, .94, 0),
-    CAPE: ((.145, .264, .295), 1, .95, 0),
-    MANTLE: ((.225, .29, .29), 1, .92, 0),
+    WOOL: ((.24, .35, .36), 4, .94, 0),
+    CAPE: ((.211, .345, .369), 1, .95, 0),
+    MANTLE: ((.253, .348, .350), 1, .92, 0),
     LINEN: ((.60, .51, .38), 8, .91, 0),
     LEATHER: ((.337, .223, .141), 4, .71, 0),
     SOLE: ((.125, .088, .063), 6, .84, 0),
@@ -123,14 +123,17 @@ def blend(a, b, factor):
     return {a: 1-factor, b: factor}
 
 
-def shell(part, profile, key, weights, segments=24, folds=.04, tint=.94):
+def shell(part, profile, key, weights, segments=24, folds=.04, tint=.94, open_ends=False):
     rings = []
     for row, (z, rx, ry) in enumerate(profile):
         rings.append([(rx * math.cos(angle) * (1 + folds*math.cos(7*angle + .29*row)),
                        ry * math.sin(angle) * (1 + folds*math.cos(7*angle + .29*row)),
                        z + folds*.10*math.cos(3*angle + .17*row))
                       for angle in (math.tau*j/segments for j in range(segments))])
-    part.loft(rings, key, weights, tint)
+    if open_ends:
+        part.fabric(rings, key, weights, wrapped=True)
+    else:
+        part.loft(rings, key, weights, tint)
 
 
 def tube(part, rings, key, bones, segments=12, tint=.94):
@@ -150,18 +153,26 @@ def tube(part, rings, key, bones, segments=12, tint=.94):
 def dress(merchant):
     part = SkinPart("Túnica y faja" if merchant else "Jubón y cinturón")
     if merchant:
-        profile = [( .657,.275,.267),(.72,.261,.234),(.82,.231,.197),(.95,.205,.157),
+        profile = [( .650,.399,.450),(.72,.359,.387),(.82,.285,.295),(.95,.205,.157),
                    (1.05,.205,.158),(1.15,.202,.156),(1.27,.231,.168),(1.39,.229,.147),
                    (1.45,.145,.116),(1.465,.087,.072)]
-        hem = [(.653,.274,.267),(.674,.276,.270)]
+        hem = [(.647,.399,.450),(.674,.391,.442)]
     else:
         profile = [(.861,.181,.148),(.906,.184,.146),(.972,.175,.139),(1.06,.165,.129),
                    (1.15,.177,.142),(1.25,.187,.144),(1.34,.213,.143),(1.417,.207,.136),
                    (1.465,.115,.086)]
         hem = [(.85,.180,.147),(.87,.183,.148)]
     shell(part, profile, WOOL, [blend("Hips","Spine",min(1,max(0,(z-1.08)/.25))) for z,_,_ in profile],
-          folds=.063 if merchant else .054)
-    shell(part, hem, LINEN, [{"Hips":1}]*2, tint=.73)
+          folds=.063 if merchant else .054, open_ends=merchant)
+    shell(part, hem, LINEN, [{"Hips":1}]*2, tint=.73, open_ends=merchant)
+    if merchant:
+        # Let the flared hem follow each thigh during the longest running stride.
+        for i, (x, _, z) in enumerate(part.batch.vertices):
+            follow = min(.62, max(0, (.99-z)*2))
+            if follow:
+                left = min(1, max(0, .5-x/.24))
+                part.weights[i] = {"Hips":1-follow, "Thigh_Left":follow*left,
+                                   "Thigh_Right":follow*(1-left)}
     rx, ry = (.210,.164) if merchant else (.171,.135)
     shell(part, [(1.025,rx,ry),(1.075,rx*1.01,ry*1.02)], LEATHER, [{"Hips":1}]*2, folds=.015)
     part.box((.008, -ry-.006, 1.051), (.054,.020,.034), BRASS, "Hips", bevel=.004)
@@ -174,7 +185,7 @@ def shoulder_cloth(merchant):
     if merchant:
         # A rounded shoulder mantle spans both arms and falls to a heavy back.
         profile = [(1.492,.088,.079),(1.475,.129,.100),(1.433,.198,.130),
-                   (1.395,.280,.159),(1.370,.333,.175),(1.355,.350,.187)]
+                   (1.395,.315,.184),(1.370,.434,.224),(1.310,.482,.250)]
         rings = []
         for i, (z, rx, ry) in enumerate(profile):
             ring = []
@@ -198,9 +209,9 @@ def shoulder_cloth(merchant):
                 pleat = .018*t*math.sin(11*theta + .4*t)
                 radius = .083+(.132+.042*back)*math.sin(t*math.pi*.59)
                 sweep = t*t*left*back**.65
-                x = -.012*t - .100*sweep + (radius+pleat)*math.cos(theta)
-                y = .025 + (.075+.221*t+pleat)*math.sin(theta) + .081*t*(1-back) + .039*sweep
-                z = 1.506 - t*(.029 + .259*back**2 + .198*left*back**1.8) + .011*t*math.sin(7*theta)
+                x = -.012*t - .318*sweep + (radius+pleat)*math.cos(theta)
+                y = .025 + (.075+.221*t+pleat)*math.sin(theta) + .081*t*(1-back) + .102*sweep
+                z = 1.506 - t*(.029 + .259*back**2 + .198*left*back**1.8) + .18*sweep + .011*t*math.sin(7*theta)
                 ring.append((x, y, z))
             rings.append(ring)
         part.fabric(rings, CAPE, [{"Spine":1}]*len(rings), wrapped=False)
@@ -302,7 +313,14 @@ def posed_overlap(rig, subjects, limbs_to_check):
             tests = {}
             for cloth in subjects:
                 bvh = BVHTree.FromObject(cloth, depsgraph)
+                hem = cloth.name == "Túnica y faja"
+                if hem:
+                    mesh = cloth.evaluated_get(depsgraph).data
+                    faces = [p.vertices[:] for p in cloth.data.polygons if p.center.z < .86]
+                    bvh = BVHTree.FromPolygons([v.co for v in mesh.vertices], faces)
                 for label, obj in limbs_to_check.items():
+                    if hem and label != "piernas":
+                        continue
                     pairs = bvh.overlap(BVHTree.FromObject(obj, depsgraph))
                     tests[f"{cloth.name} / {label}"] = len(pairs)
             rows.append({"clip":name,"frame":round(frame,3),"intersections":tests})
@@ -341,6 +359,8 @@ def build(merchant):
     objs = {part.batch.name:part.build(target,rig) for part in parts}
     assert rig_signature(rig)==signature
     detachable = [objs[coat.batch.name]]
+    if merchant:
+        detachable.append(objs["Túnica y faja"])
     if not merchant:
         detachable.append(objs["Zurrón de cuero"])
     samples = posed_overlap(rig,detachable,{"brazos":objs[arms.batch.name],"piernas":objs[legs.batch.name]})
