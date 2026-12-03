@@ -12,9 +12,12 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { createCharacterFactory, withCharacterLod } from './characters.ts';
 import { crowdAppearances } from './crowd.ts';
 import { softenRoofTiles } from './roof-tiles.ts';
-import { readColliders, SampleCollision } from './collision.ts';
+import { readColliders, SampleCollision } from '../../shared/data/plaza-collision.ts';
 import { DEFAULT_YAW, TacticalCamera } from './camera.ts';
 import type { MotionInput } from '../ui/controls.ts';
+import type { PlazaConnection } from '../network/plaza.ts';
+import type { Pose, Stance } from '../../shared/schema/plaza.ts';
+
 
 import { plazaCamera, plazaSpawn as SPAWN, plazaFormation as crowdFormation, lightPresets, type LightPreset } from './premium.ts';
 
@@ -61,7 +64,7 @@ function getGpu(renderer: WebGLRenderer) {
   };
 }
 
-export async function makeScene(parent: HTMLElement) {
+export async function makeScene(parent: HTMLElement, initialQuality: Quality = 'medium') {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-label', 'Recinto medieval en tres dimensiones');
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -211,12 +214,15 @@ export async function makeScene(parent: HTMLElement) {
     }
   });
 
+  const remoteActors = new Map<string, ReturnType<typeof initCrowdActor>>();
+  let network: PlazaConnection | undefined;
+  let stance: Stance = 0;
   let view: View = 'tactical';
   let tacticalDistance: keyof typeof tacticalDistances = 'standard';
   let crowdCount = 15;
   let freezeActors = false;
   let capturedFrame = false;
-  let quality: Quality = 'medium';
+  let quality = initialQuality;
   let lighting: LightPreset = 'evening';
   function updateEnvironment() {
     if (quality === 'low') {
@@ -298,6 +304,7 @@ export async function makeScene(parent: HTMLElement) {
     renderer.shadowMap.needsUpdate = true;
   }
   function selectView(newView: View) {
+    if (network && newView !== 'tactical' && newView !== 'overview') newView = 'tactical';
     view = newView;
     roofOverride = null;
     const data = newView === 'tactical' ? { ...views.tactical, ...tacticalDistances[tacticalDistance] } : views[newView];
@@ -343,12 +350,12 @@ export async function makeScene(parent: HTMLElement) {
   }
   function updateCrowd() {
     let visible = 1;
-    for (const character of extras.values()) character.root.visible = view === 'crowd' && visible++ < crowdCount;
+    for (const character of extras.values()) character.root.visible = network ? character === merchant : view === 'crowd' && visible++ < crowdCount;
   }
   function charactersInFrustum() {
     project.multiplyMatrices(rig.camera.projectionMatrix, rig.camera.matrixWorldInverse);
     frustum.setFromProjectionMatrix(project);
-    return [player, ...extras.values()].filter((character) => {
+    return [player, ...extras.values(), ...remoteActors.values()].filter((character) => {
       if (!character.root.visible) return false;
       sphere.center.copy(character.root.position).y += .9;
       return frustum.intersectsSphere(sphere);
@@ -375,6 +382,56 @@ export async function makeScene(parent: HTMLElement) {
       ...getGpu(renderer),
     };
   }
+  function motionDirection(input: MotionInput) {
+    return movement.set(
+      Math.cos(rig.yaw) * input.horizontal - Math.sin(rig.yaw) * input.vertical,
+      0,
+      -Math.sin(rig.yaw) * input.horizontal - Math.cos(rig.yaw) * input.vertical,
+    ).clampLength(0, 1);
+  }
+
+  function showPose(character: ReturnType<typeof initCharacter>, pose: Pose, dt: number) {
+    character.root.position.set(pose.x, pose.y, pose.z);
+    character.root.rotation.y = pose.rotY;
+    // Temporary silhouettes until the four compatible crouch/prone clips are authored.
+    character.body.scale.set(1, pose.stance === 1 ? .61 : 1, pose.stance === 2 ? .70 : 1);
+    character.body.rotation.x = pose.stance === 2 ? Math.PI / 2 : 0;
+    character.body.position.y = pose.stance === 2 ? .19 : 0;
+    character.setClip(pose.moving && pose.stance === 0 ? 'Run' :
+      pose.moving && pose.stance === 1 ? 'Walk' : 'Idle_Stand', pose.stance === 2 ? 0 : 1);
+    character.advance(dt);
+  }
+
+  function updateNetwork(dt: number, now: number) {
+    if (network?.player) showPose(player, network.player, dt);
+    if (view === 'tactical') updateAutomaticRoof();
+    const poses = network!.remotePoses(now).sort((a, b) => distance(a[1]) - distance(b[1])).slice(0, 13);
+    const visible = new Set(poses.map(([id]) => id));
+    for (const [id, character] of remoteActors) {
+      if (visible.has(id)) continue;
+      character.root.removeFromParent();
+      character.mixer.uncacheRoot(character.body);
+      remoteActors.delete(id);
+    }
+    for (const [id, pose] of poses) {
+      let character = remoteActors.get(id);
+      if (!character) {
+        character = initCharacter();
+        remoteActors.set(id, character);
+        scene.add(character.root);
+      }
+      showPose(character, pose, dt);
+    }
+    function distance(pose: Pose) {
+      return (pose.x - rig.focus.x) ** 2 + (pose.z - rig.focus.z) ** 2;
+    }
+  }
+
+  function updateAutomaticRoof() {
+    const pos = player.root.position;
+    toggleRoof(roofOverride ?? (pos.x > 12.15 && pos.x < 20.45 && Math.abs(pos.z) < 4.45));
+  }
+
   function updatePlayer(dt: number) {
     if (view === 'character' || view === 'crowd') {
       player.mixer.update(dt);
@@ -383,12 +440,7 @@ export async function makeScene(parent: HTMLElement) {
 
     const input = readInput();
     const scale = input.running ? 4.5 : 2.9;
-    movement.set(
-      Math.cos(rig.yaw) * input.horizontal - Math.sin(rig.yaw) * input.vertical,
-      0,
-      -Math.sin(rig.yaw) * input.horizontal - Math.cos(rig.yaw) * input.vertical,
-    );
-    movement.clampLength(0, 1).multiplyScalar(dt * scale);
+    motionDirection(input).multiplyScalar(dt * scale);
     previous.copy(player.root.position);
     if (movement.lengthSq() > 0) world.move(player.root.position, movement.x, movement.z);
     const dx = player.root.position.x - previous.x;
@@ -402,10 +454,7 @@ export async function makeScene(parent: HTMLElement) {
       player.setClip('Idle_Stand');
     }
     player.mixer.update(dt);
-    if (view === 'tactical') {
-      const pos = player.root.position;
-      toggleRoof(roofOverride ?? (pos.x > 12.15 && pos.x < 20.45 && Math.abs(pos.z) < 4.45));
-    }
+    if (view === 'tactical') updateAutomaticRoof();
   }
   function animate(now: number) {
     requestAnimationFrame(animate);
@@ -419,7 +468,8 @@ export async function makeScene(parent: HTMLElement) {
       if (measuring) elapsed += delta;
       else if (frameSamples.length > 180) frameSamples.shift();
     }
-    if (!freezeActors) updatePlayer(dt);
+    if (network) updateNetwork(dt, now);
+    else if (!freezeActors) updatePlayer(dt);
     if (view === 'crowd' && !freezeActors) {
       const time = now * .001;
       for (const [index, character] of extras) {
@@ -473,7 +523,7 @@ export async function makeScene(parent: HTMLElement) {
   };
   window.addEventListener('resize', resize);
   setLighting(lighting);
-  applyQuality('medium');
+  applyQuality(initialQuality);
   selectView('tactical');
   requestAnimationFrame(animate);
 
@@ -504,6 +554,23 @@ export async function makeScene(parent: HTMLElement) {
     toggleRoof() {
       roofOverride = !cutaway;
       toggleRoof(roofOverride);
+    },
+    setNetwork(connection: PlazaConnection) {
+      network = connection;
+      selectView('tactical');
+    },
+    networkIntent() {
+      const { x, z } = motionDirection(readInput());
+      return { x, z, stance };
+    },
+    setStance(value: Stance) { stance = value; },
+    networkState() {
+      if (!network) return;
+      return {
+        ...network.debug(),
+        displayed: Object.fromEntries(Array.from(remoteActors, ([id, actor]) =>
+          [id, { position: actor.root.position.toArray(), clip: actor.mode, bodyHeight: actor.body.scale.y, bodyPitch: actor.body.rotation.x }])),
+      };
     },
     setInput(input: () => MotionInput) { readInput = input; },
     onFrame(callback: () => void) { onFrame = callback; },

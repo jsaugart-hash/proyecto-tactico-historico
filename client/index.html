@@ -14,6 +14,15 @@
         <p class="project-name">Proyecto Táctico Histórico</p>
         <h1>Madrid, <em>1180</em></h1>
         <p class="subtitle">Recinto medieval <span aria-hidden="true">·</span> 60 × 60 m</p>
+        <a id="mode-link" href="?mode=multi">Entrar en multijugador</a>
+        <section id="session" hidden aria-label="Sesión multijugador">
+          <output id="session-status" aria-live="polite">Conectando…</output>
+          <div class="segmented" role="group" aria-label="Postura">
+            <button type="button" aria-pressed="false" title="Tecla 1">De pie</button>
+            <button type="button" aria-pressed="false" title="Tecla 2">Agachado</button>
+            <button type="button" aria-pressed="false" title="Tecla 3">Tumbado</button>
+          </div>
+        </section>
       </header>
 
       <section class="view-panel" aria-label="Vista y calidad">
@@ -57,7 +66,7 @@
 
       <footer class="toolbar" aria-label="Controles">
         <span class="key-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Mover</span>
-        <span class="key-guide"><kbd>Mayús</kbd> Correr</span>
+        <span class="key-guide local-run"><kbd>Mayús</kbd> Correr</span>
         <div class="tools" aria-label="Cámara">
           <button type="button" id="rotate-left" aria-label="Girar a la izquierda" title="Girar a la izquierda (Q)">↶</button>
           <button type="button" id="rotate-right" aria-label="Girar a la derecha" title="Girar a la derecha (E)">↷</button>

@@ -3,6 +3,7 @@ import { makeScene, tacticalDistances, validView, type Quality, type View } from
 import type { LightPreset } from './engine/premium.ts';
 import { bindControls } from './ui/controls.ts';
 import { makeMinimap } from './ui/minimap.ts';
+import type { Stance } from '../shared/schema/plaza.ts';
 
 declare global {
   interface Window { e01a?: Awaited<ReturnType<typeof makeScene>> }
@@ -14,7 +15,10 @@ async function start() {
   const viewport = byId('viewport');
   const status = byId('status');
   try {
-    const app = await makeScene(viewport);
+    const params = new URLSearchParams(location.search);
+    const requestedQuality = params.get('quality');
+    const initialQuality = requestedQuality === 'low' || requestedQuality === 'high' ? requestedQuality : 'medium';
+    const app = await makeScene(viewport, initialQuality);
     const minimap = makeMinimap(byId<HTMLCanvasElement>('minimap'), app.world);
     const lighting = byId<HTMLSelectElement>('lighting');
     lighting.addEventListener('change', () => app.setLighting(lighting.value as LightPreset));
@@ -52,6 +56,7 @@ async function start() {
       pressed(roof, app.roofHidden);
     });
     roof.addEventListener('click', cutaway);
+    quality.value = initialQuality;
     quality.addEventListener('change', () => app.applyQuality(quality.value as Quality));
     byId('rotate-left').addEventListener('click', () => app.rig.yaw -= Math.PI / 8);
     byId('rotate-right').addEventListener('click', () => app.rig.yaw += Math.PI / 8);
@@ -62,18 +67,43 @@ async function start() {
       pressed(toggleMetrics, !metrics.hidden);
     });
 
+    const session = byId('session');
+    const sessionStatus = byId('session-status');
+    const buttons = Array.from(session.querySelectorAll('button'));
     app.onFrame(() => {
       minimap(app.player.root.position, app.player.root.rotation.y);
       pressed(roof, app.roofHidden);
+      if (!session.hidden) {
+        const network = app.networkState();
+        if (network?.authoritative && !network.closed) {
+          sessionStatus.textContent = `En línea · ${1 + Object.keys(network.remotes).length} en la plaza`;
+          for (const [index, button] of buttons.entries()) pressed(button, network.authoritative.stance === index);
+        }
+      }
       if (!metrics.hidden) {
         const sample = app.stats();
         metrics.textContent = `${sample.fps.toFixed(1)} FPS · ${sample.p95Ms.toFixed(1)} ms p95 · ${sample.drawCalls} envíos · ${sample.triangles.toLocaleString('es')} triángulos`;
       }
     });
 
-    const params = new URLSearchParams(location.search);
     const requestedView = params.get('view');
-    if (validView(requestedView)) select(requestedView);
+    if (params.get('mode') === 'multi') {
+      session.hidden = false;
+      document.body.classList.add('multiplayer');
+      document.getElementById('mode-link')!.textContent = 'Modo local';
+      (document.getElementById('mode-link') as HTMLAnchorElement).href = '?';
+      const chooseStance = (index: number) => app.setStance(index as Stance);
+      buttons.forEach((button, index) => button.addEventListener('click', () => chooseStance(index)));
+      window.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey ||
+            (event.target instanceof HTMLElement && event.target.closest('input, select, textarea, [contenteditable]'))) return;
+        if (['Digit1', 'Digit2', 'Digit3'].includes(event.code)) chooseStance(Number(event.code.at(-1)) - 1);
+      });
+      const { connectPlaza } = await import('./network/plaza.ts');
+      app.setNetwork(await connectPlaza(app.world, app.networkIntent, () => {
+        sessionStatus.textContent = 'Desconectado · recarga para volver a entrar';
+      }));
+    } else if (validView(requestedView)) select(requestedView);
     if (params.get('capture') === '1') document.body.classList.add('capture');
     window.e01a = app;
     status.hidden = true;

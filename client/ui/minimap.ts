@@ -1,5 +1,5 @@
 import type { Vector3 } from 'three';
-import type { SampleCollision } from '../engine/collision.ts';
+import type { SampleCollision } from '../../shared/data/plaza-collision.ts';
 
 export function makeMinimap(canvas: HTMLCanvasElement, world: SampleCollision) {
   const map = canvas.getContext('2d')!;

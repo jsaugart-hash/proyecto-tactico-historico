@@ -29,7 +29,7 @@ function touches(box: Box3, x: number, z: number, radius: number) {
 }
 
 /**
- * Local kinematics for the showcase. Collision hulls and metric transforms come
+ * Kinematic map rules shared by the local game and the authoritative server. Collision hulls and metric transforms come
  * from the dedicated GLB, leaving the renderer and movement rules independent.
  */
 export class SampleCollision {
@@ -38,7 +38,12 @@ export class SampleCollision {
   private readonly down = new Raycaster(undefined, new Vector3(0, -1, 0), 0, 4);
   private readonly intersections: Intersection[] = [];
 
-  constructor(readonly colliders: Collider[]) {
+  readonly colliders: Collider[];
+  private readonly intersectsBlock?: (x: number, y: number, z: number, height: number) => boolean;
+
+  constructor(colliders: Collider[], intersectsBlock?: SampleCollision['intersectsBlock']) {
+    this.colliders = colliders;
+    this.intersectsBlock = intersectsBlock;
     const floor = colliders.find((collider) => collider.type === 'Floor');
     if (!floor) throw new Error('El GLB de colisión carece de Floor');
     this.floor = floor.box;
@@ -54,7 +59,7 @@ export class SampleCollision {
     return this.intersections[0]?.point.y ?? this.floor.max.y;
   }
 
-  private tryStep(position: Vector3, dx: number, dz: number) {
+  private tryStep(position: Vector3, dx: number, dz: number, height: number) {
     const x = Math.max(this.floor.min.x + ACTOR_RADIUS, Math.min(this.floor.max.x - ACTOR_RADIUS, position.x + dx));
     const z = Math.max(this.floor.min.z + ACTOR_RADIUS, Math.min(this.floor.max.z - ACTOR_RADIUS, position.z + dz));
     let y = this.groundHeight(x, z);
@@ -63,19 +68,23 @@ export class SampleCollision {
       if (box.max.y > position.y + STEP_HEIGHT) return;
       y = Math.max(y, box.max.y);
     }
-    for (const { type, box } of this.colliders) {
-      if (type !== 'Block' || box.max.y <= y + epsilon || box.min.y >= y + BODY_HEIGHT) continue;
-      if (touches(box, x, z, ACTOR_RADIUS)) return;
-    }
+    if (!this.canOccupy({ x, y, z }, height)) return;
     position.set(x, y, z);
   }
 
-  move(position: Vector3, dx: number, dz: number) {
+  canOccupy({ x, y, z }: { x: number; y: number; z: number }, height: number) {
+    if (this.intersectsBlock) return !this.intersectsBlock(x, y + epsilon, z, height - epsilon);
+    return !this.colliders.some(({ type, box }) =>
+      type === 'Block' && box.max.y > y + epsilon && box.min.y < y + height &&
+      touches(box, x, z, ACTOR_RADIUS));
+  }
+
+  move(position: Vector3, dx: number, dz: number, height = BODY_HEIGHT) {
     const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .12));
     for (let i = 0; i < steps; i++) {
       // Separating axes lets the traveller slide along walls at oblique angles.
-      this.tryStep(position, dx / steps, 0);
-      this.tryStep(position, 0, dz / steps);
+      this.tryStep(position, dx / steps, 0, height);
+      this.tryStep(position, 0, dz / steps, height);
     }
   }
 }
