@@ -1,0 +1,35 @@
+{
+  "joints": 20,
+  "sockets": [
+    "Socket_Head",
+    "Socket_Back",
+    "Socket_LeftHand",
+    "Socket_RightHand"
+  ],
+  "clipsOriginalesConservados": [
+    [
+      "Idle_Stand",
+      60
+    ],
+    [
+      "Walk",
+      60
+    ],
+    [
+      "Run",
+      60
+    ]
+  ],
+  "clipsNuevos": [
+    "Crouch_Idle",
+    "Crouch_Walk",
+    "Prone_Idle",
+    "Prone_Crawl",
+    "Stand_To_Crouch",
+    "Crouch_To_Stand",
+    "Crouch_To_Prone",
+    "Prone_To_Crouch",
+    "Stand_To_Prone",
+    "Prone_To_Stand"
+  ]
+}

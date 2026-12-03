@@ -1,0 +1,66 @@
+{
+  "loops": {
+    "Crouch_Idle": {
+      "seconds": 2.0,
+      "samples": 120,
+      "minimum": 0.005627319682389498,
+      "maximum": 1.2516846656799316
+    },
+    "Crouch_Walk": {
+      "seconds": 0.7333333333333333,
+      "samples": 44,
+      "minimum": 0.003998700994998217,
+      "maximum": 1.2516846656799316
+    },
+    "Prone_Idle": {
+      "seconds": 2.0,
+      "samples": 120,
+      "minimum": 0.011999905109405518,
+      "maximum": 0.6529378890991211
+    },
+    "Prone_Crawl": {
+      "seconds": 0.6,
+      "samples": 36,
+      "minimum": 0.009581208229064941,
+      "maximum": 0.6532066464424133
+    }
+  },
+  "transitions": {
+    "Stand_To_Crouch": {
+      "seconds": 0.36666666666666664,
+      "minimum": 0.006322604604065418,
+      "maxHipDeltaPerHalfFrame": 0.037222087383270264,
+      "maxChestUpComponent": 0.0
+    },
+    "Crouch_To_Stand": {
+      "seconds": 0.36666666666666664,
+      "minimum": 0.00632258877158165,
+      "maxHipDeltaPerHalfFrame": 0.037222087383270264,
+      "maxChestUpComponent": 0.0
+    },
+    "Crouch_To_Prone": {
+      "seconds": 0.6,
+      "minimum": 0.00501251220703125,
+      "maxHipDeltaPerHalfFrame": 0.036660611629486084,
+      "maxChestUpComponent": -0.7184750437736511
+    },
+    "Prone_To_Crouch": {
+      "seconds": 0.6,
+      "minimum": 0.005012646317481995,
+      "maxHipDeltaPerHalfFrame": 0.03666055202484131,
+      "maxChestUpComponent": -0.7184750437736511
+    },
+    "Stand_To_Prone": {
+      "seconds": 0.8666666666666667,
+      "minimum": 0.0023031234741210938,
+      "maxHipDeltaPerHalfFrame": 0.05115532875061035,
+      "maxChestUpComponent": 0.0
+    },
+    "Prone_To_Stand": {
+      "seconds": 0.8666666666666667,
+      "minimum": 0.0023031234741210938,
+      "maxHipDeltaPerHalfFrame": 0.05115532875061035,
+      "maxChestUpComponent": 0.0
+    }
+  }
+}

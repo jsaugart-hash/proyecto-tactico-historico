@@ -1,0 +1,314 @@
+{
+  "chromium": "156.0.8078.79",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "result": [
+    {
+      "label": "01-pie",
+      "span": 16,
+      "poses": [
+        {
+          "clip": "Idle_Stand",
+          "time": 1.3,
+          "chestY": 4.780499747238944e-9,
+          "hipsHeight": 0.9316703075043068,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Idle_Stand",
+          "time": 0.06666669845581108,
+          "chestY": 4.738808547633368e-9,
+          "hipsHeight": 0.9366481903644566,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -9.449999809265137,
+        "y": 0,
+        "z": -3.9000000953674316,
+        "rotY": -1.5707963705062866,
+        "stance": 0,
+        "moving": false
+      }
+    },
+    {
+      "label": "02-descenso",
+      "span": 16,
+      "poses": [
+        {
+          "clip": "Stand_To_Prone",
+          "time": 0.30000000000000004,
+          "chestY": -0.5116298271561102,
+          "hipsHeight": 0.7060699085506611,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Stand_To_Prone",
+          "time": 0.5,
+          "chestY": -0.7267350776453265,
+          "hipsHeight": 0.5021811723709106,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -9.449999809265137,
+        "y": 0,
+        "z": -3.9000000953674316,
+        "rotY": -1.5707963705062866,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "03-tumbado",
+      "span": 16,
+      "poses": [
+        {
+          "clip": "Prone_Idle",
+          "time": 0.2,
+          "chestY": -0.9999969316824738,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Idle",
+          "time": 0.30000000000000004,
+          "chestY": -0.9999969316824738,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -9.449999809265137,
+        "y": 0,
+        "z": -3.9000000953674316,
+        "rotY": -1.5707963705062866,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "04-avance-KeyD",
+      "span": 16,
+      "poses": [
+        {
+          "clip": "Prone_Crawl",
+          "time": 0.1,
+          "chestY": -0.9999967879855914,
+          "hipsHeight": 0.26511620099732214,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Crawl",
+          "time": 0.6,
+          "chestY": -0.9999968545710742,
+          "hipsHeight": 0.24882846832936623,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -9.157811164855957,
+        "y": 0,
+        "z": -4.030483245849609,
+        "rotY": 1.9907963275909424,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "05-parado-KeyD",
+      "span": 16,
+      "poses": [
+        {
+          "clip": "Prone_Idle",
+          "time": 0.30000000000000004,
+          "chestY": -0.9999969155223711,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Idle",
+          "time": 0.4,
+          "chestY": -0.9999969155223711,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -8.64648151397705,
+        "y": 0,
+        "z": -4.258829116821289,
+        "rotY": 1.9907963275909424,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "04-avance-ArrowLeft",
+      "span": 12,
+      "poses": [
+        {
+          "clip": "Prone_Crawl",
+          "time": 0.2,
+          "chestY": -0.9999964016942904,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Crawl",
+          "time": 0.06666667461395259,
+          "chestY": -0.999996841738698,
+          "hipsHeight": 0.2651160955429237,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -8.91047477722168,
+        "y": 0,
+        "z": -3.9583170413970947,
+        "rotY": -0.7207963466644287,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "05-parado-ArrowLeft",
+      "span": 12,
+      "poses": [
+        {
+          "clip": "Prone_Idle",
+          "time": 0.2,
+          "chestY": -0.9999969024652297,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Idle",
+          "time": 0.30000000000000004,
+          "chestY": -0.9999969024652297,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -9.280065536499023,
+        "y": 0,
+        "z": -3.537600040435791,
+        "rotY": -0.7207963466644287,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "04-avance-joystick",
+      "span": 12,
+      "poses": [
+        {
+          "clip": "Prone_Crawl",
+          "time": 0.2,
+          "chestY": -0.999996401694288,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Crawl",
+          "time": 0.06666667461395259,
+          "chestY": -0.9999968417386977,
+          "hipsHeight": 0.2651160955429237,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -9.016072273254395,
+        "y": 0,
+        "z": -3.8381121158599854,
+        "rotY": 2.4207963943481445,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "05-parado-joystick",
+      "span": 12,
+      "poses": [
+        {
+          "clip": "Prone_Idle",
+          "time": 0.4,
+          "chestY": -0.9999969024652272,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_Idle",
+          "time": 0.4,
+          "chestY": -0.9999969024652272,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -8.540884017944336,
+        "y": 0,
+        "z": -4.379034042358398,
+        "rotY": 2.4207963943481445,
+        "stance": 2,
+        "moving": false
+      }
+    },
+    {
+      "label": "06-incorporacion",
+      "span": 12,
+      "poses": [
+        {
+          "clip": "Prone_To_Stand",
+          "time": 0.4,
+          "chestY": -0.7495054021285368,
+          "hipsHeight": 0.5507773879677422,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Prone_To_Stand",
+          "time": 0.6,
+          "chestY": -0.5815517891711277,
+          "hipsHeight": 0.6424309181160414,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -8.540884017944336,
+        "y": 0,
+        "z": -4.379034042358398,
+        "rotY": 2.4207963943481445,
+        "stance": 0,
+        "moving": false
+      }
+    },
+    {
+      "label": "07-de-pie",
+      "span": 12,
+      "poses": [
+        {
+          "clip": "Idle_Stand",
+          "time": 0.30000000000000004,
+          "chestY": 2.894881258968431e-10,
+          "hipsHeight": 0.9414035079542273,
+          "rootPitch": 0
+        },
+        {
+          "clip": "Idle_Stand",
+          "time": 0.4,
+          "chestY": 4.359856903556701e-9,
+          "hipsHeight": 0.942600130983319,
+          "rootPitch": 0
+        }
+      ],
+      "target": {
+        "x": -8.540884017944336,
+        "y": 0,
+        "z": -4.379034042358398,
+        "rotY": 2.4207963943481445,
+        "stance": 0,
+        "moving": false
+      }
+    }
+  ]
+}

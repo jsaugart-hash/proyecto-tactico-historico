@@ -1,0 +1,16 @@
+{
+  "incompatibleVersionRejected": true,
+  "accepted": {
+    "x": -13.454999923706055,
+    "y": 0,
+    "z": -7.199999809265137,
+    "rotY": 1.5707963705062866,
+    "stance": 1,
+    "moving": false,
+    "ack": 1,
+    "isBot": false
+  },
+  "invalidStanceIgnored": true,
+  "duplicateIgnored": true,
+  "injectedPositionIgnored": true
+}

@@ -2,13 +2,54 @@
 
 Nombre técnico provisional. Workspace independiente de STREEKO y Madrid 1180. El PDF `docs/Documento_Maestro_Proyecto_Tactico_Historico.pdf` es la especificación de referencia.
 
+## E02.1 · sigilo y visibilidad
+
+En la terminal de Codex Web, instala las dependencias con Node.js 24 e inicia el escenario de la esquina de la plaza.
+
+```bash
+npm ci
+E01B_PORT=3111 E02_SCENARIO=cover npm run server:e01b
+```
+
+En una segunda terminal inicia el cliente.
+
+```bash
+E01B_PORT=3111 npm run dev -- --port 3110
+```
+
+En una tercera terminal ejecuta la secuencia completa. Playwright abre dos contextos independientes de Chromium con WebGL 2, mueve al Viajero por las escaleras junto al muro, comprueba los datos que ve cada cliente y guarda las capturas. Deja libre la sala para que estos dos clientes ocupen los puntos de entrada del escenario.
+
+```bash
+npm run test:e021
+E02_URL=http://127.0.0.1:3110/ npm run verify:e021
+```
+
+Para recorrerlo a mano, abre `http://127.0.0.1:3110/?mode=multi` primero en la pestaña A y luego en la B. A empieza frente a la esquina. Con B, mantén **W y D** para subir en el encuadre inicial y corrige con **A** o **D** para permanecer en el centro de la escalera. Sube dos o tres peldaños hasta que A deje de verte. Continúa por el tramo cubierto y vuelve a bajar hasta que A te vea de nuevo. La secuencia automatizada usa los puntos exactos y registra el cruce en ambos sentidos. Las teclas **1**, **2** y **3** cambian la postura. En **3**, el movimiento se hace reptando y soltar el control deja al Viajero tumbado.
+
+Para comprobar el refugio bajo y la animación en terreno llano, inicia los otros escenarios en terminales separadas.
+
+```bash
+E01B_PORT=3113 E02_SCENARIO=low npm run server:e01b
+E01B_PORT=3113 npm run dev -- --port 3112 --bypass-lock
+E02_URL=http://127.0.0.1:3112/ npm run verify:low:e021
+
+E01B_PORT=3123 E02_SCENARIO=pose npm run server:e01b
+E01B_PORT=3123 npm run dev -- --port 3122 --bypass-lock
+E02_URL=http://127.0.0.1:3122/ npm run verify:prone:e021
+```
+
+En una sala normal con 40 bots, el comando de carga de E01B mide automáticamente E02.1 con la visibilidad activada. Los ensayos históricos de E01B que requieren visibilidad global se ejecutan contra un servidor local iniciado con `E02_VISIBILITY=0`. La conexión multijugador habitual usa visibilidad autoritativa.
+
+- [Informe de E02.1](docs/E02.1-informe-sigilo-visibilidad.md)
+- [Capturas, trazas y métricas](docs/evidence/E02.1/)
+
 ## E01B · sesión multijugador
 
 Desde la terminal del repositorio en Codex Web, con Node.js 24:
 
 ```bash
 npm ci
-npm run server:e01b
+E02_VISIBILITY=0 npm run server:e01b
 ```
 
 En una segunda terminal del mismo entorno:
@@ -28,7 +69,7 @@ npm run verify:e01b
 CHROMIUM_BIN=/usr/bin/chromium E01A_SWIFTSHADER=1 E01A_URL=http://127.0.0.1:3080/ npm run verify:e01a
 ```
 
-Para simular 180 ms de ida y vuelta, inicia el servidor con `E01B_LATENCY_MS=180 npm run server:e01b` y ejecuta `npm run verify:latency:e01b` con el cliente activo.
+Para simular 180 ms de ida y vuelta, inicia el servidor con `E02_VISIBILITY=0 E01B_LATENCY_MS=180 npm run server:e01b` y ejecuta `npm run verify:latency:e01b` con el cliente activo.
 
 Para medir 50 entidades en una sala limpia, inicia el servidor de carga en otro puerto:
 
