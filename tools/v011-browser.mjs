@@ -3,9 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 const stage=process.argv[2]??'final';
+const v014=process.env.V014==='1';
 const v013=process.env.V013==='1';
-const access=v013 || process.env.V012==='1';
-const out=v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
+const access=v014 || v013 || process.env.V012==='1';
+const out=v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors=[];
 try {
@@ -27,13 +28,14 @@ try {
   const snap=()=>a.evaluate(()=>window.v01.snapshot());
   await a.waitForTimeout(1200);
   await a.screenshot({path:out+stage+'-16m.jpg',quality:94});
-  if(stage==='final'){
+  if(stage==='final'||stage==='antes'||stage==='review'){
     console.log('Encuadre registrado');
     const start=await snap(),t=performance.now();
     await a.waitForTimeout(12000);
     const end=await snap(), seconds=(performance.now()-t)/1000;
-    const metrics={chromium:browser.version(),gl:end.gl,renderer:end.gpu,size:a.viewportSize(),seconds,frames:end.frame-start.frame,fps:(end.frame-start.frame)/seconds,drawCalls:end.drawCalls,triangles:end.triangles};
-    await writeFile(out+'metricas.json',JSON.stringify(metrics,null,2));
+    const metrics={chromium:browser.version(),gl:end.gl,renderer:end.gpu,size:a.viewportSize(),seconds,frames:end.frame-start.frame,fps:(end.frame-start.frame)/seconds,meanFrameMs:seconds*1000/(end.frame-start.frame),drawCalls:end.drawCalls,triangles:end.triangles};
+    await writeFile(out+(stage==='antes'?'antes-metricas.json':'metricas.json'),JSON.stringify(metrics,null,2));
+    if(v014)await writeFile(out+stage+'-estado.json',JSON.stringify({start,end},null,2));
     const points=[];
     async function frame(name){
       await a.screenshot({path:out+name+'.jpg',quality:91});
@@ -42,9 +44,13 @@ try {
     }
     if(access){
       for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
-      await a.waitForTimeout(1000);await frame('opuesto');
+      await a.waitForTimeout(1000);await frame(stage==='antes'?'antes-opuesto':'opuesto');
+      if(v014 && stage==='final'){const clean=await a.addStyleTag({content:'.v-title,.v-atlas,.v-dispatch,.v-controls,#v-stick{visibility:hidden}'});await frame('limpia-opuesta');await clean.evaluate(e=>e.remove());}
       for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
     }
+    if(stage==='antes') {await writeFile(out+'antes-poses.json',JSON.stringify({start,end,points},null,2));await browser.close();process.exit(0);}
+    if(v014){const clean=await a.addStyleTag({content:'.v-title,.v-atlas,.v-dispatch,.v-controls,#v-stick{visibility:hidden}'});await frame('limpia-acceso');await clean.evaluate(e=>e.remove());}
+    if(stage==='review'){await browser.close();process.exit(0);}
     await a.mouse.move(640,400);await a.mouse.wheel(0,Math.log(.75)/.0014);
     await a.waitForTimeout(450);await frame('detalle-12m');
     await a.mouse.wheel(0,Math.log(4/3)/.0014);
@@ -110,6 +116,6 @@ try {
     await frame('05-detenidos');
     if(finishScreen)await finishScreen();else await writeFile(out+'secuencia.webm', Buffer.from(await a.evaluate(()=>window.stopFilm()),'base64'));
     if(errors.length) throw Error(errors.join('\n'));
-    await writeFile(out+'metricas.json',JSON.stringify({chromium:browser.version(),gl:end.gl,renderer:end.gpu,size:{width:1280,height:800},videoSize:a.viewportSize(),seconds,frames:end.frame-start.frame,fps:(end.frame-start.frame)/seconds,drawCalls:end.drawCalls,triangles:end.triangles,points},null,2));
+    await writeFile(out+(stage==='antes'?'antes-metricas.json':'metricas.json'),JSON.stringify({chromium:browser.version(),gl:end.gl,renderer:end.gpu,size:{width:1280,height:800},videoSize:a.viewportSize(),seconds,frames:end.frame-start.frame,fps:(end.frame-start.frame)/seconds,meanFrameMs:seconds*1000/(end.frame-start.frame),drawCalls:end.drawCalls,triangles:end.triangles,points},null,2));
   }
 } finally {await browser.close()}

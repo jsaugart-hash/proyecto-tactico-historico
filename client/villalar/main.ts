@@ -26,7 +26,7 @@ declare global { interface Window { v01?: MissionDebug } }
 const shell = `
   <div id="v-scene" aria-label="Campo de Villalar en tres dimensiones"></div>
   <header class="v-title">
-    <a class="v-return" href="./">← Madrid, 1180</a>
+    <a class="v-return" href="./">← Escenarios</a>
     <h1>Villalar<span>, 1521</span></h1>
     <p>El correo extraviado</p>
   </header>
@@ -103,13 +103,14 @@ export async function mountVillalar() {
   const scene=new Scene(), camera=new TacticalCamera();
   const focus=new Vector3(letterStart[0],.4,-letterStart[1]);
   camera.setView(focus.toArray(),23,.38,.76,false);
-  const light=new DirectionalLight(0xffefd9,1.7);
-  light.position.set(1127,32,-2036);
+  const light=new DirectionalLight(0xfff0db,2.1);
+  light.position.set(1126,26,-2031);
   light.target.position.set(1150,0,-2050);
   scene.add(light.target);
-  Object.assign(light.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:.1,far:100});
-  light.shadow.mapSize.set(1024,1024);
-  light.shadow.normalBias=.027;
+  Object.assign(light.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:.1,far:100});
+  light.shadow.mapSize.set(2048,2048);
+  light.shadow.normalBias=.018;
+  light.shadow.radius=2.5;
   light.castShadow=true;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=PCFShadowMap;
@@ -149,7 +150,7 @@ export async function mountVillalar() {
   const diffuseMaterials=new Map<MeshStandardMaterial,MeshLambertMaterial>();
   sector.scene.traverse(part=>{
     if (!(part instanceof Mesh)) return;
-    if (/^(Orillas|Calzada|Juncales|Espigas|Espadañas|Follaje|Ramas|Sargas)/.test(part.name)
+    if (/^(Juncales|Espigas|Espadañas|Follaje|Ramas|Sargas)/.test(part.name)
         && part.material instanceof MeshStandardMaterial) {
       const original=part.material;
       let diffuse=diffuseMaterials.get(original);
@@ -346,12 +347,15 @@ export async function mountVillalar() {
     if(now-hudAt>150) {updateHud();hudAt=now;}
     const distance=Math.max(Math.abs(focus.x-1150),Math.abs(focus.z+2050));
     const skyBlend=Math.max(0,Math.min(1,(110-distance)/25));
+    const sectorWasVisible=sector.scene.visible;
     sector.scene.visible=distance<190;
-    scene.environmentIntensity=.37*skyBlend;
+    // Rebuild static contact shadows when entering the sector after the lobby.
+    if(sector.scene.visible && !sectorWasVisible)light.shadow.needsUpdate=true;
+    scene.environmentIntensity=.29*skyBlend;
     const crossing=Math.max(0,Math.min(1,(32-distance)/12));
-    skyFill.intensity=.37-.10*crossing;
-    light.intensity=2.4-.7*skyBlend+.23*crossing;
-    renderer.toneMappingExposure=1.13-.21*skyBlend;
+    skyFill.intensity=.31-.07*crossing;
+    light.intensity=2.4-.30*skyBlend+.12*crossing;
+    renderer.toneMappingExposure=1.13-.20*skyBlend;
     camera.update(focus,dt);
     renderer.render(scene,camera.camera);
   }

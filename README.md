@@ -4,6 +4,8 @@ Nombre técnico provisional. Workspace independiente de STREEKO y Madrid 1180. E
 
 ## V01 · Villalar, 1521
 
+[V01.4: acceso sur, comparativas y recorrido](docs/V01.4-informe-acceso-sur.md)
+
 El Puente del Fierro cuenta con un tramo artístico de 150 × 150 m. El perfil de revisión permite empezar en el puente con un personaje de cada bando. [Abrir el tramo y ver la comparativa](docs/V01.1-informe-puente-del-fierro.md)
 
 Con Node.js 24, inicia las dos salas en una terminal de Codex Web.

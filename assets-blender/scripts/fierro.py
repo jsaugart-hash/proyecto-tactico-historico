@@ -1,5 +1,5 @@
 """Villalar, metric local origin at the centre of the crossing; +Y north."""
-import bpy, math, random, os
+import bpy, bmesh, math, random, os
 from pathlib import Path
 from mathutils import Vector
 from math import sin, cos, pi, sqrt
@@ -31,6 +31,10 @@ def scan(name,asset,rough=.82):
     folder=sources/'inbox'/asset
     return mat(name,(.3,.3,.3),rough,next(folder.glob('*diff*')),next(folder.glob('*nor_gl*')))
 ground=mat('Pradera, camino y grava',(.4,.36,.25),.88,local/'orillas.jpg')
+wetness=ground.node_tree.nodes.new('ShaderNodeTexImage')
+wetness.image=bpy.data.images.load(str(local/'orillas-rugosidad.png'))
+wetness.image.colorspace_settings.name='Non-Color'
+ground.node_tree.links.new(wetness.outputs['Color'],ground.node_tree.nodes.get('Principled BSDF').inputs['Roughness'])
 stone=scan('Caliza de mampostería','rustic_stone_wall_02')
 wood=scan('Roble de carretería','medieval_wood')
 linen=mat('Lienzo crudo de carga',(.25,.18,.12),.96,local/'talega.jpg')
@@ -157,6 +161,7 @@ def vegetation(extent):
         z=height(x,y);tall=rng.uniform(.45,1.25)
         for i in range(14):
             a=rng.random()*2*pi;r=rng.random()*.54;xx=x+r*cos(a);yy=y+r*sin(a)
+            z=height(xx,yy)
             h=tall*rng.uniform(.45,1.0);s=rng.uniform(.022,.048)
             face('Juncales',leaf[i%4],[(xx-s,yy,z),(xx+s,yy,z),(xx+.16*cos(a)+s*.45,yy+.16*sin(a),z+h*.72),(xx+.28*cos(a),yy+.28*sin(a),z+h)])
             if i%6==0:
@@ -198,7 +203,7 @@ def willow(x,y,h):
                     w=Vector((-sin(ang+k),cos(ang+k),.08))*.044
                     face('Follaje',leaf[(k+twig)%3],[tuple(c),tuple(c+u+w),tuple(c+u*2),tuple(c+u-w)])
 def trees():
-    for x,d,h in [(-8,-9.6,4.7),(9.5,9.3,4.2),(-21,9,5.4),(27,-10,5.1),(-48,-9,4.5),(60,10,5.4),(42,11,3.8),(-62,9,5.6)]:
+    for x,d,h in [(-21,9,5.4),(27,-10,5.1),(-48,-9,4.5),(60,10,5.4),(42,11,3.8),(-62,9,5.6)]:
         willow(x,bank(x)+d,h)
 def field_walls():
     # Clearance stone from the two field boundaries. Stay inside V01 cover footprints.
@@ -212,13 +217,32 @@ def field_walls():
                     width=wall_rng.uniform(1.09,1.25)-row*.075
                     block('Lindero de piedra seca',caps,x+side*width*.50,y+along+length*.50,row*.29-.04,width,length-.013,.35+wall_rng.uniform(-.035,.035),wall_rng.uniform(-.045,.045),.17)
                 along+=length
-        for j in range(16):
-            block('Coronación del lindero',stone,x+wall_rng.uniform(-.24,.24),y-4.66+j*.62,.84,wall_rng.uniform(.98,1.49),.59,wall_rng.uniform(.15,.23),wall_rng.uniform(-.1,.1),.13)
+        along=-5
+        while along<4.99:
+            length=min(5-along,wall_rng.uniform(.38,.96))
+            block('Coronación del lindero',caps,x+wall_rng.uniform(-.29,.29),y+along+length*.5,.82,wall_rng.uniform(1.02,1.65),length-.018,wall_rng.uniform(.17,.24),wall_rng.uniform(-.16,.16),.15)
+            along+=length
         for j in range(55):
             side=wall_rng.choice([-1,1])
             xx=x+side*wall_rng.uniform(.9,1.28);yy=y+wall_rng.uniform(-4.9,4.9)
             h=wall_rng.uniform(.11,.34)
             face('Juncales',leaf[j%4],[(xx-.04,yy,0),(xx+.04,yy,0),(xx+.09*side,yy+.03,h)])
+def verge_clusters():
+    patches=random.Random(152104)
+    for cx,cy,radius in [(-8,-10,2.1),(-9.8,-15,1.5),(-13.7,-20,1.7),
+                         (-10.2,-23.7,1.4),(8.2,-8,1.6),(10.1,-13,1.8),
+                         (8.5,12,2.1),(14,18,1.8)]:
+        for tuft in range(45):
+            angle=patches.random()*2*pi;r=radius*sqrt(patches.random())
+            xx=cx+r*cos(angle);yy=cy+r*sin(angle);z=height(xx,yy)
+            if abs(xx)<6.8 or z<-.6:continue
+            for blade in range(6):
+                a=patches.random()*2*pi;h=patches.uniform(.13,.43);w=.027
+                dx=.09*cos(a);dy=.09*sin(a)
+                face('Juncales',leaf[tuft%3],[(xx-w,yy,z),(xx+w,yy,z),
+                     (xx+dx+w*.3,yy+dy,z+h*.66),(xx+dx*2,yy+dy*2,z+h)])
+
+verge_clusters()
 field_walls()
 terrain();bridge();cart();trees();vegetation(18 if os.getenv('FIERRO_FIRST') else 73);puddles()
 for (name,m),(vs,fs,us) in data.items():
@@ -231,13 +255,34 @@ for (name,m),(vs,fs,us) in data.items():
 bpy.ops.import_scene.gltf(filepath=str(local/'shrub_01/shrub_01.gltf'))
 shrub=next(o for o in bpy.context.selected_objects if o.type=='MESH')
 bpy.context.view_layer.objects.active=shrub
+# The catalogue contains five specimens laid out in a row. Isolate one plant.
+bm=bmesh.new();bm.from_mesh(shrub.data)
+bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.x<-.30],context='VERTS')
+bm.to_mesh(shrub.data);bm.free()
 mod=shrub.modifiers.new('LOD táctico','DECIMATE');mod.ratio=.065
 bpy.ops.object.modifier_apply(modifier=mod.name)
 for i,(x,y,scale) in enumerate([(-7.6,-8.5,2.4),(-8.2,-9.6,3.8),(8.2,9.9,3.6),(10,9.7,2.7),(-22,12,4.2),(24,-6,3.8),(-34,13,3.5),(52,19,3.4),(-58,21,3.1),(8,-12,1.9)]):
     bush=shrub if i==0 else shrub.copy()
     if i:bpy.context.collection.objects.link(bush)
     bush.name='Matorral de ribera %02d'%i
-    bush.location=(x,y,height(x,y));bush.scale=(scale,scale,scale);bush.rotation_euler.z=i*1.72
+    bush.location=(x,y,height(x,y)+.015);bush.scale=(scale,scale,scale)
+    bush.rotation_mode='XYZ';bush.rotation_euler.z=i*1.72
+# The two foreground trees share a catalogue-derived tactical mesh.
+bpy.ops.import_scene.gltf(filepath=str(local/'arbol-ribera.glb'))
+tree_parts=[o for o in bpy.context.selected_objects if o.type=='MESH']
+# Source coordinates are kept; scaling/rotation is applied as one group.
+low=min((o.matrix_world@Vector(c)).z for o in tree_parts for c in o.bound_box)
+high=max((o.matrix_world@Vector(c)).z for o in tree_parts for c in o.bound_box)
+for i,(tx,offset,h,angle) in enumerate([(-8,-9.6,5.6,.48),(9.5,9.3,5.1,2.3)]):
+    parent=bpy.data.objects.new('Árbol de ribera %d'%i,None);bpy.context.collection.objects.link(parent)
+    scale=h/(high-low)
+    ty=bank(tx)+offset
+    parent.location=(tx,ty,height(tx,ty)-low*scale)
+    parent.scale=(scale,scale,scale);parent.rotation_euler.z=angle
+    for original in tree_parts:
+        part=original if i==0 else original.copy()
+        if i:bpy.context.collection.objects.link(part)
+        part.parent=parent
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets-blender/environments/puente-del-fierro.blend'),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(target/'puente.glb'),export_format='GLB',export_image_format='JPEG',export_jpeg_quality=88)

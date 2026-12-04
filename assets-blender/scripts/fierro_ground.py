@@ -2,6 +2,7 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
+from scipy.ndimage import gaussian_filter
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'assets-blender/external/villalar'
@@ -11,6 +12,12 @@ images = {}
 for key, path in {'meadow': SRC/'withered_grass.jpg', 'mud': SRC/'muddy_tracks.jpg',
                   'gravel': SRC/'dry_river_pebbles.jpg', 'earth': next((INBOX/'dry_ground_01').glob('*diff*'))}.items():
     images[key] = np.asarray(Image.open(path).convert('RGB')).astype('float32')
+
+# Preserve scan detail without the uniform dark grain dominating a 16 m view.
+for key in images:
+    original=images[key]
+    soft=gaussian_filter(original,(3.2,3.2,0),mode='wrap')
+    images[key]=soft*.72+original*.28
 
 def tile(key, scale, x, y):
     im = images[key]
@@ -30,16 +37,20 @@ def approach(x,y):
     verge=np.clip((5.1-edge)/3.2,0,1)
     clay=tile('mud',4.4,x+.19*np.sin(y*.4),y)
     soil=mix(grain*[.83,.81,.72],clay*[.67,.66,.6],.38+.25*v)
-    pasture=tile('meadow',4.6,x,y)*[.73,.80,.62]
+    broad=noise(x*.19,y*.19)
+    pasture=tile('meadow',5.8,x,y)*[.62,.76,.49]
+    pasture*= (1+.20*broad)[...,None]
+    pasture=mix(pasture,grain*[.87,.82,.67],np.clip(.24+broad*.72,0,.68))
     color=mix(pasture,soil,verge)
     rut=np.exp(-((abs(lane)-.84-v*.14)/(.19+.05*np.cos(.7*y)))**2)
     drain=np.exp(-((y+13+.46*x+.43*np.sin(1.7*x))/.38)**2)
     wet=np.clip((rut*(.55+.48*noise(x,y*1.9)+.22*np.sin(y*3.1+x)) + drain*.45+v*.18+.22*micro-.13)*verge,0,1)
-    color=mix(color,soil*.52,wet)
+    color=mix(color,soil*.68,wet)
     color=mix(color,np.array([89,91,79]),np.clip((wet-.42)*2,0,.7))
     shore=abs(y-abs(x)/7-.42*np.sin(.47*x))
     return mix(color,tile('gravel',2.4,x,y)*[.62,.65,.58],np.clip((9.6-shore+v*.9)/3,0,1))
 pixels = np.empty((size,size,3),np.uint8)
+roughness = np.empty((size,size),np.uint8)
 for row in range(0,size,32):
     x,y = np.meshgrid(np.linspace(-75,75,size),75-np.arange(row,row+32)*150/(size-1))
     v=noise(x,y)
@@ -63,8 +74,14 @@ for row in range(0,size,32):
         dist=np.hypot(np.maximum(abs(x-wx)-1.12,0),np.maximum(abs(y-wy)-4.96,0))
         color=mix(color,gravel*.70,np.exp(-(dist/(.72+.24*v))**2)*.75)
         color*=(1-.39*np.exp(-(dist/.43)**2))[...,None]
+    # Broad root/contact zones join visible geometry without creating new obstacles.
+    for tx,ty in [(-8,abs(-8)/7+.42*np.sin(-8*.47)-9.6),(9.5,9.5/7+.42*np.sin(9.5*.47)+9.3)]:
+        d=np.hypot(x-tx,y-ty)
+        color=mix(color,earth*.70,np.exp(-(d/(1.4+.3*v))**2)*.75)
+    roughness[row:row+32]=np.clip(225-48*np.exp(-(road/2.5)**2)-28*np.exp(-((bank-7)/1.8)**2)+12*noise(x*.22,y*.22),100,240)
     pixels[row:row+32]=color.clip(0,255)
-Image.fromarray(pixels).save(SRC/'orillas.jpg',quality=92)
+Image.fromarray(pixels).save(SRC/'orillas.jpg',quality=94)
+Image.fromarray(roughness).save(SRC/'orillas-rugosidad.png')
 # One continuous deck image. Rut spacing matches the road at each abutment.
 N=1600
 x,y=np.meshgrid(np.linspace(-6,6,N),np.linspace(10,-10,N))

@@ -1,0 +1,23 @@
+
+> proyecto-tactico-historico@0.1.0 test:v01
+> node --test server/villalar.test.ts
+
+✔ letter race, legal delivery, one election and one cure per living ally (3.938125ms)
+✔ fall and abrupt departure drop exactly one ground letter for the other team (0.917655ms)
+✔ last opposing life ends the round before the bell without delivery (0.48429ms)
+✔ same-step fictional encounters draw even with action arrival order (0.564279ms)
+✔ timeout fallback and final zero radius resolve by reserve, including at the center (22.96655ms)
+✔ brooks block movement and the measured bridge channel reaches the north bank (23.164986ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.232174
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
