@@ -70,9 +70,13 @@ def pole(name,m,a,b,r,r2=None,k=7):
         j=(i+1)%k;face(name,m,[rings[0][i],rings[0][j],rings[1][j],rings[1][i]])
     face(name,m,rings[1])
 def bank(x):return abs(x)/7+.42*sin(x*.47)
+def levee(x,y):
+    # Eroded toe at the edge of the impassable stream, tapering to the path.
+    edge=abs(y-bank(x))
+    return max(0,1-abs(edge-6.1)/2.0)*min(1,max(0,(22-abs(x))/6))*(.36+.16*sin(.77*x)+.12*cos(1.34*x+.4*y))
 def height(x,y):
     dist=abs(y-bank(x))
-    return -.018-max(0,min(1,(8.4-dist)/3.2))*2.3
+    return levee(x,y)-.018-max(0,min(1,(8.4-dist)/3.2))*2.3
 def terrain():
     for x in range(-75,75,2):
         for y in range(-75,75,2):
@@ -81,7 +85,7 @@ def terrain():
     # Small irregular facets reflect different portions of the overcast sky.
     for x in range(-75,75):
         for j in range(-5,5):
-            def water(i,k):return (i,bank(i)+k*1.52,-1.49+.026*sin(i*1.1+k*.8)+.016*sin(.34*i-k*1.7))
+            def water(i,k):return (i,bank(i)+k*1.52,-1.49+.003*sin(i*.49+k*.8))
             corners=[(x,j),(x+1,j),(x+1,j+1),(x,j+1)]
             detailed=-24<=x<24
             uv=[((i+24)/48,(k+5)/10) for i,k in corners] if detailed else None
@@ -196,6 +200,26 @@ def willow(x,y,h):
 def trees():
     for x,d,h in [(-8,-9.6,4.7),(9.5,9.3,4.2),(-21,9,5.4),(27,-10,5.1),(-48,-9,4.5),(60,10,5.4),(42,11,3.8),(-62,9,5.6)]:
         willow(x,bank(x)+d,h)
+def field_walls():
+    # Clearance stone from the two field boundaries. Stay inside V01 cover footprints.
+    wall_rng=random.Random(2032)
+    for x,y in [(-12,-18),(12,18)]:
+        for row in range(3):
+            along=-5
+            while along<4.99:
+                length=min(5-along,wall_rng.uniform(.64,1.24))
+                for side in (-1,1):
+                    width=wall_rng.uniform(1.09,1.25)-row*.075
+                    block('Lindero de piedra seca',caps,x+side*width*.50,y+along+length*.50,row*.29-.04,width,length-.013,.35+wall_rng.uniform(-.035,.035),wall_rng.uniform(-.045,.045),.17)
+                along+=length
+        for j in range(16):
+            block('Coronación del lindero',stone,x+wall_rng.uniform(-.24,.24),y-4.66+j*.62,.84,wall_rng.uniform(.98,1.49),.59,wall_rng.uniform(.15,.23),wall_rng.uniform(-.1,.1),.13)
+        for j in range(55):
+            side=wall_rng.choice([-1,1])
+            xx=x+side*wall_rng.uniform(.9,1.28);yy=y+wall_rng.uniform(-4.9,4.9)
+            h=wall_rng.uniform(.11,.34)
+            face('Juncales',leaf[j%4],[(xx-.04,yy,0),(xx+.04,yy,0),(xx+.09*side,yy+.03,h)])
+field_walls()
 terrain();bridge();cart();trees();vegetation(18 if os.getenv('FIERRO_FIRST') else 73);puddles()
 for (name,m),(vs,fs,us) in data.items():
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(vs,[],fs);mesh.materials.append(m)

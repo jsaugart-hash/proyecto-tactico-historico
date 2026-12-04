@@ -3,8 +3,9 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 const stage=process.argv[2]??'final';
-const access=process.env.V012==='1';
-const out=access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
+const v013=process.env.V013==='1';
+const access=v013 || process.env.V012==='1';
+const out=v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors=[];
 try {

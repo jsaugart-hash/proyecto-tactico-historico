@@ -57,6 +57,11 @@ for row in range(0,size,32):
     color*= (1+.075*v)[...,None]
     local=np.clip((26-abs(x))/6,0,1)*np.clip((y+36)/6,0,1)*np.clip((-y-3)/4,0,1)
     color=mix(color,approach(x,y),local)
+    # Occlusion and disturbed soil along both dry-stone field boundaries.
+    for wx,wy in [(-12,-18),(12,18)]:
+        dist=np.hypot(np.maximum(abs(x-wx)-1.12,0),np.maximum(abs(y-wy)-4.96,0))
+        color=mix(color,gravel*.70,np.exp(-(dist/(.72+.24*v))**2)*.75)
+        color*=(1-.39*np.exp(-(dist/.43)**2))[...,None]
     pixels[row:row+32]=color.clip(0,255)
 Image.fromarray(pixels).save(SRC/'orillas.jpg',quality=92)
 # One continuous deck image. Rut spacing matches the road at each abutment.
@@ -95,11 +100,21 @@ x,t=np.meshgrid(np.linspace(-24,24,1536),np.linspace(1,-1,512))
 bank=np.abs(t)
 eddy=np.exp(-((np.abs(x)-6.3)/2.8)**2-((np.abs(t)-.44)/.24)**2)
 current=(1-bank**2)
-phase=t*71+2.6*np.sin(x*.77+t*6)+1.6*np.sin(x*.31+t*17)+eddy*6
-wave=(np.sin(phase)+.38*np.sin(1.91*phase+x*1.14)+.23*np.sin(3.37*phase-x*.74))*(.17+.59*current+.29*eddy)
-color=mix(np.broadcast_to([44,68,65],(*x.shape,3)),tile('gravel',2.4,x,t*7.6)*[.67,.69,.56],np.clip((bank-.42)*1.6,0,.78))
-color+=((wave*7+noise(x,t*8)*5-14*np.exp(-(x/5.8)**6))[...,None])
+# Smooth random fields in metres. Advected fine detail breaks up around piers.
+from scipy.ndimage import map_coordinates, gaussian_filter
+rng=np.random.default_rng(152103)
+def turbulence(scale,elongation,warp=0):
+    field=gaussian_filter(rng.normal(size=(192,256)),.7,mode='wrap')
+    coords=np.array([t*7.6/scale+48+warp,x/(scale*elongation)+96+.41*np.sin(t*5+x*.43)])
+    return map_coordinates(field,coords,order=3,mode='wrap')/field.std()
+broad=turbulence(1.4,1.5)
+ripple=turbulence(.24,2.1,broad*.42)
+wake=eddy*turbulence(.14,1.1,ripple*.28)
+wave=.25*broad+.29*ripple*(.25+.75*current)+.25*wake
+shallows=np.clip((bank-.44+.047*broad)*1.6,0,.8)
+color=mix(np.broadcast_to([47,64,62],(*x.shape,3)),tile('gravel',2.4,x,t*7.6)*[.71,.69,.53],shallows)
+color+=((wave*7+2.6*broad-13*np.exp(-(x/5.8)**6))[...,None])
 Image.fromarray(color.clip(0,255).astype('uint8')).save(SRC/'remanso.jpg',quality=92)
-dy,dx=np.gradient(wave);n=np.stack((-.49*dx,.49*dy,np.ones_like(x)),axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
+dy,dx=np.gradient(wave);n=np.stack((-.34*dx,.34*dy,np.ones_like(x)),axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
 Image.fromarray(((n*.5+.5)*255).astype('uint8')).save(SRC/'remanso-normal.png')
 Image.fromarray(((.32+.20*bank+.12*eddy)*255).astype('uint8')).save(SRC/'remanso-rugosidad.png')

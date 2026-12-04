@@ -19,6 +19,12 @@ for team, rgb in [('comuneros',(.55,.049,.10)),('realistas',(.19,.42,.57))]:
             dst.meshes=[next(n for n in src.meshes if n.startswith('Manto de hombros'))]
         cape.data=dst.meshes[0]
         cape.name='Esclavina del enlace'
+    # Tailor the upper fold around the shoulder rather than scaling the rig.
+    for vertex in cape.data.vertices:
+        shoulder=max(0,1-abs(vertex.co.z-1.39)/.16)
+        vertex.co.x*=1+(.12 if team=='realistas' else .075)*shoulder
+        vertex.co.z+=.034*shoulder*min(1,abs(vertex.co.x)/.32)
+        vertex.co.y+=.018*shoulder*math.sin(9*math.atan2(vertex.co.y,vertex.co.x))
     garment=cape.data.materials[0].copy()
     cape.data.materials.clear();cape.data.materials.append(garment)
     scan=bpy.data.images.load(str(source));scan.scale(512,512)

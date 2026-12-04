@@ -136,6 +136,8 @@ export function landscape(scene:Scene) {
     scene.add(roof);
   }
   for (const item of covers) {
+    // These two field walls have their visual mesh in the bridge GLB.
+    if ((item.east===1138 && item.north===2032) || (item.east===1162 && item.north===2068)) continue;
     box(scene,[item.east,item.north],item.width,item.depth,item.height,0x6d6959);
     const long=item.width>item.depth;
     const length=long?item.width:item.depth;

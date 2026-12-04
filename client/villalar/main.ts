@@ -113,7 +113,8 @@ export async function mountVillalar() {
   light.castShadow=true;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=PCFShadowMap;
-  scene.add(light,new AmbientLight(0xc3cfda,.37));
+  const skyFill=new AmbientLight(0xc3cfda,.37);
+  scene.add(light,skyFill);
   landscape(scene);
   const edge=new Mesh(new RingGeometry(.998,1,160),new MeshBasicMaterial({color:0xb1774b,transparent:true,opacity:.8,depthWrite:false}));
   edge.rotation.x=-Math.PI/2;
@@ -347,7 +348,9 @@ export async function mountVillalar() {
     const skyBlend=Math.max(0,Math.min(1,(110-distance)/25));
     sector.scene.visible=distance<190;
     scene.environmentIntensity=.37*skyBlend;
-    light.intensity=2.4-.7*skyBlend;
+    const crossing=Math.max(0,Math.min(1,(32-distance)/12));
+    skyFill.intensity=.37-.10*crossing;
+    light.intensity=2.4-.7*skyBlend+.23*crossing;
     renderer.toneMappingExposure=1.13-.21*skyBlend;
     camera.update(focus,dt);
     renderer.render(scene,camera.camera);
