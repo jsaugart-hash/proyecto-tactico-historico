@@ -258,6 +258,8 @@ export async function mountVillalar() {
     const position=actor.root.position;
     const displacement=present.has(actor.root)&&Math.hypot(pose.x-position.x,pose.z-position.z)>.003;
     present.add(actor.root);
+    const southApproach=Math.abs(pose.x-1150)<16 && pose.z>-2052 && pose.z<-2016;
+    actor.shadow.scale.set(southApproach ? .79 : 1,1,southApproach?(pose.stance===2?1.20:.92):1);
     position.set(pose.x,pose.y,pose.z);
     actor.root.rotation.y=pose.rotY;
     actor.showPosture(pose.stance,pose.moving||displacement);

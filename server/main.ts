@@ -27,9 +27,10 @@ if (scenario && (!Object.hasOwn(visibilityScenarios, scenario) || !visibility ||
 }
 const battlefield=loadVillalar();
 const profile=process.env.V01_PROFILE ?? 'standard';
-if (!['standard','fast','fixture','puente'].includes(profile)) throw new Error('Perfil V01 inválido');
+if (!['standard','fast','fixture','puente','acceso'].includes(profile)) throw new Error('Perfil V01 inválido');
 const bridgeReview = { ...standardRound, starts: { comuneros: [1149,2050] as const, realistas: [1151,2048] as const } };
-const baseConfig=profile==='puente' ? bridgeReview : profile==='fixture' ? fixtureRound : profile==='fast' ? quickRound : standardRound;
+const accessReview={...standardRound,starts:{comuneros:[1149,2039.8] as const,realistas:[1151,2037.8] as const}};
+const baseConfig=profile==='acceso' ? accessReview : profile==='puente' ? bridgeReview : profile==='fixture' ? fixtureRound : profile==='fast' ? quickRound : standardRound;
 const overrides=process.env.V01_WARNINGS_SECONDS?.split(',').map(Number);
 const config={
   ...baseConfig,

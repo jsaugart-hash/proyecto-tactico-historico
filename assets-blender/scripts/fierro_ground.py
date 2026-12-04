@@ -20,6 +20,25 @@ def noise(x,y):
 def mix(a,b,t):
     t = np.clip(t,0,1)[...,None]
     return a*(1-t)+b*t
+def approach(x,y):
+    # The ruts drain sideways as the track approaches the saturated riverbank.
+    v=noise(x,y)
+    grain=tile('earth',3.3,x,y)
+    micro=(grain.mean(-1)-95)/110
+    lane=x-.35*np.sin(.18*y)-.18*np.sin(.49*y)
+    edge=abs(lane)+1.15*v+.55*micro
+    verge=np.clip((5.1-edge)/3.2,0,1)
+    clay=tile('mud',4.4,x+.19*np.sin(y*.4),y)
+    soil=mix(grain*[.83,.81,.72],clay*[.67,.66,.6],.38+.25*v)
+    pasture=tile('meadow',4.6,x,y)*[.73,.80,.62]
+    color=mix(pasture,soil,verge)
+    rut=np.exp(-((abs(lane)-.84-v*.14)/(.19+.05*np.cos(.7*y)))**2)
+    drain=np.exp(-((y+13+.46*x+.43*np.sin(1.7*x))/.38)**2)
+    wet=np.clip((rut*(.55+.48*noise(x,y*1.9)+.22*np.sin(y*3.1+x)) + drain*.45+v*.18+.22*micro-.13)*verge,0,1)
+    color=mix(color,soil*.52,wet)
+    color=mix(color,np.array([89,91,79]),np.clip((wet-.42)*2,0,.7))
+    shore=abs(y-abs(x)/7-.42*np.sin(.47*x))
+    return mix(color,tile('gravel',2.4,x,y)*[.62,.65,.58],np.clip((9.6-shore+v*.9)/3,0,1))
 pixels = np.empty((size,size,3),np.uint8)
 for row in range(0,size,32):
     x,y = np.meshgrid(np.linspace(-75,75,size),75-np.arange(row,row+32)*150/(size-1))
@@ -36,6 +55,8 @@ for row in range(0,size,32):
     color*= (1-.32*ruts)[...,None]
     color=mix(color,gravel,(8.4-bank+v*.85)*.67)
     color*= (1+.075*v)[...,None]
+    local=np.clip((26-abs(x))/6,0,1)*np.clip((y+36)/6,0,1)*np.clip((-y-3)/4,0,1)
+    color=mix(color,approach(x,y),local)
     pixels[row:row+32]=color.clip(0,255)
 Image.fromarray(pixels).save(SRC/'orillas.jpg',quality=92)
 # One continuous deck image. Rut spacing matches the road at each abutment.
@@ -48,6 +69,12 @@ path=tile('paving',3.3,x+.062*np.sin(y*.97),y)
 path=mix(path,tile('earth',3.5,x,y),.16+v*.24+.42*np.exp(-((abs(x)-.85)/.55)**2))
 path=mix(path,tile('meadow',3.5,x,y),np.clip((abs(x)-4.5)*.8+v*.4,0,.7))
 path*= (.88+.10*v-.19*np.exp(-((abs(x)-.85)/.23)**2))[...,None]
+transition=np.clip((-y-5.8+.65*v)/3.5,0,1)
+path=mix(path,approach(x,y),transition)
+contact=np.exp(-((x+4.3)/.93)**2-((y+8.45)/1.34)**2)
+for wheel in (-5.21,-3.39):
+    contact+=.92*np.exp(-((x-wheel)/.23)**2-((y+8.44)/.41)**2)
+path*=(1-.37*np.clip(contact,0,1.8))[...,None]
 Image.fromarray(path.clip(0,255).astype('uint8')).save(SRC/'tablero.jpg',quality=92)
 # Tileable ripples and reflected light, elongated along the current.
 N=512
@@ -62,3 +89,17 @@ Image.fromarray(color.astype('uint8')).save(SRC/'agua.jpg',quality=92)
 
 linen = Image.open(next((INBOX/"rough_linen").glob("*diff*"))).convert("L")
 ImageOps.colorize(ImageOps.autocontrast(linen, cutoff=1), "#453321", "#aa916a").save(SRC/"talega.jpg", quality=90)
+
+# Local water atlas, addressed in metres across the current and across the bed.
+x,t=np.meshgrid(np.linspace(-24,24,1536),np.linspace(1,-1,512))
+bank=np.abs(t)
+eddy=np.exp(-((np.abs(x)-6.3)/2.8)**2-((np.abs(t)-.44)/.24)**2)
+current=(1-bank**2)
+phase=t*71+2.6*np.sin(x*.77+t*6)+1.6*np.sin(x*.31+t*17)+eddy*6
+wave=(np.sin(phase)+.38*np.sin(1.91*phase+x*1.14)+.23*np.sin(3.37*phase-x*.74))*(.17+.59*current+.29*eddy)
+color=mix(np.broadcast_to([44,68,65],(*x.shape,3)),tile('gravel',2.4,x,t*7.6)*[.67,.69,.56],np.clip((bank-.42)*1.6,0,.78))
+color+=((wave*7+noise(x,t*8)*5-14*np.exp(-(x/5.8)**6))[...,None])
+Image.fromarray(color.clip(0,255).astype('uint8')).save(SRC/'remanso.jpg',quality=92)
+dy,dx=np.gradient(wave);n=np.stack((-.49*dx,.49*dy,np.ones_like(x)),axis=-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
+Image.fromarray(((n*.5+.5)*255).astype('uint8')).save(SRC/'remanso-normal.png')
+Image.fromarray(((.32+.20*bank+.12*eddy)*255).astype('uint8')).save(SRC/'remanso-rugosidad.png')

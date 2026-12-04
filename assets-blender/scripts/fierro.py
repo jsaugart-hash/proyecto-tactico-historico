@@ -39,6 +39,10 @@ iron=mat('Herraje pavonado',(.068,.056,.043),.43)
 reed=mat('Carrizo ocre',(.31,.22,.077))
 leaf=[mat('Hojas %d'%i,c) for i,c in enumerate([(.095,.12,.044),(.19,.21,.066),(.32,.33,.13),(.23,.18,.06)])]
 silt=mat('Agua de remanso',(.105,.156,.143),.24,local/'agua.jpg',local/'ondas.png')
+flow=mat('Molinos · corriente y orilla',(.1,.14,.12),.3,local/'remanso.jpg',local/'remanso-normal.png')
+rough=flow.node_tree.nodes.new('ShaderNodeTexImage')
+rough.image=bpy.data.images.load(str(local/'remanso-rugosidad.png'));rough.image.colorspace_settings.name='Non-Color'
+flow.node_tree.links.new(rough.outputs['Color'],flow.node_tree.nodes.get('Principled BSDF').inputs['Roughness'])
 paving=mat('Empedrado con rodadas',(.3,.27,.25),.8,local/'tablero.jpg')
 dark=mat('Limo de rodada',(.135,.115,.079),.30)
 data=defaultdict(lambda:[[],[],[]])
@@ -78,7 +82,10 @@ def terrain():
     for x in range(-75,75):
         for j in range(-5,5):
             def water(i,k):return (i,bank(i)+k*1.52,-1.49+.026*sin(i*1.1+k*.8)+.016*sin(.34*i-k*1.7))
-            face('Molinos',silt,[water(x,j),water(x+1,j),water(x+1,j+1),water(x,j+1)])
+            corners=[(x,j),(x+1,j),(x+1,j+1),(x,j+1)]
+            detailed=-24<=x<24
+            uv=[((i+24)/48,(k+5)/10) for i,k in corners] if detailed else None
+            face('Molinos',flow if detailed else silt,[water(i,k) for i,k in corners],uv)
 def bridge():
     block('Tablero',stone,0,0,-.34,12,20,.338,chip=.05)
     face('Calzada',paving,[(-6,-10,.004),(6,-10,.004),(6,10,.004),(-6,10,.004)],[(0,0),(1,0),(1,1),(0,1)])
@@ -140,6 +147,9 @@ def vegetation(extent):
     for _ in range(extent*9):
         x=rng.uniform(-extent,extent);y=bank(x)+rng.choice([-1,1])*rng.uniform(6.6,14)
         if abs(x)<6.9:continue
+        if -22<x<22 and y<bank(x):
+            x=.68*x+.32*round(x/4)*4
+            y=.72*y+.28*(bank(x)-8.8)
         z=height(x,y);tall=rng.uniform(.45,1.25)
         for i in range(14):
             a=rng.random()*2*pi;r=rng.random()*.54;xx=x+r*cos(a);yy=y+r*sin(a)
@@ -160,6 +170,7 @@ def puddles():
         if abs(y)<10.3:continue
         x=rng.choice([-1,1])*(.81+rng.uniform(-.15,.2))+.4*sin(y*.08)
         w=rng.uniform(.08,.27);l=rng.uniform(.26,1.7)
+        if -33<y<-10:continue
         face('Rodadas inundadas',dark,[(x+w*cos(i*pi/7)*(1+.12*sin(3*i)),y+l*sin(i*pi/7),-.006) for i in range(14)])
 def willow(x,y,h):
     z=height(x,y)

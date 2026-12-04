@@ -4,11 +4,16 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 chars=root/'assets-blender/characters'
 source=root/'assets-blender/external/inbox/rough_linen/rough_linen_diff_1k.jpg'
-for team, rgb in [('comuneros',(.40,.053,.082)),('realistas',(.19,.42,.57))]:
+for team, rgb in [('comuneros',(.55,.049,.10)),('realistas',(.19,.42,.57))]:
     bpy.ops.wm.open_mainfile(filepath=str(chars/'viajero-e021.blend'))
     bpy.context.preferences.filepaths.save_version=0
     rig=bpy.data.objects['Rig_Viajero']
     cape=bpy.data.objects['Capa corta asimétrica']
+    if team=='comuneros':
+        for vertex in cape.data.vertices:
+            drop=min(1,max(0,(1.5-vertex.co.z)/.26))
+            vertex.co.x-=.081*drop
+            vertex.co.y+=.063*drop
     if team=='realistas':
         with bpy.data.libraries.load(str(chars/'mercader-e01a7.blend')) as (src,dst):
             dst.meshes=[next(n for n in src.meshes if n.startswith('Manto de hombros'))]

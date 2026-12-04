@@ -1,7 +1,10 @@
 import { chromium } from 'playwright-core';
-import { writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { mkdtemp, writeFile } from 'node:fs/promises';
 const stage=process.argv[2]??'final';
-const out='docs/evidence/V01.1/';
+const access=process.env.V012==='1';
+const out=access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors=[];
 try {
@@ -19,7 +22,7 @@ try {
   await a.waitForFunction(()=>window.v01.snapshot().state?.phase==='search' && Object.keys(window.v01.snapshot().remotes).length);
   await a.locator('#v-turn').click({clickCount:1});
   await a.locator('#v-turn').click();
-  await a.addStyleTag({content:'.v-title,.v-atlas,.v-dispatch,.v-controls,#v-stick{visibility:hidden}'});
+  if(!access) await a.addStyleTag({content:'.v-title,.v-atlas,.v-dispatch,.v-controls,#v-stick{visibility:hidden}'});
   const snap=()=>a.evaluate(()=>window.v01.snapshot());
   await a.waitForTimeout(1200);
   await a.screenshot({path:out+stage+'-16m.jpg',quality:94});
@@ -35,6 +38,11 @@ try {
       await a.screenshot({path:out+name+'.jpg',quality:91});
       const s=await snap();
       points.push({name,actor:s.state.entities[s.id],clip:s.local.clip,remotes:Object.values(s.remotes).map(r=>r.clip),camera:s.camera});
+    }
+    if(access){
+      for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
+      await a.waitForTimeout(1000);await frame('opuesto');
+      for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
     }
     await a.mouse.move(640,400);await a.mouse.wheel(0,Math.log(.75)/.0014);
     await a.waitForTimeout(450);await frame('detalle-12m');
@@ -52,8 +60,26 @@ try {
       }
       await page.evaluate(()=>window.v01.course(null));
     }
-    await go(a,1149,2038);await frame('01-acceso');
-    await a.evaluate(()=>{
+    await go(a,1149,2038);if(access)await go(b,1150,2040);await frame('01-acceso');
+    let finishScreen;
+    if(access){
+      const directory=await mkdtemp(tmpdir()+'/villalar-hud-');
+      const cdp=await a.context().newCDPSession(a);
+      const samples=[];
+      cdp.on('Page.screencastFrame',event=>{
+        const file=directory+'/'+samples.length+'.jpg';
+        samples.push({file,time:event.metadata.timestamp,done:writeFile(file,Buffer.from(event.data,'base64'))});
+        void cdp.send('Page.screencastFrameAck',{sessionId:event.sessionId});
+      });
+      await cdp.send('Page.startScreencast',{format:'jpeg',quality:90});
+      finishScreen=async()=>{
+        await cdp.send('Page.stopScreencast');
+        await Promise.all(samples.map(sample=>sample.done));
+        const lines=samples.flatMap(({file,time},i)=>['file '+file,'duration '+Math.max(.04,(samples[i+1]?.time??(time+.4))-time)]);
+        await writeFile(directory+'/frames',lines.concat('file '+samples.at(-1).file).join('\n'));
+        execFileSync('ffmpeg',['-v','error','-y','-f','concat','-safe','0','-i',directory+'/frames','-vf','fps=20','-c:v','libx264','-pix_fmt','yuv420p','-movflags','+faststart',out+'cruce.mp4']);
+      };
+    }else await a.evaluate(()=>{
       const stream=document.querySelector('#v-scene canvas').captureStream(15);
       const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:2400000});
       const chunks=[];
@@ -66,19 +92,22 @@ try {
     await a.keyboard.press('KeyE');
     await a.keyboard.press('KeyE');
     await a.keyboard.press('KeyE');
+    if(access)await b.evaluate(()=>window.v01.course([1150,2065]));
     await a.keyboard.down('d');
     await a.waitForFunction(()=>{const s=window.v01.snapshot();return -s.state.entities[s.id].z>2047});
     await frame('02-cruce');
     await a.waitForFunction(()=>{const s=window.v01.snapshot();return -s.state.entities[s.id].z>2061},null,{timeout:240000});
     await a.keyboard.up('d');await frame('03-orilla');
-    await go(b,1151,2065);await frame('espaldas');await b.keyboard.press('3');await a.keyboard.press('3');
+    await go(b,1151,2065);await frame('espaldas');
+    if(access){await Promise.all(pages.map(p=>p.keyboard.press('2')));await Promise.all(pages.map(p=>p.evaluate(()=>window.v01.course([1150,2072]))));await a.waitForFunction(()=>window.v01.snapshot().local.clip==='Crouch_Walk');await frame('agachados');}
+    await b.keyboard.press('3');await a.keyboard.press('3');
     await Promise.all(pages.map(p=>p.evaluate(()=>window.v01.course([1150,2090]))));
     await a.waitForFunction(()=>window.v01.snapshot().local.clip==='Prone_Crawl');
     await frame('04-reptado');
     await Promise.all(pages.map(p=>p.evaluate(()=>window.v01.course(null))));
     await a.waitForFunction(()=>window.v01.snapshot().local.clip==='Prone_Idle');
     await frame('05-detenidos');
-    await writeFile(out+'secuencia.webm', Buffer.from(await a.evaluate(()=>window.stopFilm()),'base64'));
+    if(finishScreen)await finishScreen();else await writeFile(out+'secuencia.webm', Buffer.from(await a.evaluate(()=>window.stopFilm()),'base64'));
     if(errors.length) throw Error(errors.join('\n'));
     await writeFile(out+'metricas.json',JSON.stringify({chromium:browser.version(),gl:end.gl,renderer:end.gpu,size:{width:1280,height:800},videoSize:a.viewportSize(),seconds,frames:end.frame-start.frame,fps:(end.frame-start.frame)/seconds,drawCalls:end.drawCalls,triangles:end.triangles,points},null,2));
   }
