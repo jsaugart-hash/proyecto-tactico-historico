@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Corteza natural",
+    "triangles": 1244,
+    "materials": [
+      "tree_small_02_trunk"
+    ]
+  },
+  {
+    "name": "Corteza natural.001",
+    "triangles": 4171,
+    "materials": [
+      "tree_small_02_branches"
+    ]
+  },
+  {
+    "name": "Sauce_LOD0",
+    "triangles": 16700,
+    "materials": [
+      "Sauce plateado LOD0"
+    ]
+  },
+  {
+    "name": "Sauce_LOD1",
+    "triangles": 8358,
+    "materials": [
+      "Sauce plateado LOD1"
+    ]
+  }
+]

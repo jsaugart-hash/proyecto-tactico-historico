@@ -93,5 +93,16 @@
     "bytes": 12862584,
     "sha256": "3e62280887107f172cec7ecc1dc0d83dd868ccf8479004b6af488931a7cda20f",
     "changes": "LOD Blender: tronco y ramas 8 %; se conserva el contorno de cada hoja y una muestra determinista del 72 % de ellas (21.964 hojas). Sin tarjetas alfa. Instancias de 5,6 y 5,1 m. Fuente Burkea africana: sustituto visual genérico de frondosa; no identificación botánica histórica. No se afirma que esta especie crezca en Villalar."
+  },
+  {
+    "id": "sauce-ribera-v0141",
+    "source": "https://polyhaven.com/a/tree_small_02",
+    "author": "Rico Cilliers (esqueleto); adaptación del proyecto (hojas y LOD)",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "file": "sauce-ribera.glb",
+    "bytes": 5863168,
+    "sha256": "86cbc8561a1745a1f5e3ada79f5c608c1724c15d455beba64756fdb7024b729d",
+    "modifications": "Interpretación de Salix alba: hojas lanceoladas opacas nuevas, dos LOD, ramas reducidas, troncos sobre coberturas. Esqueleto derivado de Burkea africana; no es escaneo de sauce."
   }
 ]

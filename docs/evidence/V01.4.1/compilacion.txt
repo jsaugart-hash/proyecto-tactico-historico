@@ -1,0 +1,39 @@
+
+> proyecto-tactico-historico@0.1.0 build
+> npm run typecheck && node tools/e01a3-build.mjs
+
+
+> proyecto-tactico-historico@0.1.0 typecheck
+> tsc -p client/tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 86 modules transformed.
+rendering chunks...
+computing gzip size...
+client/dist/index.html                                 4.39 kB │ gzip:   1.49 kB
+client/dist/assets/basis_transcoder-o4Hde_L7.js       57.52 kB
+client/dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip: 248.94 kB
+client/dist/assets/main-CIYYVwl2.css                   4.13 kB │ gzip:   1.51 kB
+client/dist/assets/index-Bxr8UROc.css                  4.76 kB │ gzip:   1.78 kB
+client/dist/assets/plaza-H9_gVwkZ.js                   1.82 kB │ gzip:   1.07 kB
+client/dist/assets/main-C1PRQ39V.js                   21.92 kB │ gzip:   9.61 kB
+client/dist/assets/pose-history-BBhafKRp.js          174.32 kB │ gzip:  55.03 kB
+client/dist/assets/index-C4jWZWYU.js               1,519.61 kB │ gzip: 561.85 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 666ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

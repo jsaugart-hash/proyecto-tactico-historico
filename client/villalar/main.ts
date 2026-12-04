@@ -147,9 +147,11 @@ export async function mountVillalar() {
   sector.scene.position.set(1150,0,-2050);
   // The scanned ground colour already contains the variation across the field.
   // Reserve per-pixel environment sampling for water, timber, cloth and stone.
+  const willowLods:Mesh[]=[];
   const diffuseMaterials=new Map<MeshStandardMaterial,MeshLambertMaterial>();
   sector.scene.traverse(part=>{
     if (!(part instanceof Mesh)) return;
+    if(part.name.startsWith('Sauce_LOD'))willowLods.push(part);
     if (/^(Juncales|Espigas|Espadañas|Follaje|Ramas|Sargas)/.test(part.name)
         && part.material instanceof MeshStandardMaterial) {
       const original=part.material;
@@ -356,6 +358,12 @@ export async function mountVillalar() {
     skyFill.intensity=.31-.07*crossing;
     light.intensity=2.4-.30*skyBlend+.12*crossing;
     renderer.toneMappingExposure=1.13-.20*skyBlend;
+    // Orthographic LOD: hysteresis prevents repeated swaps around the 14 m boundary.
+    const nearLeaves=camera.span<13.7 ? true : camera.span>14.3 ? false : willowLods.find(m=>m.name.startsWith('Sauce_LOD0'))?.visible??false;
+    for(const mesh of willowLods){
+      const visible=mesh.name.startsWith(nearLeaves?'Sauce_LOD0':'Sauce_LOD1');
+      if(mesh.visible!==visible){mesh.visible=visible;light.shadow.needsUpdate=true;}
+    }
     camera.update(focus,dt);
     renderer.render(scene,camera.camera);
   }

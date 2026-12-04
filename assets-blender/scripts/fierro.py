@@ -268,12 +268,12 @@ for i,(x,y,scale) in enumerate([(-7.6,-8.5,2.4),(-8.2,-9.6,3.8),(8.2,9.9,3.6),(1
     bush.location=(x,y,height(x,y)+.015);bush.scale=(scale,scale,scale)
     bush.rotation_mode='XYZ';bush.rotation_euler.z=i*1.72
 # The two foreground trees share a catalogue-derived tactical mesh.
-bpy.ops.import_scene.gltf(filepath=str(local/'arbol-ribera.glb'))
+bpy.ops.import_scene.gltf(filepath=str(local/'sauce-ribera.glb'))
 tree_parts=[o for o in bpy.context.selected_objects if o.type=='MESH']
 # Source coordinates are kept; scaling/rotation is applied as one group.
 low=min((o.matrix_world@Vector(c)).z for o in tree_parts for c in o.bound_box)
 high=max((o.matrix_world@Vector(c)).z for o in tree_parts for c in o.bound_box)
-for i,(tx,offset,h,angle) in enumerate([(-8,-9.6,5.6,.48),(9.5,9.3,5.1,2.3)]):
+for i,(tx,offset,h,angle) in enumerate([(-11.8,-13.7-bank(-11.8),5.6,.48),(11.8,13.7-bank(11.8),5.1,2.3)]):
     parent=bpy.data.objects.new('Árbol de ribera %d'%i,None);bpy.context.collection.objects.link(parent)
     scale=h/(high-low)
     ty=bank(tx)+offset

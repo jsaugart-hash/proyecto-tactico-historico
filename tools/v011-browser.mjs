@@ -6,7 +6,7 @@ const stage=process.argv[2]??'final';
 const v014=process.env.V014==='1';
 const v013=process.env.V013==='1';
 const access=v014 || v013 || process.env.V012==='1';
-const out=v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
+const out=process.env.V0141==='1'?'docs/evidence/V01.4.1/':v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors=[];
 try {
@@ -96,6 +96,26 @@ try {
       });
       recorder.ondataavailable=e=>chunks.push(e.data);recorder.start(500);
     });
+    if(process.env.V0141_LATERAL==='1'){
+      // Both sides of the south cover, then both sides of the north cover.
+      // Only intent commands; no teleport or client position override.
+      for(const [label,x,n] of [['sur-interior',1140.2,2032],['sur-exterior',1135.8,2032],['norte-interior',1159.8,2068],['norte-exterior',1164.2,2068]]){
+        const south=n<2050;
+        if(!south && label==='norte-interior'){for(const page of pages){await go(page,1150,2025);await go(page,1150,2060);}}
+        await go(a,x,south?2025:2060);await go(b,x,south?2025:2060);
+        for(const stance of ['1','2','3']){
+          await Promise.all(pages.map(p=>p.keyboard.press(stance)));
+          await Promise.all([go(a,x,n-1),go(b,x,n-1)]);
+          await frame(label+'-'+stance);
+          await Promise.all([go(a,x,n+1),go(b,x,n+1)]);
+          await a.mouse.wheel(0,Math.log(.75)/.0014);await a.waitForTimeout(1000);
+          await a.mouse.wheel(0,Math.log(4/3)/.0014);
+        }
+        await Promise.all(pages.map(p=>p.keyboard.press('1')));
+        // Clear wall ends before crossing to the other side.
+        await go(a,x,south?2025:2075);await go(b,x,south?2025:2075);
+      }
+    }else{
     await a.keyboard.press('KeyE');
     await a.keyboard.press('KeyE');
     await a.keyboard.press('KeyE');
@@ -114,6 +134,7 @@ try {
     await Promise.all(pages.map(p=>p.evaluate(()=>window.v01.course(null))));
     await a.waitForFunction(()=>window.v01.snapshot().local.clip==='Prone_Idle');
     await frame('05-detenidos');
+    }
     if(finishScreen)await finishScreen();else await writeFile(out+'secuencia.webm', Buffer.from(await a.evaluate(()=>window.stopFilm()),'base64'));
     if(errors.length) throw Error(errors.join('\n'));
     await writeFile(out+(stage==='antes'?'antes-metricas.json':'metricas.json'),JSON.stringify({chromium:browser.version(),gl:end.gl,renderer:end.gpu,size:{width:1280,height:800},videoSize:a.viewportSize(),seconds,frames:end.frame-start.frame,fps:(end.frame-start.frame)/seconds,meanFrameMs:seconds*1000/(end.frame-start.frame),drawCalls:end.drawCalls,triangles:end.triangles,points},null,2));
