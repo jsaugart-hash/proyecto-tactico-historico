@@ -1,0 +1,203 @@
+{
+  "chromium": "156.0.8078.79",
+  "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "size": {
+    "width": 1280,
+    "height": 800
+  },
+  "videoSize": {
+    "width": 720,
+    "height": 450
+  },
+  "seconds": 12.689468710000002,
+  "frames": 12,
+  "fps": 0.9456660695765251,
+  "drawCalls": 144,
+  "triangles": 128748,
+  "points": [
+    {
+      "name": "detalle-12m",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2050,
+        "rotY": 0.0016129018040373921,
+        "stance": 0,
+        "moving": false,
+        "ack": 29,
+        "isBot": false
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 1.1653981633974482,
+        "span": 11.999999945104966
+      }
+    },
+    {
+      "name": "01-acceso",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2038,
+        "rotY": 0,
+        "stance": 0,
+        "moving": false,
+        "ack": 89,
+        "isBot": false
+      },
+      "clip": "Idle_Stand",
+      "remotes": [],
+      "camera": {
+        "yaw": 1.1653981633974482,
+        "span": 16
+      }
+    },
+    {
+      "name": "02-cruce",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149.1558837890625,
+        "y": 0,
+        "z": -2048.123779296875,
+        "rotY": 3.126194477081299,
+        "stance": 0,
+        "moving": false,
+        "ack": 136,
+        "isBot": false
+      },
+      "clip": "Run",
+      "remotes": [],
+      "camera": {
+        "yaw": 1.5553981633974479,
+        "span": 16
+      }
+    },
+    {
+      "name": "03-orilla",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149.3603515625,
+        "y": 0,
+        "z": -2061.397216796875,
+        "rotY": 3.126194477081299,
+        "stance": 0,
+        "moving": false,
+        "ack": 198,
+        "isBot": false
+      },
+      "clip": "Idle_Stand",
+      "remotes": [],
+      "camera": {
+        "yaw": 1.5553981633974479,
+        "span": 16
+      }
+    },
+    {
+      "name": "espaldas",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149.3603515625,
+        "y": 0,
+        "z": -2061.397216796875,
+        "rotY": 3.126194477081299,
+        "stance": 0,
+        "moving": false,
+        "ack": 269,
+        "isBot": false
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 1.5553981633974479,
+        "span": 16
+      }
+    },
+    {
+      "name": "04-reptado",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149.37109375,
+        "y": 0,
+        "z": -2061.877197265625,
+        "rotY": 3.1192305088043213,
+        "stance": 2,
+        "moving": false,
+        "ack": 278,
+        "isBot": false
+      },
+      "clip": "Prone_Crawl",
+      "remotes": [
+        "Prone_Crawl"
+      ],
+      "camera": {
+        "yaw": 1.5553981633974479,
+        "span": 16
+      }
+    },
+    {
+      "name": "05-detenidos",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149.3746337890625,
+        "y": 0,
+        "z": -2062.037109375,
+        "rotY": 3.1192336082458496,
+        "stance": 2,
+        "moving": false,
+        "ack": 284,
+        "isBot": false
+      },
+      "clip": "Prone_Idle",
+      "remotes": [
+        "Prone_Idle"
+      ],
+      "camera": {
+        "yaw": 1.5553981633974479,
+        "span": 16
+      }
+    }
+  ]
+}
