@@ -174,7 +174,7 @@ def puddles():
         if abs(y)<10.3:continue
         x=rng.choice([-1,1])*(.81+rng.uniform(-.15,.2))+.4*sin(y*.08)
         w=rng.uniform(.08,.27);l=rng.uniform(.26,1.7)
-        if -33<y<-10:continue
+        if -33<y<-10 or 10<y<30:continue
         face('Rodadas inundadas',dark,[(x+w*cos(i*pi/7)*(1+.12*sin(3*i)),y+l*sin(i*pi/7),-.006) for i in range(14)])
 def willow(x,y,h):
     z=height(x,y)

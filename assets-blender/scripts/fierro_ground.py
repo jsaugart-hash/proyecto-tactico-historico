@@ -56,7 +56,8 @@ for row in range(0,size,32):
     color=mix(color,gravel,(8.4-bank+v*.85)*.67)
     color*= (1+.075*v)[...,None]
     local=np.clip((26-abs(x))/6,0,1)*np.clip((y+36)/6,0,1)*np.clip((-y-3)/4,0,1)
-    color=mix(color,approach(x,y),local)
+    north=np.clip((18-abs(x))/5,0,1)*np.clip((31-y)/5,0,1)*np.clip((y-3)/4,0,1)
+    color=mix(color,approach(x,y),np.maximum(local,north))
     # Occlusion and disturbed soil along both dry-stone field boundaries.
     for wx,wy in [(-12,-18),(12,18)]:
         dist=np.hypot(np.maximum(abs(x-wx)-1.12,0),np.maximum(abs(y-wy)-4.96,0))
@@ -74,7 +75,7 @@ path=tile('paving',3.3,x+.062*np.sin(y*.97),y)
 path=mix(path,tile('earth',3.5,x,y),.16+v*.24+.42*np.exp(-((abs(x)-.85)/.55)**2))
 path=mix(path,tile('meadow',3.5,x,y),np.clip((abs(x)-4.5)*.8+v*.4,0,.7))
 path*= (.88+.10*v-.19*np.exp(-((abs(x)-.85)/.23)**2))[...,None]
-transition=np.clip((-y-5.8+.65*v)/3.5,0,1)
+transition=np.clip((abs(y)-5.8+.65*v)/3.5,0,1)
 path=mix(path,approach(x,y),transition)
 contact=np.exp(-((x+4.3)/.93)**2-((y+8.45)/1.34)**2)
 for wheel in (-5.21,-3.39):
