@@ -1,0 +1,20 @@
+
+> proyecto-tactico-historico@0.1.0 test:e01b
+> node --test server/plaza.test.ts
+
+✔ strict protocol and replay protection (1.372943ms)
+✔ each stance has its documented speed and clearance (0.633987ms)
+✔ Rapier-backed plaza stops at the wall and settles on six steps (356.708848ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 638.717993
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

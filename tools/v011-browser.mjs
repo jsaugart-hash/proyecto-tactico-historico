@@ -6,13 +6,14 @@ const stage=process.argv[2]??'final';
 const v014=process.env.V014==='1';
 const v013=process.env.V013==='1';
 const access=v014 || v013 || process.env.V012==='1';
-const out=process.env.V0141==='1'?'docs/evidence/V01.4.1/':v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
+const out=process.env.V015==='1'?'docs/evidence/V01.5/':process.env.V0141==='1'?'docs/evidence/V01.4.1/':v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors=[];
 try {
   const pages=[];
   for(const team of ['comuneros','realistas']) {
     const page=await browser.newPage({viewport:team==='comuneros'?{width:1280,height:800}:{width:640,height:400}});
+    page.on('console',message=>{if(message.type()==='error' && !message.text().includes('favicon'))errors.push(message.text());});
     page.on('pageerror',e=>(console.error(e.message),errors.push(String(e))));
     await page.goto((process.env.V01_URL??'http://127.0.0.1:3180/')+'?scenario=villalar');
     await page.locator('[data-team="'+team+'"]').click({timeout:60000});
@@ -40,7 +41,7 @@ try {
     async function frame(name){
       await a.screenshot({path:out+name+'.jpg',quality:91});
       const s=await snap();
-      points.push({name,actor:s.state.entities[s.id],clip:s.local.clip,remotes:Object.values(s.remotes).map(r=>r.clip),camera:s.camera});
+      points.push({name,actor:s.state.entities[s.id],localDiagnostics:s.local,remoteDiagnostics:s.remotes,authorizedEntities:s.state.entities,clip:s.local.clip,remotes:Object.values(s.remotes).map(r=>r.clip),camera:s.camera});
     }
     if(access){
       for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
@@ -67,7 +68,8 @@ try {
       }
       await page.evaluate(()=>window.v01.course(null));
     }
-    await go(a,1149,2038);if(access)await go(b,1150,2040);await frame('01-acceso');
+    if(process.env.V015!=='1'){await go(a,1149,2038);if(access)await go(b,1150,2040);}
+    await frame('01-acceso');
     let finishScreen;
     if(access){
       const directory=await mkdtemp(tmpdir()+'/villalar-hud-');
@@ -96,7 +98,31 @@ try {
       });
       recorder.ondataavailable=e=>chunks.push(e.data);recorder.start(500);
     });
-    if(process.env.V0141_LATERAL==='1'){
+    if(process.env.V015==='1'){
+      const together=async(x,n)=>{await Promise.all([go(a,x,n),go(b,x+2.2,n)]);await go(a,x+.5,n);await a.waitForTimeout(600);};
+      await together(1145,2037.5);await frame('02-piedra-tierra');
+      for(const key of ['2','3','1']){
+        await Promise.all([a.keyboard.press(key),b.keyboard.press(key)]);
+        await together(1145,key==='2'?2036.5:key==='3'?2038:2037.5);
+        await frame('ambos-postura-'+key);
+      }
+      await together(1140.2,2036.5);await frame('03-junto-tronco');
+      for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
+      for(const key of ['2','3','1']){
+        await Promise.all(pages.map(p=>p.keyboard.press(key)));
+        await together(1140.2,key==='2'?2035.5:key==='3'?2037:2036.5);
+        await frame('postura-'+key);
+        if(key==='3'){
+          await a.evaluate(()=>window.v01.foliageCutaway(false));await a.waitForTimeout(1200);await frame('follaje-sin-recorte');
+          await a.evaluate(()=>window.v01.foliageCutaway(true));await a.waitForTimeout(1200);await frame('follaje-con-recorte');
+        }
+        if(key==='3'){
+          await a.mouse.wheel(0,Math.log(.75)/.0014);await frame('reptado-12m');
+          await a.mouse.wheel(0,Math.log(4/3)/.0014);
+        }
+      }
+      await together(1142,2037);await frame('recuperacion');
+    }else if(process.env.V0141_LATERAL==='1'){
       // Both sides of the south cover, then both sides of the north cover.
       // Only intent commands; no teleport or client position override.
       for(const [label,x,n] of [['sur-interior',1140.2,2032],['sur-exterior',1135.8,2032],['norte-interior',1159.8,2068],['norte-exterior',1164.2,2068]]){

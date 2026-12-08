@@ -19,7 +19,7 @@ import { enterMission, missionSettings, type MissionConnection } from './network
 
 type Character = ReturnType<ReturnType<typeof createCharacterFactory>>;
 type MissionDebug = {
-  snapshot:()=>object; course:(point:Point|null)=>void;
+  snapshot:()=>object; course:(point:Point|null)=>void; foliageCutaway:(enabled:boolean)=>void;
 };
 declare global { interface Window { v01?: MissionDebug } }
 
@@ -165,6 +165,29 @@ export async function mountVillalar() {
     part.receiveShadow=!/^(Juncales|Espigas|Espadañas|Follaje|Ramas)/.test(part.name);
     part.castShadow=!/^(Orillas|Molinos|Calzada)/.test(part.name);
   });
+  // Cut only foreground leaves around the already-authorized local avatar.
+  let foliageCutawayEnabled=true;
+  const foliageFocus={value:new Vector3(1e8,1e8,1e8)};
+  for(const mesh of willowLods){
+    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+    mesh.material=materials.map(source=>{
+      const material=source.clone();
+      material.onBeforeCompile=shader=>{
+        shader.uniforms.localFoliageFocus=foliageFocus;
+        shader.vertexShader='varying vec3 foliageWorld;\n'+shader.vertexShader;
+        shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nfoliageWorld=(modelMatrix*vec4(transformed,1.0)).xyz;');
+        shader.fragmentShader='uniform vec3 localFoliageFocus; varying vec3 foliageWorld;\n'+shader.fragmentShader;
+        shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+          vec3 ray=normalize(localFoliageFocus-cameraPosition);
+          vec3 relative=foliageWorld-localFoliageFocus;
+          float along=dot(relative,ray);
+          if(along<0.0 && length(relative-ray*along)<0.80)discard;`);
+      };
+      material.customProgramCacheKey=()=> 'villalar-local-foliage-v15';
+      return material;
+    });
+    if(mesh.material.length===1)mesh.material=mesh.material[0];
+  }
   scene.add(sector.scene);
   light.shadow.autoUpdate=false;
   light.shadow.needsUpdate=true;
@@ -364,16 +387,20 @@ export async function mountVillalar() {
       const visible=mesh.name.startsWith(nearLeaves?'Sauce_LOD0':'Sauce_LOD1');
       if(mesh.visible!==visible){mesh.visible=visible;light.shadow.needsUpdate=true;}
     }
+    if(foliageCutawayEnabled && local?.root.visible){foliageFocus.value.copy(local.root.position);foliageFocus.value.y+=.35;}
+    else foliageFocus.value.set(1e8,1e8,1e8);
     camera.update(focus,dt);
     renderer.render(scene,camera.camera);
   }
   requestAnimationFrame(render);
   window.v01={
     course(point) {course=point;},
+    foliageCutaway(enabled) {foliageCutawayEnabled=enabled;},
     snapshot() {
       const info=renderer.getContext();
       const gpu=info.getExtension('WEBGL_debug_renderer_info');
       return {id:mission?.id,state:mission?.state.toJSON(),camera:{yaw:camera.yaw,span:camera.span},
+        foliageCutaway:{enabled:foliageCutawayEnabled,center:foliageFocus.value.toArray(),radius:.8},
         frame:frames,fps:frames*1000/Math.max(1,elapsed),
         drawCalls:renderer.info.render.calls, triangles:renderer.info.render.triangles,
         geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures,

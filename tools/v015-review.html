@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#292d29;color:#e5ddc8;font:18px Georgia}header{position:absolute;top:18px;left:30px}footer{position:absolute;bottom:18px;left:30px}canvas{display:block}</style>
+<header>Villalar, 1521 · V01.5 · Comunero (arriba) / Realista (abajo)</header><footer>Frontal · Posterior · Lateral — representación Three.js del GLB integrado</footer>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(1280,800);renderer.toneMapping=T.AgXToneMapping;renderer.toneMappingExposure=.93;document.body.append(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color('#292d29');const camera=new T.OrthographicCamera(-3.9,3.9,2.44,-2.44,.01,100);camera.position.set(0,3.3,15);camera.lookAt(0,2.2,0);
+scene.add(new T.HemisphereLight(0xc3cfda,0x443626,1.3));const light=new T.DirectionalLight(0xfff0db,2.22);light.position.set(-4,8,7);scene.add(light);
+const hdr=await new HDRLoader().loadAsync('/client/public/assets/e01a/oficios-soft.hdr');hdr.mapping=T.EquirectangularReflectionMapping;scene.environment=hdr;scene.environmentIntensity=.29;
+const loader=new GLTFLoader();const actors=[];
+for(const [row,team] of ['comuneros','realistas'].entries()){
+ const file=await loader.loadAsync('/client/public/assets/villalar/'+team+'.glb');
+ for(let col=0;col<3;col++){
+  const model=col===0?file:await loader.loadAsync('/client/public/assets/villalar/'+team+'.glb');
+  const group=new T.Group();group.position.set((col-1)*2.5,(1-row)*2.15,0);group.rotation.y=[0,Math.PI,Math.PI/2][col];group.add(model.scene);scene.add(group);
+  const mixer=new T.AnimationMixer(model.scene);actors.push({team,model,mixer,group});
+ }
+}
+window.review={actors,renderer,scene,camera,pose(name,time){for(const a of actors){a.mixer.stopAllAction();const clip=a.model.animations.find(c=>c.name===name);if(!clip)throw Error(name);a.mixer.clipAction(clip).play();a.mixer.setTime(time);a.model.scene.updateMatrixWorld(true);}renderer.render(scene,camera);},audit(){
+ const result=[];
+ for(const a of actors.filter((_,i)=>i%3===0))for(const clip of a.model.animations){
+  const points=[];for(const fraction of [0,.25,.5,.75,.99]){
+   a.mixer.stopAllAction();a.mixer.clipAction(clip).play();a.mixer.setTime(clip.duration*fraction);a.model.scene.updateMatrixWorld(true);
+   let minimum=Infinity;const p=new T.Vector3();a.model.scene.traverse(o=>{if(!o.isSkinnedMesh)return;o.skeleton.update();for(let i=0;i<o.geometry.attributes.position.count;i++){o.getVertexPosition(i,p);p.applyMatrix4(o.matrixWorld);minimum=Math.min(minimum,p.y-a.group.position.y);}});points.push({fraction,minimum});
+  }result.push({team:a.team,clip:clip.name,duration:clip.duration,points});
+ }return result;
+}};
+window.review.pose('Idle_Stand',.5);window.ready=true;
+</script>

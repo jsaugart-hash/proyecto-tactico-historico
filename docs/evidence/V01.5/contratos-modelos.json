@@ -1,0 +1,60 @@
+[
+  {
+    "team": "comuneros",
+    "bytes": 3184332,
+    "sha256": "cbda71d2df1a74652ae1c62a2564ebe0f4d661da1988a5ae688577b6bf257ad2",
+    "triangles": 16174,
+    "materials": 9,
+    "clips": [
+      "Idle_Stand",
+      "Walk",
+      "Run",
+      "Crouch_Idle",
+      "Crouch_Walk",
+      "Prone_Idle",
+      "Prone_Crawl",
+      "Stand_To_Crouch",
+      "Crouch_To_Stand",
+      "Crouch_To_Prone",
+      "Prone_To_Crouch",
+      "Stand_To_Prone",
+      "Prone_To_Stand"
+    ],
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ],
+    "embeddedResources": true
+  },
+  {
+    "team": "realistas",
+    "bytes": 3174680,
+    "sha256": "6cfa9d76e7b8fdca3f7226b78289adbf0be858fa53abc8af7b7eda5593dc01fc",
+    "triangles": 16334,
+    "materials": 10,
+    "clips": [
+      "Idle_Stand",
+      "Walk",
+      "Run",
+      "Crouch_Idle",
+      "Crouch_Walk",
+      "Prone_Idle",
+      "Prone_Crawl",
+      "Stand_To_Crouch",
+      "Crouch_To_Stand",
+      "Crouch_To_Prone",
+      "Prone_To_Crouch",
+      "Stand_To_Prone",
+      "Prone_To_Stand"
+    ],
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ],
+    "embeddedResources": true
+  }
+]

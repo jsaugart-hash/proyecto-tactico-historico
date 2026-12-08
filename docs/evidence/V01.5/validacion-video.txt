@@ -1,0 +1,3 @@
+FFmpeg: decodificación completa de cruce.mp4 sin errores.
+Duración y formato en video-metadata.json.
+Fotogramas de transición revisados directamente en secuencia-fotogramas.jpg.

@@ -104,5 +104,49 @@
     "bytes": 5863168,
     "sha256": "86cbc8561a1745a1f5e3ada79f5c608c1724c15d455beba64756fdb7024b729d",
     "modifications": "Interpretación de Salix alba: hojas lanceoladas opacas nuevas, dos LOD, ramas reducidas, troncos sobre coberturas. Esqueleto derivado de Burkea africana; no es escaneo de sauce."
+  },
+  {
+    "id": "jubon-v15-comuneros-mangas",
+    "file": "jubon-v15-comuneros-mangas.png",
+    "source": "https://polyhaven.com/a/rough_linen",
+    "authors": "colormass (fotografía), Rico Cilliers (procesado)",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "changes": "Recoloración y reducción a 512 px para jubón/mangas V01.5; geometría original del proyecto y rig existente.",
+    "bytes": 344901,
+    "sha256": "2c7177e7a12b112b1acb0933699a80e83c33a34ea441221d5d08be3567580ab8"
+  },
+  {
+    "id": "jubon-v15-realistas",
+    "file": "jubon-v15-realistas.png",
+    "source": "https://polyhaven.com/a/rough_linen",
+    "authors": "colormass (fotografía), Rico Cilliers (procesado)",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "changes": "Recoloración y reducción a 512 px para jubón/mangas V01.5; geometría original del proyecto y rig existente.",
+    "bytes": 267803,
+    "sha256": "a05c75d243b30f8f923474c8a22791604b04580bd25a263bcdeed8b01f7c1d14"
+  },
+  {
+    "id": "jubon-v15-realistas-mangas",
+    "file": "jubon-v15-realistas-mangas.png",
+    "source": "https://polyhaven.com/a/rough_linen",
+    "authors": "colormass (fotografía), Rico Cilliers (procesado)",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "changes": "Recoloración y reducción a 512 px para jubón/mangas V01.5; geometría original del proyecto y rig existente.",
+    "bytes": 267803,
+    "sha256": "a05c75d243b30f8f923474c8a22791604b04580bd25a263bcdeed8b01f7c1d14"
+  },
+  {
+    "id": "jubon-v15-comuneros",
+    "file": "jubon-v15-comuneros.png",
+    "source": "https://polyhaven.com/a/rough_linen",
+    "authors": "colormass (fotografía), Rico Cilliers (procesado)",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "changes": "Recoloración y reducción a 512 px para jubón/mangas V01.5; geometría original del proyecto y rig existente.",
+    "bytes": 309013,
+    "sha256": "0b65f1ccb2473f81187612ad8a532b27e6e3e1a09ea8f2fa62e5dda4c2a57abe"
   }
 ]

@@ -165,3 +165,7 @@ Para trabajar con el código, abre `proyecto-tactico-historico.code-workspace` e
 - `AGENTS.md`: reglas persistentes de desarrollo.
 - `docs/roadmap.md`: etapas y criterios de aceptación propuestos.
 - `docs/E00-prompt-codex.md`: encargo inicial.
+
+### V01.5 · Personajes de Villalar
+
+[Informe y comandos de reproducción](docs/V01.5-informe-personajes.md) · [Comparativa a 16 m](docs/evidence/V01.5/comparativa-16m.jpg) · [Lámina de personajes](docs/evidence/V01.5/lamina-personajes.jpg) · [Recorrido de juego](docs/evidence/V01.5/cruce.mp4). Los dos GLB se cargan en el flujo habitual de Villalar; los editables y la procedencia están en `assets-blender/characters/`.
