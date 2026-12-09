@@ -15,8 +15,9 @@ try {
     const page=await browser.newPage({viewport:team==='comuneros'?{width:1280,height:800}:{width:640,height:400}});
     page.on('console',message=>{if(message.type()==='error' && !message.text().includes('favicon'))errors.push(message.text());});
     page.on('pageerror',e=>(console.error(e.message),errors.push(String(e))));
-    if(process.env.V0151_BASELINE==='1')for(const faction of ['comuneros','realistas']){
-      const body=execFileSync('git',['show','641863fac1099ed2ac5e163a50eee67b7fe660c4:client/public/assets/villalar/'+faction+'.glb'],{maxBuffer:10*1024*1024});
+    const reference=process.env.V01_BASELINE_REF ?? (process.env.V0151_BASELINE==='1'?'641863fac1099ed2ac5e163a50eee67b7fe660c4':null);
+    if(reference)for(const faction of ['comuneros','realistas']){
+      const body=execFileSync('git',['show',reference+':client/public/assets/villalar/'+faction+'.glb'],{maxBuffer:32*1024*1024});
       await page.route('**/assets/villalar/'+faction+'.glb',route=>route.fulfill({body,contentType:'model/gltf-binary'}));
     }
     await page.goto((process.env.V01_URL??'http://127.0.0.1:3180/')+'?scenario=villalar');

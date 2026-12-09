@@ -1,0 +1,70 @@
+{
+  "bindFitResidualMetres": 2.4985147389299383e-07,
+  "clips": {
+    "Idle_Stand": {
+      "samples": 241,
+      "groundMin": 0.004999988712370396,
+      "maxCorrection": 0.00846683105453849
+    },
+    "Walk": {
+      "samples": 121,
+      "groundMin": 0.004999950528144836,
+      "maxCorrection": 0.01919021189212799
+    },
+    "Run": {
+      "samples": 65,
+      "groundMin": 0.004999969154596329,
+      "maxCorrection": 0.02024784788489342
+    },
+    "Crouch_Idle": {
+      "samples": 241,
+      "groundMin": 0.0049999975599348545,
+      "maxCorrection": 0.005727072241716087
+    },
+    "Crouch_Walk": {
+      "samples": 41,
+      "groundMin": 0.0033536884002387524,
+      "maxCorrection": 0.007357880584895611
+    },
+    "Prone_Idle": {
+      "samples": 241,
+      "groundMin": 0.004999995231628418,
+      "maxCorrection": 0.009492759704589845
+    },
+    "Prone_Crawl": {
+      "samples": 41,
+      "groundMin": 0.004350066184997559,
+      "maxCorrection": 0.029191081523895265
+    },
+    "Stand_To_Crouch": {
+      "samples": 45,
+      "groundMin": 0.004999917931854725,
+      "maxCorrection": 0.0030186100583523513
+    },
+    "Crouch_To_Stand": {
+      "samples": 45,
+      "groundMin": 0.005000008270144463,
+      "maxCorrection": 0.0030188775807619096
+    },
+    "Crouch_To_Prone": {
+      "samples": 73,
+      "groundMin": 0.004999995231628418,
+      "maxCorrection": 0.009106462001800538
+    },
+    "Prone_To_Crouch": {
+      "samples": 73,
+      "groundMin": 0.004999995231628418,
+      "maxCorrection": 0.009106156527996064
+    },
+    "Stand_To_Prone": {
+      "samples": 105,
+      "groundMin": 0.004999995231628418,
+      "maxCorrection": 0.011192431785166265
+    },
+    "Prone_To_Stand": {
+      "samples": 105,
+      "groundMin": 0.004999984987080097,
+      "maxCorrection": 0.011192431785166265
+    }
+  }
+}

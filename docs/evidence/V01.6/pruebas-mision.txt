@@ -1,0 +1,18 @@
+
+> proyecto-tactico-historico@0.1.0 test:v01
+> node --test server/villalar.test.ts
+
+✔ letter race, legal delivery, one election and one cure per living ally (4.333169ms)
+✔ fall and abrupt departure drop exactly one ground letter for the other team (1.228124ms)
+✔ last opposing life ends the round before the bell without delivery (0.851349ms)
+✔ same-step fictional encounters draw even with action arrival order (0.781935ms)
+✔ timeout fallback and final zero radius resolve by reserve, including at the center (34.923698ms)
+✔ brooks block movement and the measured bridge channel reaches the north bank (16.44996ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 332.189268

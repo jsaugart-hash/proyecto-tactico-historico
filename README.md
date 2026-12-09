@@ -173,3 +173,7 @@ Para trabajar con el código, abre `proyecto-tactico-historico.code-workspace` e
 ### V01.5.1 · Anatomía y confección
 
 [Informe y reproducción](docs/V01.5.1-informe-personajes.md) · [Comparativa a 16 m](docs/evidence/V01.5.1/comparativa-16m.jpg) · [Lámina](docs/evidence/V01.5.1/comparativa-lamina.jpg) · [Recorrido](docs/evidence/V01.5.1/cruce.mp4). Los editables son `assets-blender/characters/{comuneros,realistas}-v0151.blend`; se cargan los GLB habituales de Villalar.
+
+### V01.6 · Personajes Tripo
+
+[Informe y reproducción](docs/V01.6-informe-integracion-tripo.md) · [Comparativa a 16 m](docs/evidence/V01.6/comparativa-16m.jpg) · [Recorrido](docs/evidence/V01.6/cruce.mp4).
