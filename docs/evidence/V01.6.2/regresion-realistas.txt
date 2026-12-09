@@ -1,0 +1,5 @@
+Auditoría de estiramiento y apoyos realistas False {'addedEdgeMetres': 0.00020349792479373158, 'seconds': np.float64(0.13333333333333333), 'face': 9889} {'addedEdgeMetres': 0.0016073488731185512, 'seconds': np.float64(0.234375), 'face': 9889}
+Blender 4.3.2
+Read blend: "/workspace/proyecto-tactico-historico/assets-blender/characters/realistas-v0162.blend"
+
+Blender quit

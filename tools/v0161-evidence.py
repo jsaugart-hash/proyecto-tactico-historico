@@ -1,28 +1,37 @@
 """Build game comparisons and timestamped contact sheets from the manual viewer."""
 import json
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-out = Path(__file__).resolve().parents[1] / 'docs/evidence/V01.6.1'
+v162 = '--v162' in sys.argv
+version = 'V01.6.2' if v162 else 'V01.6.1'
+out = Path(__file__).resolve().parents[1] / 'docs/evidence' / version
+baseline = 'V01.6.1 · 1763be6' if v162 else 'V01.6 · 490081e'
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
 
-def pair(a,b,destination):
+def pair(a,b,destination,detail=""):
     left,right = [Image.open(path) for path in (a,b)]
     assert left.size == right.size
     w,h=left.size
     canvas=Image.new('RGB',(2*w,h+34),'#222722')
     draw=ImageDraw.Draw(canvas)
-    for index,(image,label) in enumerate(((left,'V01.6 · 490081e'),(right,'V01.6.1'))):
+    for index,(image,label) in enumerate(((left,baseline+detail),(right,version+detail))):
         x=index*w
         canvas.paste(image,(x,34))
         draw.text((x+12,5),label,font=font,fill='white')
     canvas.save(destination,quality=94)
 
-for label,a,b in [
-    ('16m','character-16m','final-16m'),('16m-opuesta','opuesto','opuesto'),
-    ('12m','detalle-12m','detalle-12m'),('12m-opuesta','detalle-12m-opuesto','detalle-12m-opuesto'),
-]:
-    pair(out/f'referencia/{a}.jpg',out/f'partida/{b}.jpg',out/f'comparativa-{label}.jpg')
+if v162:
+    pair(out/'poses/antes-triangulo.jpg',out/'poses/despues-triangulo.jpg',
+         out/'comparativa-triangulo.jpg',' · Run · 0.129167 s')
+
+if '--solo-visor' not in sys.argv:
+    for label,a,b in [
+        ('16m','character-16m','final-16m'),('16m-opuesta','opuesto','opuesto'),
+        ('12m','detalle-12m','detalle-12m'),('12m-opuesta','detalle-12m-opuesto','detalle-12m-opuesto'),
+    ]:
+        pair(out/f'referencia/{a}.jpg',out/f'partida/{b}.jpg',out/f'comparativa-{label}.jpg')
 
 timing=json.loads((out/'poses/tiempos.json').read_text())
 for clip,seconds in timing.items():

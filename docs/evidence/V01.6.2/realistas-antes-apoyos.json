@@ -1,0 +1,173 @@
+{
+  "faces": [
+    9889,
+    9890,
+    9893
+  ],
+  "vertices": {
+    "1294": {
+      "Hips": 0.7552304267883301,
+      "Hand_Right": 0.17455410957336426,
+      "Thigh_Right": 0.07021548599004745
+    },
+    "3479": {
+      "Hips": 0.9212163686752319,
+      "Thigh_Right": 0.07878362387418747
+    },
+    "3480": {
+      "Hips": 0.5087228417396545,
+      "Hand_Right": 0.44398006796836853,
+      "Thigh_Right": 0.047297120094299316
+    },
+    "9827": {
+      "Hips": 0.8948960900306702,
+      "Thigh_Right": 0.10510390996932983
+    },
+    "9928": {
+      "Hand_Right": 0.5444847345352173,
+      "Hips": 0.4196281433105469,
+      "Thigh_Right": 0.03588714450597763
+    }
+  },
+  "clips": {
+    "Idle_Stand": {
+      "addedEdgeMetres": 0.0880688783050612,
+      "seconds": 0.0,
+      "face": 9889
+    },
+    "Walk": {
+      "addedEdgeMetres": 0.1130807818864887,
+      "seconds": 0.7578125,
+      "face": 9889
+    },
+    "Run": {
+      "addedEdgeMetres": 0.22226429279253218,
+      "seconds": 0.4,
+      "face": 9889
+    },
+    "Crouch_Idle": {
+      "addedEdgeMetres": 0.2763657184423616,
+      "seconds": 1.5,
+      "face": 9889
+    },
+    "Crouch_Walk": {
+      "addedEdgeMetres": 0.3097700075965532,
+      "seconds": 0.3333333333333333,
+      "face": 9889
+    },
+    "Prone_Idle": {
+      "addedEdgeMetres": 0.37792362312903405,
+      "seconds": 0.171875,
+      "face": 9889
+    },
+    "Prone_Crawl": {
+      "addedEdgeMetres": 0.4321851440636101,
+      "seconds": 0.2994791666666667,
+      "face": 9889
+    },
+    "Stand_To_Crouch": {
+      "addedEdgeMetres": 0.27633593042056936,
+      "seconds": 0.36666666666666664,
+      "face": 9889
+    },
+    "Crouch_To_Stand": {
+      "addedEdgeMetres": 0.27633588400791514,
+      "seconds": 0.0,
+      "face": 9889
+    },
+    "Crouch_To_Prone": {
+      "addedEdgeMetres": 0.37792365096023284,
+      "seconds": 0.6,
+      "face": 9889
+    },
+    "Prone_To_Crouch": {
+      "addedEdgeMetres": 0.37792366931741206,
+      "seconds": 0.0,
+      "face": 9889
+    },
+    "Stand_To_Prone": {
+      "addedEdgeMetres": 0.3779236955014736,
+      "seconds": 0.8666666666666667,
+      "face": 9889
+    },
+    "Prone_To_Stand": {
+      "addedEdgeMetres": 0.37792366931741206,
+      "seconds": 0.0,
+      "face": 9889
+    }
+  },
+  "supports": {
+    "Walk": {
+      "Left": {
+        "planarDriftMetres": 0.0011437732947651659,
+        "verticalRangeMetres": [
+          0.0050039514899253845,
+          0.0065957531332969666
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.0050039514899253845,
+          0.0065957531332969666
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.0011373713793207843,
+        "verticalRangeMetres": [
+          0.005003921687602997,
+          0.0066217705607414246
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005003921687602997,
+          0.0066217705607414246
+        ]
+      }
+    },
+    "Run": {
+      "Left": {
+        "planarDriftMetres": 0.002986365345106215,
+        "verticalRangeMetres": [
+          0.005003027617931366,
+          0.014628656208515167
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005003027617931366,
+          0.014628656208515167
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.002495617031769151,
+        "verticalRangeMetres": [
+          0.0050043389201164246,
+          0.014582477509975433
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.0050043389201164246,
+          0.014582477509975433
+        ]
+      }
+    },
+    "Prone_Crawl": {
+      "Left": {
+        "planarDriftMetres": 0.4149795716441959,
+        "verticalRangeMetres": [
+          0.14024846255779266,
+          0.22944389283657074
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.11474359035491943,
+          0.2014445662498474
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.41497644765257635,
+        "verticalRangeMetres": [
+          0.13538441061973572,
+          0.21336409449577332
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.10898500680923462,
+          0.18538641929626465
+        ]
+      }
+    }
+  }
+}

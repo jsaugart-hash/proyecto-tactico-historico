@@ -7,8 +7,11 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[2]
 team = sys.argv[sys.argv.index('--') + 1]
-revision = '--v161' in sys.argv
-evidence = 'V01.6.1' if revision else 'V01.6'
+v162 = '--v162' in sys.argv
+revision = '--v161' in sys.argv or v162
+evidence = 'V01.6.2' if v162 else 'V01.6.1' if revision else 'V01.6'
+suffix = '-v0162' if v162 else '-v0161' if revision else '-v016'
+sys.path.insert(0,str(Path(__file__).parent))
 source_names = {'comuneros': 'd0909773d6b24b65', 'realistas': 'e5c9c98201f44eac'}
 source = root / 'assets-blender/characters/sources/V01.6' / (source_names[team] + '.glb')
 bpy.ops.wm.open_mainfile(filepath=str(root / 'assets-blender/characters' / (team + '-v0151.blend')))
@@ -28,12 +31,14 @@ def smooth(lo, hi, value):
     return t*t*(3-2*t)
 
 matrices = {}
+hands = {}
 for side, sign in [('Left', -1), ('Right', 1)]:
     # Landmarks measured on the orthographic source sheets in metres.
     shoulder = Vector((sign*.186, .006, 1.43))
     elbow = Vector((sign*.325, .002, 1.17))
     wrist = Vector((sign*.393, -.041, .978 if team == 'comuneros' else 1.012))
     fingertips = Vector((sign*.429, -.06, .793 if team == 'comuneros' else .818))
+    hands[side] = (wrist,fingertips)
     for label, start, end in zip(['UpperArm', 'Forearm', 'Hand'],
                                  [shoulder, elbow, wrist], [elbow, wrist, fingertips]):
         name = label + '_' + side
@@ -46,9 +51,13 @@ groups = {bone.name:mesh.vertex_groups.new(name=bone.name)
           for bone in rig.data.bones if not bone.name.startswith('Socket')}
 identity = Matrix.Identity(4)
 maximum_error = 0.0
+points = [Vector((v.co.x*scale,v.co.y*scale,(v.co.z-low)*scale)) for v in mesh.data.vertices]
+if v162:
+    from fierro_skin_v162 import classify,curled_point
+    rigid,sleeves = classify(mesh.data,points)
+curled = {}
 for vertex in mesh.data.vertices:
-    x,y,z = vertex.co * scale
-    z -= low*scale
+    x,y,z = points[vertex.index]
     width = abs(x)
     side = 'Left' if x < 0 else 'Right'
     # Separate the flared sleeves from the trunk by a height-dependent seam.
@@ -58,6 +67,13 @@ for vertex in mesh.data.vertices:
     # The bag sits in front of the hip, clear of the sleeve.
     if z < 1.12 and width < .264 and y < -.066:
         arm = 0
+    if v162 and z < 1.20:
+        # The sleeve and torso are topologically distinct below the armhole.
+        # Keep the seam transition continuous at its upper boundary.
+        arm = (1-smooth(1.13,1.20,z))*float(sleeves[vertex.index])+smooth(1.13,1.20,z)*arm
+    if v162 and z >= 1.20:
+        # Keep low cape folds attached to the chest rather than to the elbow.
+        arm *= 1-.40*(1-smooth(.10,.19,abs(y)))
     neck = smooth(1.50, 1.59,z)
     torso = smooth(.97,1.14,z)
     legs = 1-smooth(.86,.99,z)
@@ -76,7 +92,7 @@ for vertex in mesh.data.vertices:
         'Forearm_'+side: arm*(1-wrist)*elbow,
         'Hand_'+side: arm*wrist,
     }
-    if revision:
+    if revision and not v162:
         # Keep the front/side leather bag on the pelvis, with a smooth boundary
         # on adjacent cloth. Taper hip-to-thigh transfer near the outer hem.
         bag_side = -1 if team == 'comuneros' else 1
@@ -86,6 +102,8 @@ for vertex in mesh.data.vertices:
         for key in weights:
             weights[key] *= 1-bag
         weights['Hips'] += bag
+    if v162 and rigid[vertex.index]:
+        weights = {rigid[vertex.index]:1.0}
     weights = sorted(((w,name) for name,w in weights.items() if w > .0001), reverse=True)[:4]
     total = sum(w for w,_ in weights)
     blend = Matrix(((0,0,0,0),)*4)
@@ -95,9 +113,30 @@ for vertex in mesh.data.vertices:
         groups[name].add([vertex.index],weight,'REPLACE')
     original = Vector((x,y,z))
     vertex.co = blend.inverted() @ original
+    if v162 and sleeves[vertex.index] and z < 1.08 and any(name.startswith('Hand_') for _,name in weights):
+        curled[vertex.index] = blend.inverted() @ curled_point(original,*hands[side])
     maximum_error = max(maximum_error,(blend @ vertex.co-original).length)
 
 mesh.data.update()
+if v162:
+    mesh.shape_key_add(name='Basis')
+    shape = mesh.shape_key_add(name='Dedos_Carrera')
+    for index,position in curled.items():
+        shape.data[index].co = position
+    # Match the armature NLA track name so glTF merges the morph into Run.
+    shape.value = 0
+    run = next(t for t in rig.animation_data.nla_tracks if t.name=='Run').strips[0].action
+    for frame in run.frame_range:
+        shape.value = .78
+        shape.keyframe_insert('value',frame=frame)
+    shapes = mesh.data.shape_keys.animation_data
+    action = shapes.action
+    shapes.action = None
+    track = shapes.nla_tracks.new()
+    track.name = 'Run'
+    track.strips.new('Run',round(run.frame_range[0]),action)
+    track.mute = True
+    shape.value = 0
 mesh.parent = rig
 modifier = mesh.modifiers.new('Villalar rig', 'ARMATURE')
 modifier.object = rig
@@ -145,7 +184,7 @@ motion = None
 if revision:
     sys.path.insert(0,str(Path(__file__).parent))
     from fierro_motion_v161 import bake
-    motion = bake(rig,scene,matrices)
+    motion = bake(rig,scene,matrices,v162=v162)
 def minimum_at(frame):
     whole = int(frame)
     scene.frame_set(whole,subframe=frame-whole)
@@ -193,6 +232,6 @@ out = root / 'docs/evidence'/evidence
 out.mkdir(parents=True,exist_ok=True)
 (out / (team+'-deformacion.json')).write_text(json.dumps({
     'bindFitResidualMetres':maximum_error,'clips':audit,'motion':motion},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets-blender/characters'/(team+('-v0161.blend' if revision else '-v016.blend'))),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets-blender/characters'/(team+suffix+'.blend')),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(root/'client/public/assets/villalar'/(team+'.glb')),
                           export_animation_mode='NLA_TRACKS')

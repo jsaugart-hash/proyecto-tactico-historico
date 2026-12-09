@@ -16,7 +16,35 @@ for(const [row,team] of ['comuneros','realistas'].entries()){
   const mixer=new T.AnimationMixer(model.scene);actors.push({team,model,mixer,group});
  }
 }
-window.review={actors,renderer,scene,camera,pose(name,time){for(const a of actors){a.mixer.stopAllAction();const clip=a.model.animations.find(c=>c.name===name);if(!clip)throw Error(name);a.mixer.clipAction(clip).play();a.mixer.setTime(time);a.model.scene.updateMatrixWorld(true);}renderer.render(scene,camera);},audit(){
+const grid = new T.GridHelper(16,64,0x899387,0x515e53);
+grid.visible=false;
+scene.add(grid);
+const skeletons=actors.map(actor=>{
+ const skeleton=new T.SkeletonHelper(actor.model.scene);
+ skeleton.visible=false;
+ scene.add(skeleton);
+ return skeleton;
+});
+const markerGeometry=new T.SphereGeometry(.023,8,6);
+const markerMaterial=new T.MeshBasicMaterial({color:0xffc963,depthTest:false});
+const markers=actors.flatMap(actor=>['Left','Right'].flatMap(side=>['Foot','Hand'].map(part=>{
+ const marker=new T.Mesh(markerGeometry,markerMaterial);
+ marker.visible=false;
+ scene.add(marker);
+ return {actor,marker,bone:actor.model.scene.getObjectByName(part+'_'+side),
+         local:part==='Hand'?new T.Vector3(0,.069,0):null};
+})));
+function guides(showGrid,showRig){
+ grid.visible=showGrid;
+ skeletons.forEach((s,i)=>s.visible=showRig&&actors[i].group.visible);
+ for(const {actor,bone,marker,local} of markers){
+  marker.visible=Boolean(showRig&&bone&&actor.group.visible);
+  if(!marker.visible)continue;
+  if(local)bone.localToWorld(marker.position.copy(local));
+  else bone.getWorldPosition(marker.position).y-=.12;
+ }
+}
+window.review={actors,renderer,scene,camera,showGrid:false,showRig:false,pose(name,time){for(const a of actors){a.mixer.stopAllAction();const clip=a.model.animations.find(c=>c.name===name);if(!clip)throw Error(name);a.mixer.clipAction(clip).play();a.mixer.setTime(time);a.model.scene.updateMatrixWorld(true);}guides(this.showGrid,this.showRig);renderer.render(scene,camera);},audit(){
  const result=[];
  for(const a of actors.filter((_,i)=>i%3===0))for(const clip of a.model.animations){
   const points=[];for(const fraction of [0,.25,.5,.75,.99]){
@@ -46,6 +74,12 @@ if(new URLSearchParams(location.search).has('inspect')){
  }
  choose.addEventListener('change',reset);
  seek.addEventListener('input',sample);
+ for(const [key,text] of [['showGrid','Cuadrícula 25 cm'],['showRig','Esqueleto y apoyos']]){
+  const label=document.createElement('label');
+  const box=document.createElement('input');box.type='checkbox';
+  box.addEventListener('change',()=>{window.review[key]=box.checked;sample();});
+  label.append(box,text);panel.append(label);
+ }
  panel.append(choose,seek,time);document.body.append(panel);
  reset();
 }

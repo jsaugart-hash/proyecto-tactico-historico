@@ -1,0 +1,5 @@
+Auditoría de estiramiento y apoyos comuneros False {'addedEdgeMetres': 4.891502148468563e-08, 'seconds': np.float64(0.10416666666666667), 'face': 8305} {'addedEdgeMetres': 2.0359091794375228e-08, 'seconds': np.float64(0.0), 'face': 8310}
+Blender 4.3.2
+Read blend: "/workspace/proyecto-tactico-historico/assets-blender/characters/comuneros-v0162.blend"
+
+Blender quit

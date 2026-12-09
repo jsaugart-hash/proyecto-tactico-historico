@@ -1,0 +1,170 @@
+{
+  "faces": [
+    9889,
+    9890,
+    9893
+  ],
+  "vertices": {
+    "1294": {
+      "Hips": 0.9149364829063416,
+      "Thigh_Right": 0.08506350219249725
+    },
+    "3479": {
+      "Hips": 0.9212162494659424,
+      "Thigh_Right": 0.07878376543521881
+    },
+    "3480": {
+      "Hips": 0.9149364829063416,
+      "Thigh_Right": 0.08506350219249725
+    },
+    "9827": {
+      "Hips": 0.8948962688446045,
+      "Thigh_Right": 0.1051037386059761
+    },
+    "9928": {
+      "Hips": 0.9212162494659424,
+      "Thigh_Right": 0.07878376543521881
+    }
+  },
+  "clips": {
+    "Idle_Stand": {
+      "addedEdgeMetres": 1.123299035798303e-05,
+      "seconds": 1.5,
+      "face": 9889
+    },
+    "Walk": {
+      "addedEdgeMetres": 0.00023473935403918109,
+      "seconds": 0.265625,
+      "face": 9889
+    },
+    "Run": {
+      "addedEdgeMetres": 0.00020349792479373158,
+      "seconds": 0.13333333333333333,
+      "face": 9889
+    },
+    "Crouch_Idle": {
+      "addedEdgeMetres": 0.00013805779223116654,
+      "seconds": 0.0,
+      "face": 9889
+    },
+    "Crouch_Walk": {
+      "addedEdgeMetres": 0.0001508135136967688,
+      "seconds": 0.03125,
+      "face": 9889
+    },
+    "Prone_Idle": {
+      "addedEdgeMetres": 0.0014661813594221626,
+      "seconds": 0.0,
+      "face": 9889
+    },
+    "Prone_Crawl": {
+      "addedEdgeMetres": 0.0016073488731185512,
+      "seconds": 0.234375,
+      "face": 9889
+    },
+    "Stand_To_Crouch": {
+      "addedEdgeMetres": 0.0001641501513520091,
+      "seconds": 0.16614583333333333,
+      "face": 9889
+    },
+    "Crouch_To_Stand": {
+      "addedEdgeMetres": 0.0001641501513520091,
+      "seconds": 0.20052083333333334,
+      "face": 9889
+    },
+    "Crouch_To_Prone": {
+      "addedEdgeMetres": 0.0014660161022819855,
+      "seconds": 0.6,
+      "face": 9889
+    },
+    "Prone_To_Crouch": {
+      "addedEdgeMetres": 0.0014660161022819855,
+      "seconds": 0.0,
+      "face": 9889
+    },
+    "Stand_To_Prone": {
+      "addedEdgeMetres": 0.0014660161022819855,
+      "seconds": 0.8666666666666667,
+      "face": 9889
+    },
+    "Prone_To_Stand": {
+      "addedEdgeMetres": 0.0014660161022819855,
+      "seconds": 0.0,
+      "face": 9889
+    }
+  },
+  "supports": {
+    "Walk": {
+      "Left": {
+        "planarDriftMetres": 0.0016529167741218046,
+        "verticalRangeMetres": [
+          0.005004875361919403,
+          0.0073219165205955505
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005004875361919403,
+          0.0073219165205955505
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.0016147722001470962,
+        "verticalRangeMetres": [
+          0.005004875361919403,
+          0.007357113063335419
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005004875361919403,
+          0.007357113063335419
+        ]
+      }
+    },
+    "Run": {
+      "Left": {
+        "planarDriftMetres": 0.0030691582299691217,
+        "verticalRangeMetres": [
+          0.005008377134799957,
+          0.014276303350925446
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005008377134799957,
+          0.014276303350925446
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.002505466591282504,
+        "verticalRangeMetres": [
+          0.005011804401874542,
+          0.014284051954746246
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005011804401874542,
+          0.014284051954746246
+        ]
+      }
+    },
+    "Prone_Crawl": {
+      "Left": {
+        "planarDriftMetres": 0.007327168790049008,
+        "verticalRangeMetres": [
+          0.03515707328915596,
+          0.037748292088508606
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.009464025497436523,
+          0.012091398239135742
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.008157170801139388,
+        "verticalRangeMetres": [
+          0.035107433795928955,
+          0.041388630867004395
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.00942450761795044,
+          0.015707969665527344
+        ]
+      }
+    }
+  }
+}

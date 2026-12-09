@@ -1,0 +1,161 @@
+{
+  "faces": [
+    8305,
+    8310
+  ],
+  "vertices": {
+    "2848": {
+      "Hips": 1.0
+    },
+    "9205": {
+      "Hips": 1.0
+    },
+    "9206": {
+      "Hips": 1.0
+    },
+    "9207": {
+      "Hips": 1.0
+    }
+  },
+  "clips": {
+    "Idle_Stand": {
+      "addedEdgeMetres": 5.3033950137698627e-08,
+      "seconds": 1.171875,
+      "face": 8305
+    },
+    "Walk": {
+      "addedEdgeMetres": 5.682832280098915e-08,
+      "seconds": 0.953125,
+      "face": 8305
+    },
+    "Run": {
+      "addedEdgeMetres": 4.891502148468563e-08,
+      "seconds": 0.10416666666666667,
+      "face": 8305
+    },
+    "Crouch_Idle": {
+      "addedEdgeMetres": 2.157661040114167e-08,
+      "seconds": 0.0,
+      "face": 8310
+    },
+    "Crouch_Walk": {
+      "addedEdgeMetres": 2.157661040114167e-08,
+      "seconds": 0.0,
+      "face": 8310
+    },
+    "Prone_Idle": {
+      "addedEdgeMetres": 2.0359091794375228e-08,
+      "seconds": 0.0,
+      "face": 8310
+    },
+    "Prone_Crawl": {
+      "addedEdgeMetres": 2.0359091794375228e-08,
+      "seconds": 0.0,
+      "face": 8310
+    },
+    "Stand_To_Crouch": {
+      "addedEdgeMetres": 6.394135247320132e-08,
+      "seconds": 0.26067708333333334,
+      "face": 8305
+    },
+    "Crouch_To_Stand": {
+      "addedEdgeMetres": 6.394135247320132e-08,
+      "seconds": 0.10598958333333333,
+      "face": 8305
+    },
+    "Crouch_To_Prone": {
+      "addedEdgeMetres": 8.15586089809861e-08,
+      "seconds": 0.4078125,
+      "face": 8305
+    },
+    "Prone_To_Crouch": {
+      "addedEdgeMetres": 8.657401008582699e-08,
+      "seconds": 0.3796875,
+      "face": 8305
+    },
+    "Stand_To_Prone": {
+      "addedEdgeMetres": 1.0421776079974632e-07,
+      "seconds": 0.6770833333333334,
+      "face": 8305
+    },
+    "Prone_To_Stand": {
+      "addedEdgeMetres": 9.494264397585939e-08,
+      "seconds": 0.14895833333333333,
+      "face": 8305
+    }
+  },
+  "supports": {
+    "Walk": {
+      "Left": {
+        "planarDriftMetres": 0.0016529167741218046,
+        "verticalRangeMetres": [
+          0.005004458129405975,
+          0.0073058828711509705
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005004458129405975,
+          0.0073058828711509705
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.0016147722001470962,
+        "verticalRangeMetres": [
+          0.005003772675991058,
+          0.007349483668804169
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005003772675991058,
+          0.007349483668804169
+        ]
+      }
+    },
+    "Run": {
+      "Left": {
+        "planarDriftMetres": 0.0030691582299691217,
+        "verticalRangeMetres": [
+          0.005000747740268707,
+          0.014253713190555573
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005000747740268707,
+          0.014253713190555573
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.002505466591282504,
+        "verticalRangeMetres": [
+          0.005001671612262726,
+          0.014267601072788239
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005001671612262726,
+          0.014267601072788239
+        ]
+      }
+    },
+    "Prone_Crawl": {
+      "Left": {
+        "planarDriftMetres": 0.007327062416690872,
+        "verticalRangeMetres": [
+          0.03515314683318138,
+          0.037692148238420486
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.005005002021789551,
+          0.007564187049865723
+        ]
+      },
+      "Right": {
+        "planarDriftMetres": 0.008159600829209072,
+        "verticalRangeMetres": [
+          0.03696102648973465,
+          0.04140256717801094
+        ],
+        "lowerSurfaceRangeMetres": [
+          0.00589907169342041,
+          0.010347485542297363
+        ]
+      }
+    }
+  }
+}

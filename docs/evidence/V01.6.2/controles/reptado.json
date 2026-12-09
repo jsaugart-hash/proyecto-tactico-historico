@@ -1,0 +1,268 @@
+{
+  "chromium": "156.0.8078.79",
+  "result": {
+    "standing": [
+      {
+        "forward": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1148.383056640625,
+          "y": 0,
+          "z": -1430.2178955078125,
+          "rotY": -2.7615926265716553,
+          "stance": 0,
+          "moving": false,
+          "ack": 8,
+          "isBot": false
+        },
+        "turned": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1148.843017578125,
+          "y": 0,
+          "z": -1430.88623046875,
+          "rotY": 1.950796365737915,
+          "stance": 0,
+          "moving": false,
+          "ack": 16,
+          "isBot": false
+        },
+        "stopped": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149.2608642578125,
+          "y": 0,
+          "z": -1431.0531005859375,
+          "rotY": 1.950796365737915,
+          "stance": 0,
+          "moving": false,
+          "ack": 19,
+          "isBot": false
+        }
+      },
+      {
+        "forward": {
+          "team": "realistas",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1151.2830810546875,
+          "y": 0,
+          "z": -1430.2178955078125,
+          "rotY": -2.7615926265716553,
+          "stance": 0,
+          "moving": false,
+          "ack": 8,
+          "isBot": false
+        },
+        "turned": {
+          "team": "realistas",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1151.5340576171875,
+          "y": 0,
+          "z": -1430.802734375,
+          "rotY": 1.950796365737915,
+          "stance": 0,
+          "moving": false,
+          "ack": 15,
+          "isBot": false
+        },
+        "stopped": {
+          "team": "realistas",
+          "alive": true,
+          "health": 60,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1151.9520263671875,
+          "y": 0,
+          "z": -1430.9696044921875,
+          "rotY": 1.950796365737915,
+          "stance": 0,
+          "moving": false,
+          "ack": 19,
+          "isBot": false
+        }
+      }
+    ],
+    "crawl": {
+      "comuneros": {
+        "id": "lxSKCz_VE",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 295148,
+          "phase": "search",
+          "startAt": 294192,
+          "bellAt": 299192,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "ground",
+          "letter": {
+            "x": 1150,
+            "z": -1430
+          },
+          "winner": "",
+          "ending": "",
+          "notice": "La carta está en el camino",
+          "round": 3,
+          "entities": {
+            "lxSKCz_VE": {
+              "team": "comuneros",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1149.1866455078125,
+              "y": 0,
+              "z": -1431.0234375,
+              "rotY": -1.1907963752746582,
+              "stance": 2,
+              "moving": false,
+              "ack": 40,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "foliageCutaway": {
+          "enabled": true,
+          "center": [
+            1149.11227791612,
+            0.35,
+            -1430.9937533108314
+          ],
+          "radius": 0.8
+        },
+        "frame": 136,
+        "fps": 1.892031763874436,
+        "drawCalls": 37,
+        "triangles": 47652,
+        "geometries": 45,
+        "textures": 26,
+        "jsHeapBytes": 111305111,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Prone_Crawl",
+          "time": 0.26,
+          "chestY": -0.9999965289775838,
+          "hipsHeight": 0.2419943443753279,
+          "rootPitch": 0
+        },
+        "remotes": {
+          "MhhJCwNZk": {
+            "clip": "Prone_Idle",
+            "time": 1.2999999999999998,
+            "chestY": -0.9999969168771397,
+            "hipsHeight": 0.2651161551475525,
+            "rootPitch": 0
+          }
+        }
+      },
+      "realistas": {
+        "id": "MhhJCwNZk",
+        "state": {
+          "version": 1,
+          "eraId": "medieval",
+          "tick": 295176,
+          "phase": "search",
+          "startAt": 294192,
+          "bellAt": 299192,
+          "chooseBy": 0,
+          "nextAt": 0,
+          "stage": 0,
+          "radius": 0,
+          "nextRadius": 0,
+          "destination": "",
+          "firstDelivery": "",
+          "letterStatus": "ground",
+          "letter": {
+            "x": 1150,
+            "z": -1430
+          },
+          "winner": "",
+          "ending": "",
+          "notice": "La carta está en el camino",
+          "round": 3,
+          "entities": {
+            "MhhJCwNZk": {
+              "team": "realistas",
+              "alive": true,
+              "health": 60,
+              "resistance": 100,
+              "cure": false,
+              "carrying": false,
+              "x": 1152.0262451171875,
+              "y": 0,
+              "z": -1430.999267578125,
+              "rotY": 1.950796365737915,
+              "stance": 2,
+              "moving": false,
+              "ack": 41,
+              "isBot": false
+            }
+          }
+        },
+        "camera": {
+          "yaw": 0.38,
+          "span": 16
+        },
+        "foliageCutaway": {
+          "enabled": true,
+          "center": [
+            1152.10061270888,
+            0.35,
+            -1431.0289517672936
+          ],
+          "radius": 0.8
+        },
+        "frame": 89,
+        "fps": 1.422916306940634,
+        "drawCalls": 43,
+        "triangles": 31933,
+        "geometries": 52,
+        "textures": 25,
+        "jsHeapBytes": 109879284,
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "local": {
+          "clip": "Prone_Crawl",
+          "time": 0.023333325386047377,
+          "chestY": -0.9999969168771407,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        },
+        "remotes": {}
+      }
+    }
+  },
+  "snapshots": []
+}

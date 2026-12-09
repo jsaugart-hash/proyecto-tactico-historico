@@ -1,0 +1,124 @@
+{
+  "bindFitResidualMetres": 2.407356265396403e-07,
+  "clips": {
+    "Idle_Stand": {
+      "samples": 241,
+      "groundMin": 0.004999966826289892,
+      "maxCorrection": 0.007873717341572047
+    },
+    "Walk": {
+      "samples": 121,
+      "groundMin": 0.004999932367354631,
+      "maxCorrection": 0.0073484332486987115
+    },
+    "Run": {
+      "samples": 65,
+      "groundMin": 0.004999921191483736,
+      "maxCorrection": 0.014267053566873075
+    },
+    "Crouch_Idle": {
+      "samples": 241,
+      "groundMin": 0.0049999775364995,
+      "maxCorrection": 0.005116678478661925
+    },
+    "Crouch_Walk": {
+      "samples": 41,
+      "groundMin": 0.004999964032322168,
+      "maxCorrection": 0.007733746077865362
+    },
+    "Prone_Idle": {
+      "samples": 241,
+      "groundMin": 0.02093648910522461,
+      "maxCorrection": 0
+    },
+    "Prone_Crawl": {
+      "samples": 41,
+      "groundMin": 0.005000114440917969,
+      "maxCorrection": 0.0051079440116882325
+    },
+    "Stand_To_Crouch": {
+      "samples": 45,
+      "groundMin": 0.004999928642064333,
+      "maxCorrection": 0.0028163610212504865
+    },
+    "Crouch_To_Stand": {
+      "samples": 45,
+      "groundMin": 0.004999939352273941,
+      "maxCorrection": 0.0028166483342647554
+    },
+    "Crouch_To_Prone": {
+      "samples": 73,
+      "groundMin": 0.005000032484531403,
+      "maxCorrection": 0.005866614282131195
+    },
+    "Prone_To_Crouch": {
+      "samples": 73,
+      "groundMin": 0.005000002682209015,
+      "maxCorrection": 0.0058662864565849305
+    },
+    "Stand_To_Prone": {
+      "samples": 105,
+      "groundMin": 0.005000010132789612,
+      "maxCorrection": 0.008246769309043885
+    },
+    "Prone_To_Stand": {
+      "samples": 105,
+      "groundMin": 0.004999990109354258,
+      "maxCorrection": 0.008246784210205079
+    }
+  },
+  "motion": {
+    "Idle_Stand": {
+      "kneeMinDegrees": 8.478155868612271,
+      "kneeMaxDegrees": 8.47817892050072
+    },
+    "Walk": {
+      "kneeMinDegrees": 9.802651638309158,
+      "kneeMaxDegrees": 78.05311372153376
+    },
+    "Run": {
+      "kneeMinDegrees": 9.802009600527176,
+      "kneeMaxDegrees": 94.24613986617834
+    },
+    "Crouch_Idle": {
+      "kneeMinDegrees": 124.91496648491038,
+      "kneeMaxDegrees": 130.12590904800987
+    },
+    "Crouch_Walk": {
+      "kneeMinDegrees": 106.03960210979675,
+      "kneeMaxDegrees": 129.07013938724432
+    },
+    "Prone_Idle": {
+      "kneeMinDegrees": 10.135779600924543,
+      "kneeMaxDegrees": 10.135779600924543
+    },
+    "Prone_Crawl": {
+      "kneeMinDegrees": 13.597497057205425,
+      "kneeMaxDegrees": 58.17799406703785
+    },
+    "Stand_To_Crouch": {
+      "kneeMinDegrees": 8.478063661058476,
+      "kneeMaxDegrees": 124.91506210755875
+    },
+    "Crouch_To_Stand": {
+      "kneeMinDegrees": 8.478063661058476,
+      "kneeMaxDegrees": 124.91506210755875
+    },
+    "Crouch_To_Prone": {
+      "kneeMinDegrees": 10.135604577327062,
+      "kneeMaxDegrees": 124.91506210755875
+    },
+    "Prone_To_Crouch": {
+      "kneeMinDegrees": 10.135604577327062,
+      "kneeMaxDegrees": 124.91506210755875
+    },
+    "Stand_To_Prone": {
+      "kneeMinDegrees": 8.478063661058476,
+      "kneeMaxDegrees": 124.91506210755875
+    },
+    "Prone_To_Stand": {
+      "kneeMinDegrees": 8.478063661058476,
+      "kneeMaxDegrees": 124.91506210755875
+    }
+  }
+}

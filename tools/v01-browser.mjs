@@ -224,8 +224,36 @@ async function art(run) {
   return {before,after,hiddenCarrier,touchEmulation:true};
 }
 
+async function standingInput(page) {
+  const actor = async () => {
+    const snapshot = await read(page);
+    return snapshot.state.entities[snapshot.id];
+  };
+  const walk = async (key) => {
+    const start = await actor();
+    await page.keyboard.down(key);
+    try {
+      await wait(page,({x,z})=>{
+        const state = window.v01.snapshot();
+        const current = state.state.entities[state.id];
+        return state.local.clip==='Run' && Math.hypot(current.x-x,current.z-z)>.18;
+      },start);
+      return await actor();
+    } finally {
+      await page.keyboard.up(key);
+      await wait(page,()=>window.v01.snapshot().local.clip==='Idle_Stand');
+    }
+  };
+  const forward = await walk('w');
+  const turned = await walk('d');
+  assert.ok(Math.abs(Math.sin(forward.rotY-turned.rotY))>.6);
+  return {forward,turned,stopped:await actor()};
+}
+
 async function crawl(run) {
   const {pages,c,r}=run;
+  const standing = process.env.V01_VALIDATE_STANDING==='1'
+    ? await Promise.all([standingInput(c),standingInput(r)]) : undefined;
   await Promise.all([c.locator('[data-stance="2"]').click(),r.locator('[data-stance="2"]').tap()]);
   await Promise.all([selfIs(c,'stance',2),selfIs(r,'stance',2)]);
   for(const page of [c,r]) await wait(page,()=>window.v01.snapshot().local?.clip==='Prone_Idle');
@@ -250,7 +278,7 @@ async function crawl(run) {
     await wait(page,()=>window.v01.snapshot().local?.clip==='Prone_Idle');
     await selfIs(page,'stance',2);
   }));
-  return seen;
+  return standing?{standing,crawl:seen}:seen;
 }
 
 try {

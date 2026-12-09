@@ -7,9 +7,10 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = '--v161' in sys.argv
-OUT = ROOT / 'docs/evidence' / ('V01.6.1' if REVISION else 'V01.6')
-REF = ('490081e1be0bf866dfedac43f9621b6a30d72d4b' if REVISION
+V162 = '--v162' in sys.argv
+REVISION = '--v161' in sys.argv or V162
+OUT = ROOT / 'docs/evidence' / ('V01.6.2' if V162 else 'V01.6.1' if REVISION else 'V01.6')
+REF = ('1763be602d929665ed29c2a2b5bf8e22411e20e7' if V162 else '490081e1be0bf866dfedac43f9621b6a30d72d4b' if REVISION
        else '6cb48a3b268b47871a264d4b23612133d8001048')
 
 def model(blob):
@@ -63,6 +64,15 @@ for team, stem in [('comuneros','d0909773d6b24b65'),('realistas','e5c9c98201f44e
     final = (ROOT/path).read_bytes()
     a,b = model(baseline),model(final)
     assert clips(a) == clips(b) and len(clips(b)) == 13
+    if V162:
+        run = next(item for item in b['animations'] if item['name'] == 'Run')
+        curl = next(c for c in run['channels'] if c['target']['path'] == 'weights')
+        sample = b['accessors'][run['samplers'][curl['sampler']]['output']]
+        assert sample['type'] == 'SCALAR' and sample['componentType'] == 5126
+        offset = sample.get('byteOffset', 0)
+        data = view_bytes(final,b,sample['bufferView'])
+        weights = struct.unpack_from(f"<{sample['count']}f",data,offset)
+        assert .7 < max(weights) < 1, 'Run debe activar la flexión de dedos'
     assert joints(a) == joints(b)
     assert inverse_bind_bytes(baseline,a) == inverse_bind_bytes(final,b)
     assert len(b['images']) == 3 and image_hashes(source) == image_hashes(final)

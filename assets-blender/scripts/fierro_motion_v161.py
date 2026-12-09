@@ -57,7 +57,25 @@ def align_palm(bones, side, local_normal, desired):
     hand.matrix = Matrix.Translation(hand.head) @ (turn @ orientation).to_matrix().to_4x4()
     bpy.context.view_layer.update()
 
-def bake(rig, scene, bind_matrices):
+def plant_hand(bones, side, sign, phase, seconds):
+    upper, fore, hand = (bones[f'{part}_{side}'] for part in ('UpperArm','Forearm','Hand'))
+    y,lift,_ = gait(phase,seconds,1.6,.48,.082)
+    target = Vector((sign*.245,-.57+y,.039+lift))
+    origin = upper.head.copy()
+    delta = target-origin
+    axis = delta.normalized()
+    a,b = upper.bone.length,fore.bone.length
+    span = min(delta.length,a+b-.004)
+    along = (span*span+a*a-b*b)/(2*span)
+    outward = Vector((sign,0,-.20))
+    pole = (outward-axis*outward.dot(axis)).normalized()
+    elbow = origin+axis*along+pole*sqrt(max(0,a*a-along*along))
+    flat = Quaternion(X,pi/2)
+    aim(upper,elbow-origin,flat @ upper.bone.matrix_local.to_quaternion())
+    aim(fore,origin+axis*span-fore.head,flat @ fore.bone.matrix_local.to_quaternion())
+    aim(hand,Vector((0,-1,-.04)),flat @ hand.bone.matrix_local.to_quaternion())
+
+def bake(rig, scene, bind_matrices, v162=False):
     bones = rig.pose.bones
     result = {}
     local_normals = {side:(bind_matrices[f'Hand_{side}'] @
@@ -71,6 +89,8 @@ def bake(rig, scene, bind_matrices):
         'Run': (4.5,.32,.239,.803,.055),
         'Crouch_Walk': (2.9,.45,.10,.548,.012),
     }
+    if v162:
+        parameters.update({'Walk':(1.4,.57,.086,.820,.014),'Run':(4.5,.32,.172,.812,.047)})
     for track in rig.animation_data.nla_tracks:
         name = track.name
         action = track.strips[0].action
@@ -110,6 +130,19 @@ def bake(rig, scene, bind_matrices):
                     ):
                         bone = bones[f'{part}_{side}']
                         aim(bone,Vector(direction),flat @ bone.bone.matrix_local.to_quaternion())
+                    if v162:
+                        plant_hand(bones,side,sign,(phase+(0 if sign < 0 else .5)) % 1,
+                                   (end-start)/scene.render.fps)
+                if v162 and name == 'Run':
+                    p = (phase+(0 if sign < 0 else .5)) % 1
+                    # Opposite leg forward during the forward arm swing.
+                    swing = cos(2*pi*(p-.16))
+                    for part,direction in (
+                        ('UpperArm',(sign*.15,.54*swing,-.86)),
+                        ('Forearm',(sign*.055,-.76,-.38+.28*swing)),
+                    ):
+                        bone = bones[f'{part}_{side}']
+                        aim(bone,Vector(direction),bone.bone.matrix_local.to_quaternion())
                 if '_To_' in name:
                     source,target = name.split('_To_')
                     eased = phase*phase*(3-2*phase)
@@ -124,6 +157,8 @@ def bake(rig, scene, bind_matrices):
                 parts = ['Hand','Forearm']
                 if name in parameters:
                     parts += ['Thigh','Shin','Foot']
+                    if v162 and name == 'Run':
+                        parts.append('UpperArm')
                 elif name == 'Prone_Crawl':
                     parts = ['Thigh','Shin','UpperArm','Forearm','Hand']
                 for part in parts:
