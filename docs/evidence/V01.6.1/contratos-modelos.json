@@ -1,0 +1,130 @@
+{
+  "comuneros": {
+    "before": {
+      "size": 11017484,
+      "sha256": "f0c7a55e6b70921b2cbf370d569a53a41b205ba980ddc4df6fea93ff5ed6e5ec",
+      "triangles": 15813,
+      "materials": 1,
+      "textures": 3,
+      "primitives": 1,
+      "clips": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.0333333333333334,
+        "Run": 0.5666666666666667,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.36666666666666664,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.36666666666666664,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      }
+    },
+    "source": {
+      "size": 10516504,
+      "sha256": "974b802aef1ec3a0faf829544d240f9abc5caa4a4d370cd07c8d98f0eccab816",
+      "triangles": 15813,
+      "materials": 1,
+      "textures": 3,
+      "primitives": 1,
+      "clips": {}
+    },
+    "after": {
+      "size": 11022724,
+      "sha256": "6b847598dc80f532b27af35b739d7705ccc3191effc180dd89acc2084e1303c5",
+      "triangles": 15813,
+      "materials": 1,
+      "textures": 3,
+      "primitives": 1,
+      "clips": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.0333333333333334,
+        "Run": 0.5666666666666667,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.36666666666666664,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.36666666666666664,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      }
+    },
+    "minGround": 0.004999911412596703,
+    "originalImageSHA256": [
+      "04d62f0afe4f65c351830859787b7df400455dc38c81b2179284ead09f279123",
+      "5aab5b04287d01fb45476ccf46e0eef8f423b1054db77242f286cff57cfb8fcf",
+      "922a8a3ae31d7a2c9fb3b766b6a9f4e9d526f367ec81a127edecf309229f6d9d"
+    ],
+    "poseSamples": 1437
+  },
+  "realistas": {
+    "before": {
+      "size": 10983480,
+      "sha256": "16b05d3ff1b0cc07ad4622ed4820c41e02d95436c12b13114110b4171cde4554",
+      "triangles": 15791,
+      "materials": 1,
+      "textures": 3,
+      "primitives": 1,
+      "clips": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.0333333333333334,
+        "Run": 0.5666666666666667,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.36666666666666664,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.36666666666666664,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      }
+    },
+    "source": {
+      "size": 10494244,
+      "sha256": "2963337a55b633b4aa7001248ac0644f7a8f5ecb8de7c32cc627ddf4e7987a22",
+      "triangles": 15791,
+      "materials": 1,
+      "textures": 3,
+      "primitives": 1,
+      "clips": {}
+    },
+    "after": {
+      "size": 10988716,
+      "sha256": "f23bfefffd55e9aee7a5c4c77a7e2e329873d9782dfdd1c6824d7f80d103b3b9",
+      "triangles": 15791,
+      "materials": 1,
+      "textures": 3,
+      "primitives": 1,
+      "clips": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.0333333333333334,
+        "Run": 0.5666666666666667,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.36666666666666664,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.36666666666666664,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      }
+    },
+    "minGround": 0.004999935161322355,
+    "originalImageSHA256": [
+      "0a5b811fc629687f925f96ed31561962d6044dca6d2ed775cd6a820b6970e2f4",
+      "47ab10035815ab8fb9c66c41094317c72a8b677374f19ea201e20a74fc9054db",
+      "8e313748664926c2314192d8ecfe96e389292334044f899200d89a0ed091dc22"
+    ],
+    "poseSamples": 1437
+  }
+}

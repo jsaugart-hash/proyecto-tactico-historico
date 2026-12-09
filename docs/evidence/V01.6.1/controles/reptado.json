@@ -1,0 +1,172 @@
+{
+  "chromium": "156.0.8078.79",
+  "result": {
+    "comuneros": {
+      "id": "kvV14muAJ",
+      "state": {
+        "version": 1,
+        "eraId": "medieval",
+        "tick": 1493,
+        "phase": "search",
+        "startAt": 626,
+        "bellAt": 5626,
+        "chooseBy": 0,
+        "nextAt": 0,
+        "stage": 0,
+        "radius": 0,
+        "nextRadius": 0,
+        "destination": "",
+        "firstDelivery": "",
+        "letterStatus": "ground",
+        "letter": {
+          "x": 1150,
+          "z": -1430
+        },
+        "winner": "",
+        "ending": "",
+        "notice": "La carta está en el camino",
+        "round": 1,
+        "entities": {
+          "kvV14muAJ": {
+            "team": "comuneros",
+            "alive": true,
+            "health": 60,
+            "resistance": 100,
+            "cure": false,
+            "carrying": false,
+            "x": 1148.4757080078125,
+            "y": 0,
+            "z": -1429.7703857421875,
+            "rotY": -1.1907963752746582,
+            "stance": 2,
+            "moving": false,
+            "ack": 29,
+            "isBot": false
+          }
+        }
+      },
+      "camera": {
+        "yaw": 0.38,
+        "span": 16
+      },
+      "foliageCutaway": {
+        "enabled": true,
+        "center": [
+          1148.4014624864326,
+          0.35,
+          -1429.7407015530189
+        ],
+        "radius": 0.8
+      },
+      "frame": 104,
+      "fps": 1.6208440545414022,
+      "drawCalls": 37,
+      "triangles": 47652,
+      "geometries": 45,
+      "textures": 23,
+      "jsHeapBytes": 107902324,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "local": {
+        "clip": "Prone_Crawl",
+        "time": 0.023333325386047377,
+        "chestY": -0.9999969168771407,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remotes": {
+        "CjzPBf6QV": {
+          "clip": "Prone_Idle",
+          "time": 1.8199999999999994,
+          "chestY": -0.9999968362135789,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      }
+    },
+    "realistas": {
+      "id": "CjzPBf6QV",
+      "state": {
+        "version": 1,
+        "eraId": "medieval",
+        "tick": 1597,
+        "phase": "search",
+        "startAt": 626,
+        "bellAt": 5626,
+        "chooseBy": 0,
+        "nextAt": 0,
+        "stage": 0,
+        "radius": 0,
+        "nextRadius": 0,
+        "destination": "",
+        "firstDelivery": "",
+        "letterStatus": "ground",
+        "letter": {
+          "x": 1150,
+          "z": -1430
+        },
+        "winner": "",
+        "ending": "",
+        "notice": "La carta está en el camino",
+        "round": 1,
+        "entities": {
+          "CjzPBf6QV": {
+            "team": "realistas",
+            "alive": true,
+            "health": 60,
+            "resistance": 100,
+            "cure": false,
+            "carrying": false,
+            "x": 1151.5242919921875,
+            "y": 0,
+            "z": -1429.8297119140625,
+            "rotY": 1.950796365737915,
+            "stance": 2,
+            "moving": false,
+            "ack": 23,
+            "isBot": false
+          }
+        }
+      },
+      "camera": {
+        "yaw": 0.38,
+        "span": 16
+      },
+      "foliageCutaway": {
+        "enabled": true,
+        "center": [
+          1151.5985375135674,
+          0.35,
+          -1429.8593961032311
+        ],
+        "radius": 0.8
+      },
+      "frame": 59,
+      "fps": 0.9952598640373813,
+      "drawCalls": 46,
+      "triangles": 47760,
+      "geometries": 52,
+      "textures": 23,
+      "jsHeapBytes": 108408013,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "local": {
+        "clip": "Prone_Crawl",
+        "time": 0.023333325386047377,
+        "chestY": -0.9999969168771407,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remotes": {
+        "kvV14muAJ": {
+          "clip": "Prone_Idle",
+          "time": 0.13,
+          "chestY": -0.9999969168936257,
+          "hipsHeight": 0.26511615819618933,
+          "rootPitch": 0
+        }
+      }
+    }
+  },
+  "snapshots": []
+}

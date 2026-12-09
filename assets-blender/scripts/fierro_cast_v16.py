@@ -7,6 +7,8 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[2]
 team = sys.argv[sys.argv.index('--') + 1]
+revision = '--v161' in sys.argv
+evidence = 'V01.6.1' if revision else 'V01.6'
 source_names = {'comuneros': 'd0909773d6b24b65', 'realistas': 'e5c9c98201f44eac'}
 source = root / 'assets-blender/characters/sources/V01.6' / (source_names[team] + '.glb')
 bpy.ops.wm.open_mainfile(filepath=str(root / 'assets-blender/characters' / (team + '-v0151.blend')))
@@ -59,7 +61,7 @@ for vertex in mesh.data.vertices:
     neck = smooth(1.50, 1.59,z)
     torso = smooth(.97,1.14,z)
     legs = 1-smooth(.86,.99,z)
-    knee = smooth(.47,.59,z)
+    knee = smooth(.455,.615,z) if revision else smooth(.47,.59,z)
     ankle = smooth(.10,.19,z)
     elbow = 1-smooth(1.105,1.235,z)
     wrist = 1-smooth(.936,1.013,z) if team == 'comuneros' else 1-smooth(.97,1.044,z)
@@ -74,6 +76,16 @@ for vertex in mesh.data.vertices:
         'Forearm_'+side: arm*(1-wrist)*elbow,
         'Hand_'+side: arm*wrist,
     }
+    if revision:
+        # Keep the front/side leather bag on the pelvis, with a smooth boundary
+        # on adjacent cloth. Taper hip-to-thigh transfer near the outer hem.
+        bag_side = -1 if team == 'comuneros' else 1
+        bag = (smooth(.105,.145,x*bag_side)*(1-smooth(.238,.287,width))
+               * smooth(.811,.87,z)*(1-smooth(1.014,1.10,z))
+               * (1-smooth(-.065,-.010,y)))
+        for key in weights:
+            weights[key] *= 1-bag
+        weights['Hips'] += bag
     weights = sorted(((w,name) for name,w in weights.items() if w > .0001), reverse=True)[:4]
     total = sum(w for w,_ in weights)
     blend = Matrix(((0,0,0,0),)*4)
@@ -121,7 +133,7 @@ if '--compare' in sys.argv:
     for label in ('fuente','enlace'):
         mesh.hide_render = label == 'fuente'
         original_mesh.hide_render = label == 'enlace'
-        scene.render.filepath = str(root/'docs/evidence/V01.6'/f'{team}-{label}.png')
+        scene.render.filepath = str(root/'docs/evidence'/evidence/f'{team}-{label}.png')
         bpy.ops.render.render(write_still=True)
     sys.exit(0)
 
@@ -129,6 +141,11 @@ animation = rig.animation_data
 animation.use_nla = False
 scene = bpy.context.scene
 audit = {}
+motion = None
+if revision:
+    sys.path.insert(0,str(Path(__file__).parent))
+    from fierro_motion_v161 import bake
+    motion = bake(rig,scene,matrices)
 def minimum_at(frame):
     whole = int(frame)
     scene.frame_set(whole,subframe=frame-whole)
@@ -172,10 +189,10 @@ animation.action = None
 animation.use_nla = True
 scene.frame_set(1)
 bpy.ops.file.pack_all()
-out = root / 'docs/evidence/V01.6'
+out = root / 'docs/evidence'/evidence
 out.mkdir(parents=True,exist_ok=True)
 (out / (team+'-deformacion.json')).write_text(json.dumps({
-    'bindFitResidualMetres':maximum_error,'clips':audit},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets-blender/characters'/(team+'-v016.blend')),compress=True)
+    'bindFitResidualMetres':maximum_error,'clips':audit,'motion':motion},indent=2)+'\n')
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'assets-blender/characters'/(team+('-v0161.blend' if revision else '-v016.blend'))),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(root/'client/public/assets/villalar'/(team+'.glb')),
                           export_animation_mode='NLA_TRACKS')

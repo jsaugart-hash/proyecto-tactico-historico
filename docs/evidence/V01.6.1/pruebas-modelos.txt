@@ -1,0 +1,3 @@
+PASS: 13 clips, 4 sockets, jerarquía y transformaciones, GLB autocontenidos y enlace A.
+comuneros 15813 0.004999911412596703
+realistas 15791 0.004999935161322355

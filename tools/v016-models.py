@@ -2,12 +2,15 @@
 import hashlib
 import json
 import struct
+import sys
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/evidence/V01.6'
-REF = '6cb48a3b268b47871a264d4b23612133d8001048'
+REVISION = '--v161' in sys.argv
+OUT = ROOT / 'docs/evidence' / ('V01.6.1' if REVISION else 'V01.6')
+REF = ('490081e1be0bf866dfedac43f9621b6a30d72d4b' if REVISION
+       else '6cb48a3b268b47871a264d4b23612133d8001048')
 
 def model(blob):
     magic, version, length, chunk, tag = struct.unpack_from('<4sIII4s', blob)
@@ -68,6 +71,19 @@ for team, stem in [('comuneros','d0909773d6b24b65'),('realistas','e5c9c98201f44e
     audit = json.loads((OUT/f'{team}-deformacion.json').read_text())
     assert audit['bindFitResidualMetres'] < .00001
     assert len(audit['clips']) == 13
+    if REVISION:
+        for clip,lower,upper in [('Walk',55,95),('Run',75,115),('Prone_Crawl',35,75)]:
+            observed = audit['motion'][clip]['kneeMaxDegrees']
+            assert lower <= observed <= upper,(team,clip,observed)
+        for leg in ('Left','Right'):
+            for clip in ('Walk','Run'):
+                action = next(item for item in b['animations'] if item['name'] == clip)
+                shin = next(i for i,node in enumerate(b['nodes']) if node['name'] == 'Shin_'+leg)
+                channel = next(c for c in action['channels']
+                               if c['target'] == {'node':shin,'path':'rotation'})
+                sampler = action['samplers'][channel['sampler']]
+                assert b['accessors'][sampler['output']]['count'] >= 16
+
     assert min(c['groundMin'] for c in audit['clips'].values()) >= -.001
     results[team] = {'before':inventory(baseline),'source':inventory(source),'after':inventory(final),
                      'minGround':min(c['groundMin'] for c in audit['clips'].values()),

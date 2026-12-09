@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const mode=process.argv[2]??'comuneros';
 const root=new URL(process.env.V01_URL??'http://127.0.0.1:3142/');
 const scene=new URL('?scenario=villalar',root).href;
-const out=new URL('../docs/evidence/V01/',import.meta.url);
+const out=process.env.V01_EVIDENCE_DIR
+  ? pathToFileURL(resolve(process.env.V01_EVIDENCE_DIR)+'/')
+  : new URL('../docs/evidence/V01/',import.meta.url);
 await mkdir(out,{recursive:true});
 const session=await(await fetch(new URL('/e01b/villalar/session',root))).json();
 assert.equal(session.profile,'fixture');

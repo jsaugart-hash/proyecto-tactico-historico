@@ -26,4 +26,28 @@ window.review={actors,renderer,scene,camera,pose(name,time){for(const a of actor
  }return result;
 }};
 window.review.pose('Idle_Stand',.5);window.ready=true;
+if(new URLSearchParams(location.search).has('inspect')){
+ const panel=document.createElement('div');
+ Object.assign(panel.style,{position:'absolute',top:'50px',left:'30px',display:'flex',gap:'12px'});
+ const choose=document.createElement('select');
+ choose.setAttribute('aria-label','Animación');
+ const seek=document.createElement('input');
+ seek.type='range';seek.min='0';seek.step='.001';seek.setAttribute('aria-label','Tiempo de animación');
+ const time=document.createElement('output');
+ for(const clip of actors[0].model.animations)choose.add(new Option(clip.name,clip.name));
+ function sample(){
+  const seconds=Number(seek.value);
+  window.review.pose(choose.value,seconds);
+  time.textContent=seconds.toFixed(3)+' s';
+ }
+ function reset(){
+  const clip=actors[0].model.animations.find(item=>item.name===choose.value);
+  seek.max=String(Math.max(0,clip.duration-.001));seek.value='0';sample();
+ }
+ choose.addEventListener('change',reset);
+ seek.addEventListener('input',sample);
+ panel.append(choose,seek,time);document.body.append(panel);
+ reset();
+}
+
 </script>

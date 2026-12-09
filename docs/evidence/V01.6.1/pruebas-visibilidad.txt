@@ -1,0 +1,14 @@
+
+> proyecto-tactico-historico@0.1.0 test:e021
+> node --test server/visibility.test.ts
+
+✔ cone, range bands and target posture are decided before casting (0.943602ms)
+✔ Rapier detects the existing wall corner, low cover and height changes (685.604747ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1212.858317

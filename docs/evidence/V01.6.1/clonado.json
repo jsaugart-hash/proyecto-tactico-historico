@@ -1,0 +1,24 @@
+[
+  {
+    "team": "comuneros",
+    "joints": 20,
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ],
+    "isolated": true
+  },
+  {
+    "team": "realistas",
+    "joints": 20,
+    "sockets": [
+      "Socket_Head",
+      "Socket_Back",
+      "Socket_LeftHand",
+      "Socket_RightHand"
+    ],
+    "isolated": true
+  }
+]
