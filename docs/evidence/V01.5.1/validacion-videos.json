@@ -1,0 +1,36 @@
+{
+  "cruce.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 720,
+        "height": 450,
+        "avg_frame_rate": "20/1"
+      }
+    ],
+    "format": {
+      "duration": "165.500000",
+      "size": "8726902"
+    },
+    "decodeExitCode": 0,
+    "decodeErrors": ""
+  },
+  "ciclo-reptado.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 640,
+        "height": 400,
+        "avg_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "9.916667",
+      "size": "115571"
+    },
+    "decodeExitCode": 0,
+    "decodeErrors": ""
+  }
+}

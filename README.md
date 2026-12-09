@@ -169,3 +169,7 @@ Para trabajar con el código, abre `proyecto-tactico-historico.code-workspace` e
 ### V01.5 · Personajes de Villalar
 
 [Informe y comandos de reproducción](docs/V01.5-informe-personajes.md) · [Comparativa a 16 m](docs/evidence/V01.5/comparativa-16m.jpg) · [Lámina de personajes](docs/evidence/V01.5/lamina-personajes.jpg) · [Recorrido de juego](docs/evidence/V01.5/cruce.mp4). Los dos GLB se cargan en el flujo habitual de Villalar; los editables y la procedencia están en `assets-blender/characters/`.
+
+### V01.5.1 · Anatomía y confección
+
+[Informe y reproducción](docs/V01.5.1-informe-personajes.md) · [Comparativa a 16 m](docs/evidence/V01.5.1/comparativa-16m.jpg) · [Lámina](docs/evidence/V01.5.1/comparativa-lamina.jpg) · [Recorrido](docs/evidence/V01.5.1/cruce.mp4). Los editables son `assets-blender/characters/{comuneros,realistas}-v0151.blend`; se cargan los GLB habituales de Villalar.

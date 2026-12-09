@@ -1,0 +1,1335 @@
+{
+  "chromium": "156.0.8078.79",
+  "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "size": {
+    "width": 1280,
+    "height": 800
+  },
+  "videoSize": {
+    "width": 720,
+    "height": 450
+  },
+  "seconds": 12.374437186999996,
+  "frames": 14,
+  "fps": 1.1313645855916377,
+  "meanFrameMs": 883.8883704999997,
+  "drawCalls": 116,
+  "triangles": 110949,
+  "points": [
+    {
+      "name": "opuesto",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2039.800048828125,
+        "rotY": 0.0016398804727941751,
+        "stance": 0,
+        "moving": false,
+        "ack": 31,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 1.6166667938232386,
+        "chestY": 5.383802661389041e-9,
+        "hipsHeight": 0.9301408533659985,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 0.44666679382323904,
+          "chestY": 5.90783346049979e-9,
+          "hipsHeight": 0.9428467516684236,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 31,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 18,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 4.306990816987241,
+        "span": 16
+      }
+    },
+    {
+      "name": "limpia-opuesta",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2039.800048828125,
+        "rotY": 0.0016398804727941751,
+        "stance": 0,
+        "moving": false,
+        "ack": 37,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.7533334922790488,
+        "chestY": 1.153604608062855e-9,
+        "hipsHeight": 0.9414997914593224,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.6166667938232386,
+          "chestY": 5.383802664807666e-9,
+          "hipsHeight": 0.9301408533659985,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 37,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 25,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 4.306990816987241,
+        "span": 16
+      }
+    },
+    {
+      "name": "limpia-acceso",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2039.800048828125,
+        "rotY": 0.0016398804727941751,
+        "stance": 0,
+        "moving": false,
+        "ack": 47,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 1.0600001907348586,
+        "chestY": -1.8269683979980412e-9,
+        "hipsHeight": 0.9359575955828487,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.9233334922790482,
+          "chestY": 5.084829783216728e-10,
+          "hipsHeight": 0.9351308927175593,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 47,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 36,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 7.448583470577038,
+        "span": 16
+      }
+    },
+    {
+      "name": "detalle-12m",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2039.800048828125,
+        "rotY": 0.0016398804727941751,
+        "stance": 0,
+        "moving": false,
+        "ack": 54,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.5866668891906683,
+        "chestY": 6.3369286572996476e-9,
+        "hipsHeight": 0.9428974621579193,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.4500001907348583,
+          "chestY": 6.90862433067556e-9,
+          "hipsHeight": 0.9302352059973373,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 54,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 44,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 7.448583470577038,
+        "span": 11.999999945104966
+      }
+    },
+    {
+      "name": "detalle-12m-opuesto",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2039.800048828125,
+        "rotY": 0.0016398804727941751,
+        "stance": 0,
+        "moving": false,
+        "ack": 63,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.5033335876464781,
+        "chestY": 5.48286831353464e-9,
+        "hipsHeight": 0.9429842950226913,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.3666668891906681,
+          "chestY": 3.786781835255886e-9,
+          "hipsHeight": 0.9308766106818761,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 63,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 54,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 10.590176124166835,
+        "span": 11.999999945104966
+      }
+    },
+    {
+      "name": "01-acceso",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1149,
+        "y": 0,
+        "z": -2039.800048828125,
+        "rotY": 0.0016398804727941751,
+        "stance": 0,
+        "moving": false,
+        "ack": 75,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.9400002861022879,
+        "chestY": -5.826328992594514e-10,
+        "hipsHeight": 0.9383741798784488,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.8033335876464776,
+          "chestY": -3.429601798748635e-11,
+          "hipsHeight": 0.932321471704392,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 75,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 68,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 13.731768777756631,
+        "span": 16
+      }
+    },
+    {
+      "name": "02-piedra-tierra",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1145.5,
+        "y": 0,
+        "z": -2037.5,
+        "rotY": 1.5708935260772705,
+        "stance": 0,
+        "moving": false,
+        "ack": 105,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.78,
+        "chestY": 3.0457082270861574e-9,
+        "hipsHeight": 0.9411375402717597,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.17,
+          "chestY": -2.7816485803011323e-9,
+          "hipsHeight": 0.9337981456832226,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1145.5,
+          "y": 0,
+          "z": -2037.5,
+          "rotY": 1.5708935260772705,
+          "stance": 0,
+          "moving": false,
+          "ack": 105,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1147.199951171875,
+          "y": 0,
+          "z": -2037.5,
+          "rotY": -1.491890549659729,
+          "stance": 0,
+          "moving": false,
+          "ack": 98,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 13.731768777756631,
+        "span": 16
+      }
+    },
+    {
+      "name": "ambos-postura-2",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1145.5,
+        "y": 0,
+        "z": -2036.5,
+        "rotY": 1.570862889289856,
+        "stance": 1,
+        "moving": false,
+        "ack": 122,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Crouch_Idle",
+        "time": 0.78,
+        "chestY": -0.7184750495878084,
+        "hipsHeight": 0.4656446104365283,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Crouch_Idle",
+          "time": 1.4299999999999997,
+          "chestY": -0.7184750495878084,
+          "hipsHeight": 0.45248452646848636,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1145.5,
+          "y": 0,
+          "z": -2036.5,
+          "rotY": 1.570862889289856,
+          "stance": 1,
+          "moving": false,
+          "ack": 122,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1147.199951171875,
+          "y": 0,
+          "z": -2036.5,
+          "rotY": -0.0007111908053047955,
+          "stance": 1,
+          "moving": false,
+          "ack": 117,
+          "isBot": false
+        }
+      },
+      "clip": "Crouch_Idle",
+      "remotes": [
+        "Crouch_Idle"
+      ],
+      "camera": {
+        "yaw": 13.731768777756631,
+        "span": 16
+      }
+    },
+    {
+      "name": "ambos-postura-3",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1145.41650390625,
+        "y": 0,
+        "z": -2037.989990234375,
+        "rotY": 1.6911884546279907,
+        "stance": 2,
+        "moving": false,
+        "ack": 151,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Prone_Idle",
+        "time": 0.78,
+        "chestY": -0.9999969265434129,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Prone_Idle",
+          "time": 1.6899999999999995,
+          "chestY": -0.999996883542722,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1145.41650390625,
+          "y": 0,
+          "z": -2037.989990234375,
+          "rotY": 1.6911884546279907,
+          "stance": 2,
+          "moving": false,
+          "ack": 151,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1147.199951171875,
+          "y": 0,
+          "z": -2037.9400634765625,
+          "rotY": -3.1412863731384277,
+          "stance": 2,
+          "moving": false,
+          "ack": 149,
+          "isBot": false
+        }
+      },
+      "clip": "Prone_Idle",
+      "remotes": [
+        "Prone_Idle"
+      ],
+      "camera": {
+        "yaw": 13.731768777756631,
+        "span": 16
+      }
+    },
+    {
+      "name": "ambos-postura-1",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1145.5,
+        "y": 0,
+        "z": -2037.5,
+        "rotY": 1.5711461305618286,
+        "stance": 0,
+        "moving": false,
+        "ack": 164,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 1.04,
+        "chestY": -1.3716362797052317e-9,
+        "hipsHeight": 0.9363643643330825,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.17,
+          "chestY": -2.7816485701570657e-9,
+          "hipsHeight": 0.9337981456832226,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1145.5,
+          "y": 0,
+          "z": -2037.5,
+          "rotY": 1.5711461305618286,
+          "stance": 0,
+          "moving": false,
+          "ack": 164,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1147.2000732421875,
+          "y": 0,
+          "z": -2037.5,
+          "rotY": 0.00011095700028818101,
+          "stance": 0,
+          "moving": false,
+          "ack": 163,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 13.731768777756631,
+        "span": 16
+      }
+    },
+    {
+      "name": "03-junto-tronco",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.7000732421875,
+        "y": 0,
+        "z": -2036.5,
+        "rotY": 1.5707963705062866,
+        "stance": 0,
+        "moving": false,
+        "ack": 196,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.78,
+        "chestY": 3.045708229930494e-9,
+        "hipsHeight": 0.9411375402717597,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.2999999999999998,
+          "chestY": 4.780499745182348e-9,
+          "hipsHeight": 0.9316703075043068,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.7000732421875,
+          "y": 0,
+          "z": -2036.5,
+          "rotY": 1.5707963705062866,
+          "stance": 0,
+          "moving": false,
+          "ack": 196,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.4000244140625,
+          "y": 0,
+          "z": -2036.5,
+          "rotY": -1.3652774095535278,
+          "stance": 0,
+          "moving": false,
+          "ack": 201,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 13.731768777756631,
+        "span": 16
+      }
+    },
+    {
+      "name": "postura-2",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.699951171875,
+        "y": 0,
+        "z": -2035.5,
+        "rotY": 1.5707963705062866,
+        "stance": 1,
+        "moving": false,
+        "ack": 220,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Crouch_Idle",
+        "time": 1.04,
+        "chestY": -0.7184750495878086,
+        "hipsHeight": 0.48292570694238507,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Crouch_Idle",
+          "time": 1.6899999999999995,
+          "chestY": -0.7184750495878084,
+          "hipsHeight": 0.4566374372808637,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.699951171875,
+          "y": 0,
+          "z": -2035.5,
+          "rotY": 1.5707963705062866,
+          "stance": 1,
+          "moving": false,
+          "ack": 220,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.4000244140625,
+          "y": 0,
+          "z": -2035.5,
+          "rotY": -0.00011570966307772323,
+          "stance": 1,
+          "moving": false,
+          "ack": 226,
+          "isBot": false
+        }
+      },
+      "clip": "Crouch_Idle",
+      "remotes": [
+        "Crouch_Idle"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 16
+      }
+    },
+    {
+      "name": "postura-3",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.616455078125,
+        "y": 0,
+        "z": -2036.9898681640625,
+        "rotY": 1.6912566423416138,
+        "stance": 2,
+        "moving": false,
+        "ack": 250,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Prone_Idle",
+        "time": 0.78,
+        "chestY": -0.9999969265406384,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Prone_Idle",
+          "time": 1.6899999999999995,
+          "chestY": -0.9999968835461127,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.616455078125,
+          "y": 0,
+          "z": -2036.9898681640625,
+          "rotY": 1.6912566423416138,
+          "stance": 2,
+          "moving": false,
+          "ack": 250,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.39990234375,
+          "y": 0,
+          "z": -2036.9400634765625,
+          "rotY": -3.141418218612671,
+          "stance": 2,
+          "moving": false,
+          "ack": 264,
+          "isBot": false
+        }
+      },
+      "clip": "Prone_Idle",
+      "remotes": [
+        "Prone_Idle"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 16
+      }
+    },
+    {
+      "name": "follaje-sin-recorte",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.616455078125,
+        "y": 0,
+        "z": -2036.9898681640625,
+        "rotY": 1.6912566423416138,
+        "stance": 2,
+        "moving": false,
+        "ack": 257,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Prone_Idle",
+        "time": 0.17666669845580973,
+        "chestY": -0.9999969265406384,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Prone_Idle",
+          "time": 1.0866666984558098,
+          "chestY": -0.9999968835461127,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.616455078125,
+          "y": 0,
+          "z": -2036.9898681640625,
+          "rotY": 1.6912566423416138,
+          "stance": 2,
+          "moving": false,
+          "ack": 257,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.39990234375,
+          "y": 0,
+          "z": -2036.9400634765625,
+          "rotY": -3.141418218612671,
+          "stance": 2,
+          "moving": false,
+          "ack": 271,
+          "isBot": false
+        }
+      },
+      "clip": "Prone_Idle",
+      "remotes": [
+        "Prone_Idle"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 16
+      }
+    },
+    {
+      "name": "follaje-con-recorte",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.616455078125,
+        "y": 0,
+        "z": -2036.9898681640625,
+        "rotY": 1.6912566423416138,
+        "stance": 2,
+        "moving": false,
+        "ack": 263,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Prone_Idle",
+        "time": 1.6066666984558093,
+        "chestY": -0.9999969265406384,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Prone_Idle",
+          "time": 0.4833333969116195,
+          "chestY": -0.9999968835461127,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.616455078125,
+          "y": 0,
+          "z": -2036.9898681640625,
+          "rotY": 1.6912566423416138,
+          "stance": 2,
+          "moving": false,
+          "ack": 263,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.39990234375,
+          "y": 0,
+          "z": -2036.9400634765625,
+          "rotY": -3.141418218612671,
+          "stance": 2,
+          "moving": false,
+          "ack": 277,
+          "isBot": false
+        }
+      },
+      "clip": "Prone_Idle",
+      "remotes": [
+        "Prone_Idle"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 16
+      }
+    },
+    {
+      "name": "reptado-12m",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.616455078125,
+        "y": 0,
+        "z": -2036.9898681640625,
+        "rotY": 1.6912566423416138,
+        "stance": 2,
+        "moving": false,
+        "ack": 268,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Prone_Idle",
+        "time": 0.8733333969116195,
+        "chestY": -0.9999969265406384,
+        "hipsHeight": 0.2651161551475525,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Prone_Idle",
+          "time": 1.783333396911619,
+          "chestY": -0.9999968835461127,
+          "hipsHeight": 0.2651161551475525,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.616455078125,
+          "y": 0,
+          "z": -2036.9898681640625,
+          "rotY": 1.6912566423416138,
+          "stance": 2,
+          "moving": false,
+          "ack": 268,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.39990234375,
+          "y": 0,
+          "z": -2036.9400634765625,
+          "rotY": -3.141418218612671,
+          "stance": 2,
+          "moving": false,
+          "ack": 283,
+          "isBot": false
+        }
+      },
+      "clip": "Prone_Idle",
+      "remotes": [
+        "Prone_Idle"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 11.999999945104966
+      }
+    },
+    {
+      "name": "postura-1",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1140.7000732421875,
+        "y": 0,
+        "z": -2036.5,
+        "rotY": 1.5710759162902832,
+        "stance": 0,
+        "moving": false,
+        "ack": 282,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.78,
+        "chestY": 3.045708226042613e-9,
+        "hipsHeight": 0.9411375402717597,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.17,
+          "chestY": -2.7816485894829694e-9,
+          "hipsHeight": 0.9337981456832226,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1140.7000732421875,
+          "y": 0,
+          "z": -2036.5,
+          "rotY": 1.5710759162902832,
+          "stance": 0,
+          "moving": false,
+          "ack": 282,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1142.4000244140625,
+          "y": 0,
+          "z": -2036.5,
+          "rotY": 0.00022191400057636201,
+          "stance": 0,
+          "moving": false,
+          "ack": 299,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 16
+      }
+    },
+    {
+      "name": "recuperacion",
+      "actor": {
+        "team": "comuneros",
+        "alive": true,
+        "health": 100,
+        "resistance": 100,
+        "cure": false,
+        "carrying": false,
+        "x": 1142.5,
+        "y": 0,
+        "z": -2037,
+        "rotY": 1.5703006982803345,
+        "stance": 0,
+        "moving": false,
+        "ack": 297,
+        "isBot": false
+      },
+      "localDiagnostics": {
+        "clip": "Idle_Stand",
+        "time": 0.91,
+        "chestY": -2.893333180003675e-9,
+        "hipsHeight": 0.9389503833677213,
+        "rootPitch": 0
+      },
+      "remoteDiagnostics": {
+        "lPovBVVhG": {
+          "clip": "Idle_Stand",
+          "time": 1.2999999999999998,
+          "chestY": 4.780499756137872e-9,
+          "hipsHeight": 0.9316703075043068,
+          "rootPitch": 0
+        }
+      },
+      "authorizedEntities": {
+        "iviWTd5Ju": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1142.5,
+          "y": 0,
+          "z": -2037,
+          "rotY": 1.5703006982803345,
+          "stance": 0,
+          "moving": false,
+          "ack": 297,
+          "isBot": false
+        },
+        "lPovBVVhG": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1144.2000732421875,
+          "y": 0,
+          "z": -2037,
+          "rotY": 1.8420062065124512,
+          "stance": 0,
+          "moving": false,
+          "ack": 317,
+          "isBot": false
+        }
+      },
+      "clip": "Idle_Stand",
+      "remotes": [
+        "Idle_Stand"
+      ],
+      "camera": {
+        "yaw": 16.873361431346424,
+        "span": 16
+      }
+    }
+  ]
+}

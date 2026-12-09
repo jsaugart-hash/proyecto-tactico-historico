@@ -1,0 +1,18 @@
+{
+  "mesh": "Esclavina del enlace",
+  "vertices": 660,
+  "openBoundaryEdges": 120,
+  "upperNeckBoundaryEdges": 60,
+  "garmentGroups": [
+    "Spine"
+  ],
+  "neckGroups": [
+    "Head"
+  ],
+  "sampleFrame": 9,
+  "intersectingTrianglePairs": {
+    "Jub\u00f3n y cintur\u00f3n": 0,
+    "Rostro y capillo": 0,
+    "Mangas y manos": 101
+  }
+}

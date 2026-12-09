@@ -1,0 +1,192 @@
+{
+  "start": {
+    "id": "wCtOBFtGU",
+    "state": {
+      "version": 1,
+      "eraId": "medieval",
+      "tick": 56356,
+      "phase": "search",
+      "startAt": 55811,
+      "bellAt": 61811,
+      "chooseBy": 0,
+      "nextAt": 0,
+      "stage": 0,
+      "radius": 0,
+      "nextRadius": 0,
+      "destination": "",
+      "firstDelivery": "",
+      "letterStatus": "ground",
+      "letter": {
+        "x": 1150,
+        "z": -1430
+      },
+      "winner": "",
+      "ending": "",
+      "notice": "La carta está en el camino",
+      "round": 2,
+      "entities": {
+        "wCtOBFtGU": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 14,
+          "isBot": false
+        },
+        "MvlJ_KF48": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 1,
+          "isBot": false
+        }
+      }
+    },
+    "camera": {
+      "yaw": 1.1653981633974482,
+      "span": 16
+    },
+    "foliageCutaway": {
+      "enabled": true,
+      "center": [
+        1149,
+        0.35,
+        -2039.800048828125
+      ],
+      "radius": 0.8
+    },
+    "frame": 61,
+    "fps": 1.2489583482628195,
+    "drawCalls": 134,
+    "triangles": 112165,
+    "geometries": 272,
+    "textures": 78,
+    "jsHeapBytes": 81937587,
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "local": {
+      "clip": "Idle_Stand",
+      "time": 0.010000095367429296,
+      "chestY": 9.727326366268385e-18,
+      "hipsHeight": 0.9364999532699585,
+      "rootPitch": 0
+    },
+    "remotes": {
+      "MvlJ_KF48": {
+        "clip": "Idle_Stand",
+        "time": 0.7433333969116195,
+        "chestY": -1.5666063284813922e-9,
+        "hipsHeight": 0.9416274838293582,
+        "rootPitch": 0
+      }
+    }
+  },
+  "end": {
+    "id": "wCtOBFtGU",
+    "state": {
+      "version": 1,
+      "eraId": "medieval",
+      "tick": 56601,
+      "phase": "search",
+      "startAt": 55811,
+      "bellAt": 61811,
+      "chooseBy": 0,
+      "nextAt": 0,
+      "stage": 0,
+      "radius": 0,
+      "nextRadius": 0,
+      "destination": "",
+      "firstDelivery": "",
+      "letterStatus": "ground",
+      "letter": {
+        "x": 1150,
+        "z": -1430
+      },
+      "winner": "",
+      "ending": "",
+      "notice": "La carta está en el camino",
+      "round": 2,
+      "entities": {
+        "wCtOBFtGU": {
+          "team": "comuneros",
+          "alive": true,
+          "health": 100,
+          "resistance": 100,
+          "cure": false,
+          "carrying": false,
+          "x": 1149,
+          "y": 0,
+          "z": -2039.800048828125,
+          "rotY": 0.0016398804727941751,
+          "stance": 0,
+          "moving": false,
+          "ack": 21,
+          "isBot": false
+        },
+        "MvlJ_KF48": {
+          "team": "realistas",
+          "alive": true,
+          "x": 1151,
+          "y": 0,
+          "z": -2037.800048828125,
+          "rotY": -0.0016452765557914972,
+          "stance": 0,
+          "moving": false,
+          "ack": 8,
+          "isBot": false
+        }
+      }
+    },
+    "camera": {
+      "yaw": 1.1653981633974482,
+      "span": 16
+    },
+    "foliageCutaway": {
+      "enabled": true,
+      "center": [
+        1149,
+        0.35,
+        -2039.800048828125
+      ],
+      "radius": 0.8
+    },
+    "frame": 75,
+    "fps": 1.2266888233927904,
+    "drawCalls": 134,
+    "triangles": 112165,
+    "geometries": 272,
+    "textures": 78,
+    "jsHeapBytes": 84074903,
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "local": {
+      "clip": "Idle_Stand",
+      "time": 1.8300000953674287,
+      "chestY": 1.8948988136105677e-9,
+      "hipsHeight": 0.932929719962728,
+      "rootPitch": 0
+    },
+    "remotes": {
+      "MvlJ_KF48": {
+        "clip": "Idle_Stand",
+        "time": 0.5300000953674293,
+        "chestY": 9.649368949775735e-9,
+        "hipsHeight": 0.9429982185731006,
+        "rootPitch": 0
+      }
+    }
+  }
+}

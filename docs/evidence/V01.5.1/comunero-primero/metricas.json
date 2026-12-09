@@ -1,0 +1,15 @@
+{
+  "chromium": "156.0.8078.79",
+  "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "size": {
+    "width": 1280,
+    "height": 800
+  },
+  "seconds": 12.507175283999997,
+  "frames": 14,
+  "fps": 1.1193574633842163,
+  "meanFrameMs": 893.3696631428569,
+  "drawCalls": 135,
+  "triangles": 111371
+}

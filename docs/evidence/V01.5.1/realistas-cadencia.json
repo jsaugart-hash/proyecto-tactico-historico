@@ -1,0 +1,38 @@
+[
+  {
+    "clip": "Walk",
+    "speedMetresPerSecond": 1.4,
+    "sampledStrokeMetres": 0.7076579034328461,
+    "oldSeconds": 1.1,
+    "requestedSeconds": 1.010939862046923,
+    "seconds": 1.0,
+    "method": "two alternating contacts, in-place limb excursion; no terrain IK"
+  },
+  {
+    "clip": "Run",
+    "speedMetresPerSecond": 4.5,
+    "sampledStrokeMetres": 1.2258259654045105,
+    "oldSeconds": 0.7666666666666667,
+    "requestedSeconds": 0.5448115401797824,
+    "seconds": 0.5333333333333333,
+    "method": "two alternating contacts, in-place limb excursion; no terrain IK"
+  },
+  {
+    "clip": "Crouch_Walk",
+    "speedMetresPerSecond": 2.9,
+    "sampledStrokeMetres": 0.4700053036212921,
+    "oldSeconds": 0.7333333333333333,
+    "requestedSeconds": 0.3241415887043394,
+    "seconds": 0.3333333333333333,
+    "method": "two alternating contacts, in-place limb excursion; no terrain IK"
+  },
+  {
+    "clip": "Prone_Crawl",
+    "speedMetresPerSecond": 1.6,
+    "sampledStrokeMetres": 0.2752542793750763,
+    "oldSeconds": 0.6,
+    "requestedSeconds": 0.34406784921884537,
+    "seconds": 0.3333333333333333,
+    "method": "two alternating contacts, in-place limb excursion; no terrain IK"
+  }
+]

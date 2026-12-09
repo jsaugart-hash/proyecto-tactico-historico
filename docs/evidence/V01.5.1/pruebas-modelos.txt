@@ -1,0 +1,2 @@
+PASS: clips, sockets, embedded resources and dense ground-clearance samples.
+[('comuneros', 15820), ('realistas', 15472)]

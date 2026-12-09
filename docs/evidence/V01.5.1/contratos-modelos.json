@@ -1,0 +1,192 @@
+[
+  {
+    "team": "comuneros",
+    "before": {
+      "bytes": 3184332,
+      "sha256": "cbda71d2df1a74652ae1c62a2564ebe0f4d661da1988a5ae688577b6bf257ad2",
+      "triangles": 16174,
+      "materials": 9,
+      "textures": 21,
+      "primitives": 21,
+      "clips": [
+        "Idle_Stand",
+        "Walk",
+        "Run",
+        "Crouch_Idle",
+        "Crouch_Walk",
+        "Prone_Idle",
+        "Prone_Crawl",
+        "Stand_To_Crouch",
+        "Crouch_To_Stand",
+        "Crouch_To_Prone",
+        "Prone_To_Crouch",
+        "Stand_To_Prone",
+        "Prone_To_Stand"
+      ],
+      "durations": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.1333333333333333,
+        "Run": 0.8,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.7666666666666667,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.6333333333333333,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      },
+      "sockets": [
+        "Socket_Head",
+        "Socket_Back",
+        "Socket_LeftHand",
+        "Socket_RightHand"
+      ],
+      "embedded": true
+    },
+    "after": {
+      "bytes": 3153744,
+      "sha256": "fa757fb43832f16813e695a79a20d7243fa7fded294f012451f1fc3339ed6ef8",
+      "triangles": 15820,
+      "materials": 12,
+      "textures": 24,
+      "primitives": 12,
+      "clips": [
+        "Idle_Stand",
+        "Walk",
+        "Run",
+        "Crouch_Idle",
+        "Crouch_Walk",
+        "Prone_Idle",
+        "Prone_Crawl",
+        "Stand_To_Crouch",
+        "Crouch_To_Stand",
+        "Crouch_To_Prone",
+        "Prone_To_Crouch",
+        "Stand_To_Prone",
+        "Prone_To_Stand"
+      ],
+      "durations": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.0333333333333334,
+        "Run": 0.5666666666666667,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.36666666666666664,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.36666666666666664,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      },
+      "sockets": [
+        "Socket_Head",
+        "Socket_Back",
+        "Socket_LeftHand",
+        "Socket_RightHand"
+      ],
+      "embedded": true
+    },
+    "poseSamples": 1424,
+    "minimumGroundClearance": 0.0040120696648955345
+  },
+  {
+    "team": "realistas",
+    "before": {
+      "bytes": 3174680,
+      "sha256": "6cfa9d76e7b8fdca3f7226b78289adbf0be858fa53abc8af7b7eda5593dc01fc",
+      "triangles": 16334,
+      "materials": 10,
+      "textures": 24,
+      "primitives": 21,
+      "clips": [
+        "Idle_Stand",
+        "Walk",
+        "Run",
+        "Crouch_Idle",
+        "Crouch_Walk",
+        "Prone_Idle",
+        "Prone_Crawl",
+        "Stand_To_Crouch",
+        "Crouch_To_Stand",
+        "Crouch_To_Prone",
+        "Prone_To_Crouch",
+        "Stand_To_Prone",
+        "Prone_To_Stand"
+      ],
+      "durations": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.1333333333333333,
+        "Run": 0.8,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.7666666666666667,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.6333333333333333,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      },
+      "sockets": [
+        "Socket_Head",
+        "Socket_Back",
+        "Socket_LeftHand",
+        "Socket_RightHand"
+      ],
+      "embedded": true
+    },
+    "after": {
+      "bytes": 3057920,
+      "sha256": "903c01ac05b27c8c404eb3d8429d5877f10afd401b965583123d97bcb1a887c1",
+      "triangles": 15472,
+      "materials": 12,
+      "textures": 24,
+      "primitives": 12,
+      "clips": [
+        "Idle_Stand",
+        "Walk",
+        "Run",
+        "Crouch_Idle",
+        "Crouch_Walk",
+        "Prone_Idle",
+        "Prone_Crawl",
+        "Stand_To_Crouch",
+        "Crouch_To_Stand",
+        "Crouch_To_Prone",
+        "Prone_To_Crouch",
+        "Stand_To_Prone",
+        "Prone_To_Stand"
+      ],
+      "durations": {
+        "Idle_Stand": 2.033333333333333,
+        "Walk": 1.0333333333333334,
+        "Run": 0.5666666666666667,
+        "Crouch_Idle": 2.033333333333333,
+        "Crouch_Walk": 0.36666666666666664,
+        "Prone_Idle": 2.033333333333333,
+        "Prone_Crawl": 0.36666666666666664,
+        "Stand_To_Crouch": 0.4,
+        "Crouch_To_Stand": 0.4,
+        "Crouch_To_Prone": 0.6333333333333333,
+        "Prone_To_Crouch": 0.6333333333333333,
+        "Stand_To_Prone": 0.9,
+        "Prone_To_Stand": 0.9
+      },
+      "sockets": [
+        "Socket_Head",
+        "Socket_Back",
+        "Socket_LeftHand",
+        "Socket_RightHand"
+      ],
+      "embedded": true
+    },
+    "poseSamples": 1424,
+    "minimumGroundClearance": 0.0040120696648955345
+  }
+]

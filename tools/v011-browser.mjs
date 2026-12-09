@@ -6,7 +6,7 @@ const stage=process.argv[2]??'final';
 const v014=process.env.V014==='1';
 const v013=process.env.V013==='1';
 const access=v014 || v013 || process.env.V012==='1';
-const out=process.env.V015==='1'?'docs/evidence/V01.5/':process.env.V0141==='1'?'docs/evidence/V01.4.1/':v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/';
+const out=process.env.V01_EVIDENCE_DIR??(process.env.V015==='1'?'docs/evidence/V01.5/':process.env.V0141==='1'?'docs/evidence/V01.4.1/':v014?'docs/evidence/V01.4/':v013?'docs/evidence/V01.3/':access?'docs/evidence/V01.2/':'docs/evidence/V01.1/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
 const errors=[];
 try {
@@ -15,6 +15,10 @@ try {
     const page=await browser.newPage({viewport:team==='comuneros'?{width:1280,height:800}:{width:640,height:400}});
     page.on('console',message=>{if(message.type()==='error' && !message.text().includes('favicon'))errors.push(message.text());});
     page.on('pageerror',e=>(console.error(e.message),errors.push(String(e))));
+    if(process.env.V0151_BASELINE==='1')for(const faction of ['comuneros','realistas']){
+      const body=execFileSync('git',['show','641863fac1099ed2ac5e163a50eee67b7fe660c4:client/public/assets/villalar/'+faction+'.glb'],{maxBuffer:10*1024*1024});
+      await page.route('**/assets/villalar/'+faction+'.glb',route=>route.fulfill({body,contentType:'model/gltf-binary'}));
+    }
     await page.goto((process.env.V01_URL??'http://127.0.0.1:3180/')+'?scenario=villalar');
     await page.locator('[data-team="'+team+'"]').click({timeout:60000});
     pages.push(page);
@@ -29,7 +33,7 @@ try {
   const snap=()=>a.evaluate(()=>window.v01.snapshot());
   await a.waitForTimeout(1200);
   await a.screenshot({path:out+stage+'-16m.jpg',quality:94});
-  if(stage==='final'||stage==='antes'||stage==='review'){
+  if(stage==='final'||stage==='antes'||stage==='review'||stage==='character'){
     console.log('Encuadre registrado');
     const start=await snap(),t=performance.now();
     await a.waitForTimeout(12000);
@@ -54,6 +58,12 @@ try {
     if(stage==='review'){await browser.close();process.exit(0);}
     await a.mouse.move(640,400);await a.mouse.wheel(0,Math.log(.75)/.0014);
     await a.waitForTimeout(450);await frame('detalle-12m');
+    if(process.env.V0151==='1'){
+      for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
+      await a.waitForTimeout(600);await frame('detalle-12m-opuesto');
+      for(let i=0;i<8;i++)await a.locator('#v-turn').dispatchEvent('click');
+    }
+    if(stage==='character'){await browser.close();process.exit(0);}
     await a.mouse.wheel(0,Math.log(4/3)/.0014);
     await a.setViewportSize({width:720,height:450});
     async function go(page,x,n){
